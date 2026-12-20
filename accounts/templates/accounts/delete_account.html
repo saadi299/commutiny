@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Delete my account · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto rounded-lg border border-red-200 bg-white p-6">
+  <h1 class="text-xl font-bold text-slate-900">Delete my account</h1>
+  <p class="mt-2 text-sm text-slate-600">
+    This permanently deletes your account for {{ member.user.email }} and cannot be undone.
+  </p>
+  <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-slate-700">
+    <li>Your profile, timetable and commute times</li>
+    <li>Carpool requests you sent or received</li>
+    <li>Your place in any carpool; carpools you drive are closed for their riders</li>
+  </ul>
+  <form method="post" class="mt-5 space-y-4" novalidate>
+    {% csrf_token %}
+    {% for field in form %}{% include "accounts/_field.html" %}{% endfor %}
+    <div class="flex gap-3">
+      <button type="submit" class="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Delete my account</button>
+      <a href="{% url 'accounts:profile' %}" class="rounded-md border border-slate-300 px-4 py-2 text-sm">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

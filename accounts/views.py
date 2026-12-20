@@ -1,14 +1,14 @@
 """Sign-up and account pages."""
 
 from django.contrib import messages
-from django.contrib.auth import get_user_model, login
+from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
-from accounts.forms import ProfileForm, SignUpForm
+from accounts.forms import DeleteAccountForm, ProfileForm, SignUpForm
 from accounts.models import MemberProfile
 from accounts.permissions import profile_required
 from accounts.verification import profile_for_token, send_verification_email
@@ -86,3 +86,21 @@ def profile_edit(request: HttpRequest) -> HttpResponse:
         messages.success(request, "Your profile was saved.")
         return redirect("accounts:profile")
     return render(request, "accounts/profile_edit.html", {"form": form, "member": member})
+
+
+@profile_required
+def delete_account(request: HttpRequest) -> HttpResponse:
+    """Permanently delete the member's own login and everything linked to it.
+
+    Deleting the user cascades to the member profile, classes, commute times,
+    carpool requests, carpools they drive and carpool memberships.
+    """
+    form = DeleteAccountForm(request.user, request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = request.user
+        with transaction.atomic():
+            logout(request)
+            user.delete()
+        messages.success(request, "Your account and all your data were deleted.")
+        return redirect("core:home")
+    return render(request, "accounts/delete_account.html", {"form": form, "member": request.member})
