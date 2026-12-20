@@ -61,10 +61,11 @@ The YAML file contains an `organizations` list where each entry defines:
 - `campuses` (list of objects): Each campus specifies `name`, street `address`,
   `postal_code`, and geographic coordinates `lat` and `lng` formatted as decimals.
 
-### Seeding process (`python manage.py seed`)
+### Loading process (`seed` and `load_organizations`)
 
-The command `seed_canadian_universities` in `core/management/commands/seed.py` loads
-the YAML data using `yaml.safe_load`:
+`load_canadian_universities` in `organizations/loader.py` loads the YAML data
+using `yaml.safe_load`. `python manage.py seed` runs it in development, and
+`python manage.py load_organizations` runs it alone in production (no demo data):
 
 1. Iterates over each organization in `data/canadian_universities.yaml`.
 2. Uses `Organization.objects.update_or_create(code=code, defaults={...})` to create or update

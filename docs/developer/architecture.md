@@ -43,10 +43,17 @@ organization. Full design: [organizations.md](organizations.md).
 | `DJANGO_DEBUG` | `true` | `false` |
 | `DJANGO_SECRET_KEY` | dev-only key | required, long random string |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | your domain |
-| `DJANGO_EMAIL_BACKEND` | console (prints emails) | SMTP backend |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | empty | `https://` + your domain |
+| `DATABASE_URL` | empty (SQLite file) | Postgres URL from your host |
+| `DJANGO_EMAIL_BACKEND` | console (prints emails) | `django.core.mail.backends.smtp.EmailBackend` |
+| `DJANGO_EMAIL_HOST`, `DJANGO_EMAIL_PORT`, `DJANGO_EMAIL_HOST_USER`, `DJANGO_EMAIL_HOST_PASSWORD`, `DJANGO_EMAIL_USE_TLS` | unused | from your email service |
+| `DJANGO_DEFAULT_FROM_EMAIL` | `webmaster@localhost` | the address emails come from |
+| `DJANGO_SUPPORT_EMAIL` | `support@example.com` | an address you read |
 
 With `DJANGO_DEBUG=false` the app refuses to start without a secret key, turns
-on secure cookies, HTTPS redirect and HSTS, and `seed` refuses to run.
+on secure cookies, HTTPS redirect and HSTS, trusts the host's `X-Forwarded-Proto`
+header, serves compressed static files with WhiteNoise, and `seed` refuses to
+run. Deploy steps: [deployment.md](deployment.md).
 
 ## Demo data
 
