@@ -62,6 +62,7 @@ are fictional.
 - [Confirm your email](features/email_verification.md)
 - [Your profile](features/profile_page.md)
 - [Edit your profile](features/profile_edit.md)
+- [Delete your account](features/delete_account.md)
 - [Demo members](features/demo_members.md)
 - [Your organization is private](features/organization_isolation.md)
 - [Class blocks](features/class_blocks.md)
