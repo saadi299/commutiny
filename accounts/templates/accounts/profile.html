@@ -22,8 +22,9 @@
     <dt class="text-slate-500">Postal area</dt><dd class="col-span-2" data-testid="postal-area">{{ member.postal_area|default:"Not set" }}</dd>
   </dl>
   <p class="mt-6 text-xs text-slate-500">Other members only ever see the first three characters of your postal code.</p>
-  <div class="mt-6">
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
     <a href="{% url 'accounts:profile_edit' %}" class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Edit profile</a>
+    <a href="{% url 'accounts:delete_account' %}" class="text-sm text-red-700 underline hover:text-red-800">Delete my account</a>
   </div>
 </div>
 {% endblock %}

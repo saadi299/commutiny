@@ -108,3 +108,23 @@ class ProfileForm(forms.ModelForm):
         self.fields["home_postal_code"].required = True
         for field in self.fields.values():
             field.widget.attrs.setdefault("class", INPUT)
+
+
+class DeleteAccountForm(forms.Form):
+    """Confirm account deletion by typing the current password."""
+
+    password = forms.CharField(
+        label="Your password",
+        strip=False,
+        widget=forms.PasswordInput(attrs={"class": INPUT, "autocomplete": "current-password"}),
+    )
+
+    def __init__(self, user, *args, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+    def clean_password(self) -> str:
+        password = self.cleaned_data["password"]
+        if not self.user.check_password(password):
+            raise forms.ValidationError("That password is not correct.")
+        return password
