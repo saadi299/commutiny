@@ -65,6 +65,7 @@ bandit -q -c pyproject.toml -r . -ll
 | For | Where |
 |---|---|
 | Developers | [docs/developer/](docs/developer/architecture.md) |
+| Deploying | [docs/developer/deployment.md](docs/developer/deployment.md) |
 | Users | [docs/user-manual/](docs/user-manual/getting-started.md) |
 | Plan | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |

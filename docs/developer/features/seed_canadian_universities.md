@@ -1,5 +1,10 @@
 # Seed Canadian Universities
 
+> **Update (production readiness):** the loader now lives in
+> `organizations/loader.py` as `load_canadian_universities(stdout)`. `seed` still
+> runs it as a step, and `python manage.py load_organizations` runs it on its own
+> in production. See [production_readiness.md](production_readiness.md).
+
 ## Overview
 
 The `seed_canadian_universities` step loads reference institution data from `data/canadian_universities.yaml` into the database. It provisions initial Canadian universities, colleges, their approved email domains, and physical campus locations with street addresses and geographic coordinates.
