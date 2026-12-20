@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 43 of 87 items complete.**
+**Progress: 40 of 80 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -24,7 +24,7 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 - ✅ **2.5** Supported organizations page
 - ✅ **2.6** Organization detail page
 - ✅ **2.7** Search and province filter for organizations
-- ✅ **2.8** Request a new organization
+- ⬜ **2.8** Request a new organization
 
 ## Phase 3: Accounts
 
@@ -34,10 +34,10 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 - ✅ **3.4** Email verification
 - ✅ **3.5** Profile page
 - ✅ **3.6** Edit profile
-- ✅ **3.7** Password reset
+- 🔨 **3.7** Password reset
 - ✅ **3.8** Seed fake demo members
 - ✅ **3.9** Organization isolation helpers
-- ✅ **3.10** Delete my account
+- ⬜ **3.10** Delete my account
 
 ## Phase 4: Timetables
 
@@ -110,20 +110,6 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 - ⬜ **8.15** Cross-organization matching (opt-in)
 - ⬜ **8.16** Production readiness
 - ⬜ **8.17** Version 1.0 release
-
-## Phase 9: AI and networking
-
-Turns CarpoolCampus into **Commutiny**: AI-matched rides that turn commuters
-into community. Rides are cheap cost-sharing, not a paid taxi service; the
-value for drivers and riders is lower commuting costs and new connections.
-
-- ⬜ **9.1** Rename the app to Commutiny across the site, emails and docs
-- ⬜ **9.2** Interests on profiles: program, department and hobbies
-- ⬜ **9.3** Interest-based matching with a "you both like…" icebreaker before the ride
-- ⬜ **9.4** Post-ride feedback: only members who rode together, quick tags plus a short comment, negative feedback kept private
-- ⬜ **9.5** AI chat assistant that books a ride from a plain-language message
-- ⬜ **9.6** No-show prediction with an early warning and a backup ride
-- ⬜ **9.7** AI smart matching that learns from ride history and feedback
 
 ## After v1: continuous improvement
 

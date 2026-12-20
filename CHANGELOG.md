@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-20 · feat(accounts): wire password reset views and login page link (ROADMAP 3.7)
 - 2026-12-19 · feat(accounts): let members delete their account (ROADMAP 3.10)
 - 2026-12-18 · feat(accounts): add password reset by email (ROADMAP 3.7)
 - 2026-12-18 · docs: rename project to Commutiny in README and add Phase 9 AI and networking to the roadmap
