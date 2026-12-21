@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from accounts.permissions import profile_required
 from timetables.forms import ClassBlockForm
 from timetables.models import ClassBlock
-from timetables.services import commute_days
+from timetables.services import commute_days, week_grid
 
 
 def group_by_weekday(blocks) -> list[dict]:
@@ -23,7 +23,7 @@ def group_by_weekday(blocks) -> list[dict]:
 
 @profile_required
 def timetable(request: HttpRequest) -> HttpResponse:
-    """The member's own classes, grouped by weekday."""
+    """The member's own classes as a weekly grid and grouped by weekday."""
     blocks = ClassBlock.objects.filter(profile=request.member).select_related("campus")
     return render(
         request,
@@ -32,6 +32,7 @@ def timetable(request: HttpRequest) -> HttpResponse:
             "days": group_by_weekday(blocks),
             "has_classes": bool(blocks),
             "commute": list(commute_days(blocks).values()),
+            "grid": week_grid(blocks),
         },
     )
 
