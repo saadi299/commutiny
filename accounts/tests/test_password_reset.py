@@ -23,6 +23,20 @@ def test_login_page_links_to_password_reset(client):
 
 
 @pytest.mark.django_db
+def test_reset_request_sends_email_to_known_address(client):
+    make_member(make_org("uoft"), username="sam")
+    response = client.post(reverse("accounts:password_reset"), {"email": "sam@uoft.ca"})
+    assert response.status_code == 302
+    assert response.url == reverse("accounts:password_reset_done")
+    assert len(mail.outbox) == 1
+    message = mail.outbox[0]
+    assert message.to == ["sam@uoft.ca"]
+    assert message.subject == "Reset your CarpoolCampus password"
+    assert "Hi Sam" in message.body
+    assert "/accounts/password-reset/" in message.body
+
+
+@pytest.mark.django_db
 def test_reset_request_sends_email_any_case(client):
     make_member(make_org("uoft"), username="sam")
     response = client.post(reverse("accounts:password_reset"), {"email": "SAM@UofT.ca"})
@@ -37,11 +51,16 @@ def test_reset_request_sends_email_any_case(client):
 
 
 @pytest.mark.django_db
-def test_unknown_email_sends_nothing_but_looks_the_same(client):
+def test_unknown_email_sends_nothing_but_shows_done_page(client):
     response = client.post(reverse("accounts:password_reset"), {"email": "ghost@uoft.ca"})
     assert response.status_code == 302
     assert response.url == reverse("accounts:password_reset_done")
     assert mail.outbox == []
+
+    # Follow the redirect and verify the done page is displayed
+    done_page = client.get(response.url)
+    assert done_page.status_code == 200
+    assert b"Check your inbox" in done_page.content or b"sent" in done_page.content.lower()
 
 
 @pytest.mark.django_db
