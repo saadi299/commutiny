@@ -1,0 +1,1 @@
+<p class="text-sm text-slate-600"><a class="underline" href="mailto:{{ person.user.email }}">{{ person.user.email }}</a>{% if person.phone %} · <a class="underline" href="tel:+1{{ person.phone|cut:' ' }}">{{ person.phone }}</a>{% endif %}</p>

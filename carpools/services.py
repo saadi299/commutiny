@@ -30,8 +30,14 @@ def accept_request(req: CarpoolRequest) -> Carpool:
     """Accept the request and add the rider to the driver's carpool (created if needed)."""
     driver, rider = choose_driver(req)
     campus = driver.campus or rider.campus
-    carpool, _ = Carpool.objects.get_or_create(driver=driver, campus=campus)
-    CarpoolMember.objects.get_or_create(carpool=carpool, profile=rider)
+    Carpool.objects.get_or_create(driver=driver, campus=campus)
+    # Lock the carpool so two riders accepted at once cannot both take the last seat.
+    carpool = Carpool.objects.select_for_update().get(driver=driver, campus=campus)
+    riders = set(carpool.members.values_list("profile_id", flat=True))
+    if rider.pk not in riders:
+        if len(riders) >= carpool.seats:
+            raise CannotAccept(f"{driver.first_name}'s carpool is full, so nobody can join it now.")
+        CarpoolMember.objects.create(carpool=carpool, profile=rider)
     req.status = CarpoolRequest.ACCEPTED
     req.responded_at = timezone.now()
     req.save(update_fields=["status", "responded_at"])
@@ -47,6 +53,17 @@ def carpools_for(member: MemberProfile):
         .prefetch_related("driver__classes", "members__profile__user", "members__profile__classes")
         .order_by("-created_at")
     )
+
+
+@transaction.atomic
+def set_seats(carpool: Carpool, seats: int) -> bool:
+    """Change the number of rider seats. False when more riders than that already joined."""
+    carpool = Carpool.objects.select_for_update().get(pk=carpool.pk)
+    if seats < carpool.members.count():
+        return False
+    carpool.seats = seats
+    carpool.save(update_fields=["seats"])
+    return True
 
 
 def shared_weekdays(carpool: Carpool) -> list[int]:
