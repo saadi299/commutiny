@@ -9,6 +9,22 @@ Roadmap: 1.1
 - Health check at `/health/` returning `{"status": "ok"}` for CI and hosting.
 - `python manage.py seed` command with a demo admin account.
 
+## Landing page
+
+The home page is a landing page in the style of a ride app:
+
+- A full-width navy hero (`{% block hero %}` in `base.html`) with the headline,
+  a "Find your ride" email box that opens sign-up with the email filled in
+  (`/accounts/signup/?email=...`), and live counts of active organizations and
+  campuses. Signed-in members see **See my matches** instead of the form.
+- An illustration of a matched commute (pure SVG and HTML, no images).
+- "How it works" (`HOW_IT_WORKS`), six feature cards (`FEATURES`), a strip of
+  supported organizations (first 12, linking to their detail pages) and a
+  closing call to action.
+
+`home` builds its context from `organizations.views.active_organizations()`,
+so counts are real and come from two queries.
+
 ## Files
 
 | File | Role |
