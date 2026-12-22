@@ -13,7 +13,7 @@ def test_site_context_processor_returns_expected_keys() -> None:
     request = rf.get("/")
     data = site(request)
 
-    assert data["SITE_NAME"] == "CarpoolCampus"
+    assert data["SITE_NAME"] == "Commutiny"
     assert data["SUPPORT_EMAIL"] == "support@example.com"
     assert data["current_year"] == datetime.now().year
 
@@ -38,7 +38,7 @@ def test_base_footer_renders_site_context(client) -> None:
     content = response.content.decode()
     expected_year = str(datetime.now().year)
 
-    assert f"&copy; {expected_year} CarpoolCampus" in content
+    assert f"&copy; {expected_year} Commutiny" in content
     assert 'href="mailto:support@example.com"' in content
     assert ">support@example.com</a>" in content
 
@@ -67,5 +67,5 @@ def test_template_rendering_with_context_processor() -> None:
     context = RequestContext(request)
     rendered = template.render(context)
 
-    expected = f"{datetime.now().year} - CarpoolCampus - support@example.com"
+    expected = f"{datetime.now().year} - Commutiny - support@example.com"
     assert rendered == expected
