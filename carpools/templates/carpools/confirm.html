@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto rounded-lg border border-slate-200 bg-white p-6">
+  <h1 class="text-xl font-bold text-slate-900">{{ title }}</h1>
+  <p class="mt-2 text-sm text-slate-700">{{ text }}</p>
+  <form method="post" class="mt-5 flex gap-3">
+    {% csrf_token %}
+    <button type="submit" class="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">{{ button }}</button>
+    <a href="{% url 'carpools:list' %}" class="rounded-md border border-slate-300 px-4 py-2 text-sm">Cancel</a>
+  </form>
+</div>
+{% endblock %}

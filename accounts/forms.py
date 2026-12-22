@@ -1,5 +1,7 @@
 """Forms for joining and managing a CarpoolCampus account."""
 
+import re
+
 from django import forms
 from django.contrib.auth import get_user_model, password_validation
 from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm, SetPasswordForm
@@ -95,9 +97,12 @@ class ProfileForm(forms.ModelForm):
 
     class Meta:
         model = MemberProfile
-        fields = ["campus", "role", "home_postal_code"]
-        labels = {"home_postal_code": "Home postal code"}
-        help_texts = {"home_postal_code": "Only the first three characters are shown to others."}
+        fields = ["campus", "role", "home_postal_code", "phone"]
+        labels = {"home_postal_code": "Home postal code", "phone": "Phone (optional)"}
+        help_texts = {
+            "home_postal_code": "Only the first three characters are shown to others.",
+            "phone": "Shown only to the driver or riders you share a carpool with.",
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -106,8 +111,21 @@ class ProfileForm(forms.ModelForm):
         ).order_by("name")
         self.fields["campus"].required = True
         self.fields["home_postal_code"].required = True
+        self.fields["phone"].widget.attrs.update({"type": "tel", "autocomplete": "tel"})
         for field in self.fields.values():
             field.widget.attrs.setdefault("class", INPUT)
+
+    def clean_phone(self) -> str:
+        """Accept any usual way of writing a Canadian number; store "416 555 0123"."""
+        phone = self.cleaned_data["phone"].strip()
+        if not phone:
+            return ""
+        digits = re.sub(r"[\s().+-]", "", phone)
+        if len(digits) == 11 and digits.startswith("1"):
+            digits = digits[1:]
+        if not re.fullmatch(r"[2-9][0-9]{9}", digits):
+            raise forms.ValidationError("Enter a 10-digit phone number, such as 416 555 0123.")
+        return f"{digits[:3]} {digits[3:6]} {digits[6:]}"
 
 
 class DeleteAccountForm(forms.Form):

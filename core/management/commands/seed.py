@@ -14,6 +14,7 @@ from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 
 from accounts.demo import seed_demo_members
+from carpools.demo import seed_demo_carpools
 from matching.demo import seed_demo_home_locations
 from organizations.loader import load_canadian_universities
 from timetables.demo import seed_demo_timetables
@@ -42,6 +43,7 @@ SEED_STEPS = [
     ("Fictional demo members", seed_demo_members),
     ("Demo timetables", seed_demo_timetables),
     ("Demo home locations", seed_demo_home_locations),
+    ("Demo carpools and requests", seed_demo_carpools),
 ]
 
 
