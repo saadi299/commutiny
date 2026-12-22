@@ -8,11 +8,13 @@ from django.utils import timezone
 
 from accounts.models import MemberProfile
 from accounts.permissions import for_organization
+from carpools.ratings import ratings_of
 from matching import cache
 from matching.changes import SHOW_FOR, record_changes
 from matching.distance import distance_between
 from matching.models import MatchChange, MatchingPreference
 from matching.schedule import shared_days, shared_days_from
+from safety.models import Block
 from timetables.models import ClassBlock
 from timetables.services import WEEKDAY_NAMES, CommuteDay, commute_times
 
@@ -28,7 +30,10 @@ COMPATIBLE_ROLES = {
 
 
 def candidates_for(profile: MemberProfile) -> QuerySet[MemberProfile]:
-    """Verified members of the same organization and campus with a compatible role."""
+    """Verified members of the same organization and campus with a compatible role.
+
+    People who blocked, or were blocked by, the member are left out.
+    """
     if profile.campus_id is None:
         return MemberProfile.objects.none()
     qs = for_organization(MemberProfile.objects.all(), profile.organization)
@@ -39,6 +44,8 @@ def candidates_for(profile: MemberProfile) -> QuerySet[MemberProfile]:
             role__in=COMPATIBLE_ROLES[profile.role],
         )
         .exclude(pk=profile.pk)
+        .exclude(pk__in=Block.objects.filter(blocker=profile).values("blocked"))
+        .exclude(pk__in=Block.objects.filter(blocked=profile).values("blocker"))
         .select_related("user", "campus")
     )
 
@@ -56,6 +63,7 @@ class Match:
     score: int
     distance_km: float | None
     shared_days: list[int] = field(default_factory=list)
+    rating: tuple[float, int] | None = None  # (average stars, how many)
 
     @property
     def shared_day_names(self) -> list[str]:
@@ -155,7 +163,12 @@ def ranked_matches(
         and (max_km is None or (km is not None and km <= max_km))
     ][:limit]
     members = candidates_for(profile).in_bulk([entry[0] for entry in chosen])
-    return [Match(members[pk], score, km, days) for pk, score, km, days in chosen if pk in members]
+    ratings = ratings_of(members)
+    return [
+        Match(members[pk], score, km, days, ratings.get(pk))
+        for pk, score, km, days in chosen
+        if pk in members
+    ]
 
 
 def match_with(profile: MemberProfile, other: MemberProfile) -> Match:
@@ -163,7 +176,8 @@ def match_with(profile: MemberProfile, other: MemberProfile) -> Match:
     tolerance = MatchingPreference.for_member(profile).tolerance_minutes
     shared = shared_days(profile, other, tolerance)
     km = distance_between(profile, other)
-    return Match(other, score_from(shared, km), km, shared)
+    rating = ratings_of([other.pk]).get(other.pk)
+    return Match(other, score_from(shared, km), km, shared, rating)
 
 
 def recent_changes(profile: MemberProfile) -> list[MatchChange]:

@@ -7,9 +7,11 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from accounts.models import MemberProfile
 from accounts.permissions import profile_required
-from carpools.forms import SeatsForm
-from carpools.models import Carpool, CarpoolMember, CarpoolRequest
+from carpools.forms import RatingForm, SeatsForm
+from carpools.models import Carpool, CarpoolMember, CarpoolRequest, Rating
+from carpools.ratings import can_rate
 from carpools.services import (
     CannotAccept,
     accept_request,
@@ -185,3 +187,20 @@ def end(request: HttpRequest, pk: int) -> HttpResponse:
         return redirect("carpools:list")
     text = "Every rider leaves the carpool. This cannot be undone."
     return _confirm(request, "End this carpool?", text, "End carpool")
+
+
+@profile_required
+def rate(request: HttpRequest, profile_id: int) -> HttpResponse:
+    """Give a carpool partner one to five stars, or change an earlier rating."""
+    other = get_object_or_404(MemberProfile.objects.select_related("user"), pk=profile_id)
+    if not can_rate(request.member, other):
+        raise Http404
+    rating = Rating.objects.filter(rater=request.member, rated=other).first()
+    form = RatingForm(
+        request.POST or None, instance=rating or Rating(rater=request.member, rated=other)
+    )
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, f"Your rating of {other.first_name} was saved.")
+        return redirect("carpools:list")
+    return render(request, "carpools/rate.html", {"form": form, "other": other})

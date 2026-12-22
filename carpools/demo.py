@@ -1,7 +1,7 @@
 """Demo carpools and requests between the fictional members (seed step)."""
 
 from accounts.models import MemberProfile
-from carpools.models import CarpoolRequest
+from carpools.models import CarpoolRequest, Rating
 from carpools.services import accept_request
 from matching.services import ranked_matches
 
@@ -20,7 +20,9 @@ def seed_demo_carpools(stdout) -> None:
     )
     carpools = requests = 0
     for member in members:
-        matches = [m.profile for m in ranked_matches(member)]
+        # People who share a day first, so the demo carpools make sense.
+        ranked = sorted(ranked_matches(member), key=lambda m: not m.shared_days)
+        matches = [m.profile for m in ranked]
         riders = [p for p in matches if p.role == MemberProfile.ROLE_RIDER]
         for rider in riders[:2]:
             accept_request(
@@ -36,5 +38,11 @@ def seed_demo_carpools(stdout) -> None:
             )
         if len(others) > 1:
             CarpoolRequest.objects.create(sender=member, receiver=others[1])
+        if others:
+            raters = [p for p in matches if p != others[0]][:3]
+            Rating.objects.bulk_create(
+                Rating(rater=rater, rated=others[0], stars=stars)
+                for rater, stars in zip(raters, (5, 4, 5), strict=False)
+            )
         requests += min(len(others), 2)
     stdout.write(f"  {carpools} demo carpools and {requests} pending requests created")

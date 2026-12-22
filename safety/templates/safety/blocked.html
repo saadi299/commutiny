@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Blocked members · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto">
+  <h1 class="text-2xl font-bold text-slate-900">Blocked members</h1>
+  {% if blocks %}
+    <ul class="mt-4 divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white px-4" data-testid="blocked">
+      {% for b in blocks %}
+        <li class="flex items-center justify-between gap-3 py-3 text-sm">
+          <span class="font-medium">{{ b.blocked.first_name }}</span>
+          <form method="post" action="{% url 'safety:unblock' b.blocked.pk %}">{% csrf_token %}<button class="rounded-md border border-slate-300 px-3 py-1.5 text-sm">Unblock<span class="sr-only"> {{ b.blocked.first_name }}</span></button></form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="mt-4 text-slate-600">You have not blocked anyone.</p>
+  {% endif %}
+</div>
+{% endblock %}

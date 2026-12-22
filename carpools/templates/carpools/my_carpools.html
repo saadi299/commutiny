@@ -13,12 +13,12 @@
           <span class="rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-semibold text-brand-800">{% if row.is_driver %}You drive{% else %}You ride{% endif %}</span>
         </div>
         <p class="mt-2 text-sm text-slate-700">Driver: {{ row.carpool.driver.first_name }}</p>
-        {% if not row.is_driver %}{% include "carpools/_contact.html" with person=row.carpool.driver %}{% endif %}
+        {% if not row.is_driver %}{% include "carpools/_contact.html" with person=row.carpool.driver %}{% include "carpools/_partner_links.html" with person=row.carpool.driver %}{% endif %}
         <p class="text-sm text-slate-700">Riders: {% for p in row.riders %}{{ p.first_name }}{% if not forloop.last %}, {% endif %}{% empty %}none yet{% endfor %}</p>
         <p class="mt-1 text-sm text-slate-700">Days everyone shares: {{ row.days|join:", "|default:"none right now" }}</p>
         <p class="mt-1 text-sm text-slate-700" data-testid="seats">Seats: {{ row.riders|length }} of {{ row.carpool.seats }} taken</p>
         {% for p in row.misfits %}
-          <p class="mt-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="misfit">{% if row.is_driver %}You and {{ p.first_name }}{% else %}You and {{ row.carpool.driver.first_name }}{% endif %} no longer share a commute day.</p>
+          <p class="mt-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="misfit">{% if row.is_driver %}You and {{ p.first_name }}{% else %}You and {{ row.carpool.driver.first_name }}{% endif %} share no commute day right now.</p>
         {% endfor %}
         {% if row.news %}
           <div class="mt-2 rounded-md bg-slate-100 px-3 py-2 text-sm text-slate-700" data-testid="commute-news">
@@ -31,7 +31,7 @@
             <ul class="mt-3 divide-y divide-slate-100 border-t border-slate-100" data-testid="rider-list">
               {% for p in row.riders %}
                 <li class="flex flex-wrap items-center justify-between gap-2 py-2">
-                  <div><p class="text-sm font-medium text-slate-900">{{ p.first_name }}</p>{% include "carpools/_contact.html" with person=p %}</div>
+                  <div><p class="text-sm font-medium text-slate-900">{{ p.first_name }}</p>{% include "carpools/_contact.html" with person=p %}{% include "carpools/_partner_links.html" with person=p %}</div>
                   <a href="{% url 'carpools:remove_rider' row.carpool.pk p.pk %}" class="text-xs text-red-700 underline">Remove<span class="sr-only"> {{ p.first_name }}</span></a>
                 </li>
               {% endfor %}

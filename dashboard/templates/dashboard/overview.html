@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}
+
+{% block page_title %}Organization overview{% endblock %}
+
+{% block page %}
+<h1 class="text-2xl font-bold text-slate-900">Overview</h1>
+{% if open_reports %}
+  <p class="mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900" data-testid="open-reports">{{ open_reports }} report{{ open_reports|pluralize }} waiting. <a class="underline" href="{% url 'dashboard:reports' %}">Review</a></p>
+{% endif %}
+<dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="stats">
+  {% for label, value in stats %}
+    <div class="flex flex-col-reverse rounded-lg border border-slate-200 bg-white p-4"><dt class="text-sm text-slate-600">{{ label }}</dt><dd class="text-2xl font-bold text-slate-900">{{ value }}</dd></div>
+  {% endfor %}
+</dl>
+<section class="mt-6 rounded-lg border border-slate-200 bg-white p-4">
+  <table class="w-full text-sm" data-testid="campus-chart">
+    <caption class="mb-3 text-left font-semibold text-slate-900">Members per campus</caption>
+    <thead class="sr-only"><tr><th scope="col">Campus</th><th scope="col">Members</th></tr></thead>
+    <tbody>
+      {% for c in campuses %}
+        <tr title="{{ c.name }}: {{ c.count }} member{{ c.count|pluralize }}">
+          <th scope="row" class="w-1/3 py-1.5 pr-3 text-left font-normal text-slate-700">{{ c.name }}</th>
+          <td class="py-1.5"><div class="flex items-center gap-2"><div class="h-4 rounded-r bg-emerald-600" style="width: calc({{ c.percent }}% * 0.85)" aria-hidden="true"></div><span class="text-slate-900">{{ c.count }}</span></div></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
