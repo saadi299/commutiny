@@ -57,3 +57,9 @@ def test_password_mismatch_and_weak_password(client):
 def test_signup_link_shown_to_visitors(client):
     html = client.get(reverse("core:home")).content.decode()
     assert f'href="{reverse(URL)}"' in html
+
+
+@pytest.mark.django_db
+def test_signup_prefills_email_from_home_page(client):
+    html = client.get(reverse("accounts:signup") + "?email=ana@otu.ca").content.decode()
+    assert 'value="ana@otu.ca"' in html

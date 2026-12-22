@@ -53,3 +53,39 @@ def test_health_endpoint(client):
     response = client.get(reverse("core:health"))
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+@pytest.mark.django_db
+def test_home_hero_has_email_form_for_visitors(client):
+    html = client.get(reverse("core:home")).content.decode()
+    assert 'data-testid="hero-form"' in html
+    assert f'action="{reverse("accounts:signup")}"' in html
+
+
+@pytest.mark.django_db
+def test_home_shows_real_organization_counts(client):
+    from accounts.tests.factories import make_org
+
+    make_org("otu", "Ontario Tech", campuses=2)
+    make_org("uoft", "University of Toronto", campuses=1)
+    response = client.get(reverse("core:home"))
+    assert response.context["organization_count"] == 2
+    assert response.context["campus_count"] == 3
+    assert "Ontario Tech" in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_home_shows_feature_grid(client):
+    response = client.get(reverse("core:home"))
+    assert len(response.context["features"]) == 6
+
+
+@pytest.mark.django_db
+def test_members_see_their_matches_button_instead_of_the_form(client):
+    from accounts.tests.factories import make_member, make_org
+
+    member = make_member(make_org("otu"), "ana")
+    client.force_login(member.user)
+    html = client.get(reverse("core:home")).content.decode()
+    assert 'data-testid="hero-form"' not in html
+    assert "See my matches" in html
