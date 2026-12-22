@@ -1,12 +1,12 @@
 # Getting started
 
-Welcome to CarpoolCampus — a way to share the ride to campus with people from
+Welcome to Commutiny — a way to share the ride to campus with people from
 your own university or organization.
 
 ## What you can do today
 
-- Visit the home page and read how CarpoolCampus works.
-- Visit the About page to learn who CarpoolCampus is for, how matching works, and how your privacy is protected.
+- Visit the home page and read how Commutiny works.
+- Visit the About page to learn who Commutiny is for, how matching works, and how your privacy is protected.
 - Sign up with your organization email.
 - Add your timetable and see your matches.
 - Ask a match to carpool, answer requests and see your carpools.

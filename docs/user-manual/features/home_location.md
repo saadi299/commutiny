@@ -1,6 +1,6 @@
 # Your approximate home location
 
-When you save a postal code on **Edit profile**, CarpoolCampus looks up an
+When you save a postal code on **Edit profile**, Commutiny looks up an
 approximate point for it (using OpenStreetMap) to measure distances to other
 members. The point is never shown to anyone; others still only see your postal area.
 

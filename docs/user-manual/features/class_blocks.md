@@ -1,7 +1,7 @@
 # Class blocks (for site admins)
 
 Each member's weekly classes are stored as class blocks: course, day, start and end
-time, and campus. They are what CarpoolCampus uses to find people with the same
+time, and campus. They are what Commutiny uses to find people with the same
 schedule.
 
 ## Try it

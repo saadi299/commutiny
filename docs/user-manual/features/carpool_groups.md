@@ -1,6 +1,6 @@
 # Carpool groups
 
-When you accept a request, CarpoolCampus forms a carpool:
+When you accept a request, Commutiny forms a carpool:
 - the person who can drive becomes the **driver** (if both can, the one who
   received the request drives);
 - the other person joins as a **rider**;

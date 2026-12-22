@@ -4,7 +4,7 @@ System administrators can create and manage participating universities and insti
 
 ## Viewing Organizations
 
-1. Log in to the Django Admin portal (`/admin/`) using an administrator account (e.g. `admin@carpoolcampus.ca`).
+1. Log in to the Django Admin portal (`/admin/`) using an administrator account (e.g. `admin`).
 2. Under the **Organizations** section, click **Organizations**.
 3. You will see a list of all registered organizations ordered by name, displaying their name, code, province, active status, and creation date.
 

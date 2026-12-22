@@ -2,7 +2,7 @@
 
 ## Overview
 
-The supported organizations page (`/organizations/`) allows prospective and existing members to discover which universities and colleges have active carpool networks on CarpoolCampus. As the list grows across Canadian institutions, users need to quickly find their institution by keyword or narrow down results by province/territory.
+The supported organizations page (`/organizations/`) allows prospective and existing members to discover which universities and colleges have active carpool networks on Commutiny. As the list grows across Canadian institutions, users need to quickly find their institution by keyword or narrow down results by province/territory.
 
 Task 2.7 adds a GET search and filter form that supports:
 - Case-insensitive search (`q`) across organization name and short code.
