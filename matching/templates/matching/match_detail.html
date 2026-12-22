@@ -33,7 +33,20 @@
           <div class="flex justify-between"><dt class="font-medium text-slate-700">Distance</dt><dd class="text-slate-600">{{ distance_points }} of 40 points{% if match.distance_km is not None %} (about {{ match.distance_km|floatformat:0 }} km apart){% else %} (location unknown){% endif %}</dd></div>
           <div class="meter mt-2"><span style="width: calc({{ distance_points }} / 40 * 100%)"></span></div>
         </div>
+        {% if interest_points %}
+        <div>
+          <div class="flex justify-between"><dt class="font-medium text-slate-700">Common ground</dt><dd class="text-slate-600" data-testid="interest-points">+{{ interest_points }} bonus points</dd></div>
+          <div class="meter mt-2"><span style="width: calc({{ interest_points }} / 12 * 100%); background: linear-gradient(90deg, #e75d2a, #ef7d52)"></span></div>
+        </div>
+        {% endif %}
       </dl>
+      {% if match.profile.program or match.profile.hobby_list %}
+        <div class="mt-6">
+          <h3 class="text-sm font-semibold text-slate-700">About {{ match.profile.first_name }}</h3>
+          {% if match.profile.program %}<p class="mt-1 text-sm text-slate-600">{{ match.profile.program }}{% if match.profile.department %} · {{ match.profile.department }}{% endif %}</p>{% endif %}
+          {% if match.profile.hobby_list %}<ul class="mt-2 flex flex-wrap gap-1.5">{% for h in match.profile.hobby_list %}<li class="badge badge-muted">{{ h }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% endif %}
       <div class="mt-6 border-t border-slate-100 pt-4">{% include "safety/_links.html" with person=match.profile %}</div>
     </div>
   </section>
@@ -60,6 +73,7 @@
 
     <section class="card p-6">
       <h2 class="font-display text-lg font-bold text-brand-950">Ride together</h2>
+      {% if match.icebreaker %}<p class="mt-3 flex items-center gap-2 rounded-xl bg-accent-50 px-3 py-2 text-sm font-medium text-accent-600" data-testid="icebreaker">{% include "partials/icon.html" with name="chat" cls="h-4 w-4 shrink-0" %}{{ match.icebreaker }} A good way to say hi.</p>{% endif %}
       {% if pending %}
         <p class="toast mt-4" data-testid="pending">You have a pending request with {{ match.profile.first_name }}. See <a class="font-semibold text-brand-600 underline underline-offset-2" href="{% url 'carpools:inbox' %}">Requests</a>.</p>
       {% else %}

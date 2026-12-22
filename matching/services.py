@@ -11,6 +11,7 @@ from carpools.ratings import ratings_of
 from matching import cache
 from matching.changes import SHOW_FOR, record_changes
 from matching.distance import distance_between, haversine_km
+from matching.interests import icebreaker, interest_points
 from matching.models import MatchChange, MatchingPreference
 from matching.schedule import shared_days, shared_days_from
 from organizations.models import Campus
@@ -88,6 +89,7 @@ class Match:
     distance_km: float | None
     shared_days: list[int] = field(default_factory=list)
     rating: tuple[float, int] | None = None  # (average stars, how many)
+    icebreaker: str = ""
 
     @property
     def shared_day_names(self) -> list[str]:
@@ -105,7 +107,14 @@ def score_from(shared: list[int], distance_km: float | None) -> int:
 
 
 def score_match(a: MemberProfile, b: MemberProfile) -> int:
-    return score_from(shared_days(a, b), distance_between(a, b))
+    return with_interests(score_from(shared_days(a, b), distance_between(a, b)), a, b)
+
+
+def with_interests(score: int, a: MemberProfile, b: MemberProfile) -> int:
+    """Add the common-ground bonus to a score that already shows a real fit."""
+    if score <= 0:
+        return score
+    return min(100, score + interest_points(a, b))
 
 
 def score_parts(shared: list[int], distance_km: float | None) -> tuple[int, int]:
@@ -136,13 +145,17 @@ def calculate_entries(profile: MemberProfile) -> list[list]:
     """
     preference = MatchingPreference.for_member(profile)
     mine = commute_times(profile)
-    candidates = candidates_for(profile).select_related(None).only("home_lat", "home_lng")
+    candidates = (
+        candidates_for(profile)
+        .select_related(None)
+        .only("home_lat", "home_lng", "program", "department", "hobbies")
+    )
     theirs = _commute_days_by_member(candidates)
     entries = []
     for other in candidates:
         shared = shared_days_from(mine, theirs.get(other.pk, {}), preference.tolerance_minutes)
         km = distance_between(profile, other)
-        score = score_from(shared, km)
+        score = with_interests(score_from(shared, km), profile, other)
         too_far = preference.max_distance_km is not None and (
             km is None or km > preference.max_distance_km
         )
@@ -189,7 +202,7 @@ def ranked_matches(
     members = candidates_for(profile).in_bulk([entry[0] for entry in chosen])
     ratings = ratings_of(members)
     return [
-        Match(members[pk], score, km, days, ratings.get(pk))
+        Match(members[pk], score, km, days, ratings.get(pk), icebreaker(profile, members[pk]))
         for pk, score, km, days in chosen
         if pk in members
     ]
@@ -201,7 +214,8 @@ def match_with(profile: MemberProfile, other: MemberProfile) -> Match:
     shared = shared_days(profile, other, tolerance)
     km = distance_between(profile, other)
     rating = ratings_of([other.pk]).get(other.pk)
-    return Match(other, score_from(shared, km), km, shared, rating)
+    score = with_interests(score_from(shared, km), profile, other)
+    return Match(other, score, km, shared, rating, icebreaker(profile, other))
 
 
 def recent_changes(profile: MemberProfile) -> list[MatchChange]:
