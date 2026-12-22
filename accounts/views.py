@@ -19,7 +19,8 @@ def signup(request: HttpRequest) -> HttpResponse:
     """Create a login and a member profile in the organization of the email domain."""
     if request.user.is_authenticated:
         return redirect("core:home")
-    form = SignUpForm(request.POST or None)
+    initial = {"email": request.GET.get("email", "").strip()[:254]}
+    form = SignUpForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         email = form.cleaned_data["email"]
         with transaction.atomic():
