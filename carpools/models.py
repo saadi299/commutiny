@@ -1,6 +1,7 @@
 """Carpool requests between matched members."""
 
 from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q
 
@@ -63,11 +64,19 @@ class CarpoolRequest(models.Model):
 class Carpool(models.Model):
     """A driver and the riders who share their car to one campus."""
 
+    DEFAULT_SEATS = 3
+    MAX_SEATS = 7
+
     campus = models.ForeignKey(
         "organizations.Campus", on_delete=models.CASCADE, related_name="carpools"
     )
     driver = models.ForeignKey(
         MemberProfile, on_delete=models.CASCADE, related_name="driven_carpools"
+    )
+    seats = models.PositiveSmallIntegerField(
+        default=DEFAULT_SEATS,
+        validators=[MinValueValidator(1), MaxValueValidator(MAX_SEATS)],
+        help_text="Seats for riders, not counting the driver.",
     )
     created_at = models.DateTimeField(auto_now_add=True)
 

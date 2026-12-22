@@ -13,8 +13,32 @@
           <span class="rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-semibold text-brand-800">{% if row.is_driver %}You drive{% else %}You ride{% endif %}</span>
         </div>
         <p class="mt-2 text-sm text-slate-700">Driver: {{ row.carpool.driver.first_name }}</p>
+        {% if not row.is_driver %}{% include "carpools/_contact.html" with person=row.carpool.driver %}{% endif %}
         <p class="text-sm text-slate-700">Riders: {% for p in row.riders %}{{ p.first_name }}{% if not forloop.last %}, {% endif %}{% empty %}none yet{% endfor %}</p>
         <p class="mt-1 text-sm text-slate-700">Days everyone shares: {{ row.days|join:", "|default:"none right now" }}</p>
+        <p class="mt-1 text-sm text-slate-700" data-testid="seats">Seats: {{ row.riders|length }} of {{ row.carpool.seats }} taken</p>
+        {% if row.is_driver %}
+          {% if row.riders %}
+            <ul class="mt-3 divide-y divide-slate-100 border-t border-slate-100" data-testid="rider-list">
+              {% for p in row.riders %}
+                <li class="flex flex-wrap items-center justify-between gap-2 py-2">
+                  <div><p class="text-sm font-medium text-slate-900">{{ p.first_name }}</p>{% include "carpools/_contact.html" with person=p %}</div>
+                  <a href="{% url 'carpools:remove_rider' row.carpool.pk p.pk %}" class="text-xs text-red-700 underline">Remove<span class="sr-only"> {{ p.first_name }}</span></a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          <div class="mt-3 flex flex-wrap items-end justify-between gap-3 border-t border-slate-100 pt-3">
+            <form method="post" action="{% url 'carpools:seats' row.carpool.pk %}" class="flex items-end gap-2">
+              {% csrf_token %}
+              <div><label for="{{ row.seats_form.seats.id_for_label }}" class="block text-xs text-slate-600">Rider seats in your car</label>{{ row.seats_form.seats }}</div>
+              <button type="submit" class="rounded-md border border-slate-300 px-3 py-1.5 text-sm">Save</button>
+            </form>
+            <a href="{% url 'carpools:end' row.carpool.pk %}" class="text-sm text-red-700 underline">End carpool</a>
+          </div>
+        {% else %}
+          <a href="{% url 'carpools:leave' row.carpool.pk %}" class="mt-3 inline-block text-sm text-red-700 underline">Leave carpool</a>
+        {% endif %}
       </li>
     {% endfor %}
   </ul>

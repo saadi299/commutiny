@@ -23,7 +23,7 @@ class CarpoolMemberInline(admin.TabularInline):
 
 @admin.register(Carpool)
 class CarpoolAdmin(admin.ModelAdmin):
-    list_display = ("__str__", "driver", "campus", "created_at")
+    list_display = ("__str__", "driver", "campus", "seats", "created_at")
     list_filter = ("campus__organization",)
     list_select_related = ("driver__user", "campus")
     inlines = [CarpoolMemberInline]

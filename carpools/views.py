@@ -8,11 +8,13 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from accounts.permissions import profile_required
-from carpools.models import CarpoolRequest
+from carpools.forms import SeatsForm
+from carpools.models import Carpool, CarpoolMember, CarpoolRequest
 from carpools.services import (
     CannotAccept,
     accept_request,
     carpools_for,
+    set_seats,
     shared_weekdays,
     weekday_names,
 )
@@ -98,7 +100,76 @@ def my_carpools(request: HttpRequest) -> HttpResponse:
             "is_driver": c.driver_id == request.member.pk,
             "riders": [m.profile for m in c.members.all()],
             "days": weekday_names(shared_weekdays(c)),
+            "seats_form": SeatsForm(initial={"seats": c.seats}, auto_id=f"seats-{c.pk}"),
         }
         for c in carpools_for(request.member)
     ]
     return render(request, "carpools/my_carpools.html", {"rows": rows})
+
+
+@profile_required
+@require_POST
+def change_seats(request: HttpRequest, pk: int) -> HttpResponse:
+    """The driver sets how many riders fit in the car."""
+    carpool = get_object_or_404(Carpool, pk=pk, driver=request.member)
+    form = SeatsForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, f"Choose between 1 and {Carpool.MAX_SEATS} seats.")
+    elif set_seats(carpool, form.cleaned_data["seats"]):
+        messages.success(request, "Your seats were updated.")
+    else:
+        messages.error(request, "You have more riders than that. Remove a rider first.")
+    return redirect("carpools:list")
+
+
+def _confirm(request: HttpRequest, title: str, text: str, button: str) -> HttpResponse:
+    return render(
+        request, "carpools/confirm.html", {"title": title, "text": text, "button": button}
+    )
+
+
+@profile_required
+def leave(request: HttpRequest, pk: int) -> HttpResponse:
+    """A rider leaves a carpool."""
+    membership = get_object_or_404(
+        CarpoolMember.objects.select_related("carpool__driver__user"),
+        carpool_id=pk,
+        profile=request.member,
+    )
+    driver = membership.carpool.driver.first_name
+    if request.method == "POST":
+        membership.delete()
+        messages.success(request, f"You left {driver}'s carpool.")
+        return redirect("carpools:list")
+    text = "Your seat becomes free. To come back, you need to send a new request."
+    return _confirm(request, f"Leave {driver}'s carpool?", text, "Leave carpool")
+
+
+@profile_required
+def remove_rider(request: HttpRequest, pk: int, profile_id: int) -> HttpResponse:
+    """The driver removes a rider."""
+    membership = get_object_or_404(
+        CarpoolMember.objects.select_related("profile__user"),
+        carpool_id=pk,
+        carpool__driver=request.member,
+        profile_id=profile_id,
+    )
+    name = membership.profile.first_name
+    if request.method == "POST":
+        membership.delete()
+        messages.success(request, f"{name} is no longer in your carpool.")
+        return redirect("carpools:list")
+    text = "Their seat becomes free, and you no longer see each other's contact details."
+    return _confirm(request, f"Remove {name} from your carpool?", text, "Remove rider")
+
+
+@profile_required
+def end(request: HttpRequest, pk: int) -> HttpResponse:
+    """The driver ends the whole carpool."""
+    carpool = get_object_or_404(Carpool, pk=pk, driver=request.member)
+    if request.method == "POST":
+        carpool.delete()
+        messages.success(request, "Your carpool has ended.")
+        return redirect("carpools:list")
+    text = "Every rider leaves the carpool. This cannot be undone."
+    return _confirm(request, "End this carpool?", text, "End carpool")
