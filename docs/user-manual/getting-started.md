@@ -96,5 +96,7 @@ are fictional.
 - [Leave or end a carpool](features/leave_carpool.md)
 - [Contact your carpool](features/contact_details.md)
 - [When timetables change](features/what_changed.md)
+- [Rate a carpool partner](features/ratings.md)
+- [Report or block someone](features/report_and_block.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)

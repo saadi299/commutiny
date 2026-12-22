@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 61 of 87 items complete.**
+**Progress: 70 of 87 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -93,15 +93,15 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
 ## Phase 8: Organization admin and polish
 
-- ⬜ **8.1** Organization admin role
-- ⬜ **8.2** Organization dashboard
-- ⬜ **8.3** Manage campuses as org admin
-- ⬜ **8.4** Member list for org admins
-- ⬜ **8.5** Members per campus chart
-- ⬜ **8.6** Rate a carpool partner
-- ⬜ **8.7** Show ratings on matches
-- ⬜ **8.8** Report a member
-- ⬜ **8.9** Block a member
+- ✅ **8.1** Organization admin role
+- ✅ **8.2** Organization dashboard
+- ✅ **8.3** Manage campuses as org admin
+- ✅ **8.4** Member list for org admins
+- ✅ **8.5** Members per campus chart
+- ✅ **8.6** Rate a carpool partner
+- ✅ **8.7** Show ratings on matches
+- ✅ **8.8** Report a member
+- ✅ **8.9** Block a member
 - ⬜ **8.10** REST API basics
 - ⬜ **8.11** Timetable API
 - ⬜ **8.12** Matches API

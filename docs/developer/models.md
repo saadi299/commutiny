@@ -22,6 +22,9 @@ this page.
 | carpools | CarpoolRequest | A member asking another to carpool, with status | 6.1 |
 | carpools | Carpool | A driver's carpool to one campus | 6.5 |
 | carpools | CarpoolMember | A rider in a carpool | 6.5 |
+| carpools | Rating | One member's stars for a carpool partner | 8.6 |
+| safety | Report | A report about a member for their organization's admins | 8.8 |
+| safety | Block | Two members hidden from each other | 8.9 |
 
 Planned models are described in [organizations.md](organizations.md) and in the
 roadmap.
