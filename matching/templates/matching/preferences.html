@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Matching preferences · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto rounded-lg border border-slate-200 bg-white p-6">
+  <h1 class="text-xl font-bold text-slate-900">Matching preferences</h1>
+  <p class="mt-1 text-sm text-slate-600">These decide who appears on your Matches page. Other members cannot see them.</p>
+  <form method="post" class="mt-5 space-y-4" novalidate>
+    {% csrf_token %}
+    {% for field in form %}{% include "accounts/_field.html" %}{% endfor %}
+    <div class="flex gap-3">
+      <button type="submit" class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Save</button>
+      <a href="{% url 'matching:list' %}" class="rounded-md border border-slate-300 px-4 py-2 text-sm">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
