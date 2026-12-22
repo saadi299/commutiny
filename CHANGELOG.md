@@ -7,6 +7,12 @@ All notable changes to this project. Newest first.
 - 2026-12-22 · feat(core): add Ontario Tech blue design system and app layout
 - 2026-12-22 · feat(core): add a Render blueprint for free hosting and an admin account on deploy
 - 2026-12-22 · fix(organizations): load Ontario organizations with the right province code
+- 2026-12-22 · feat(matching): show what changed in my matches (ROADMAP 7.8)
+- 2026-12-22 · feat(matching): add nightly reshuffle command (ROADMAP 7.7)
+- 2026-12-22 · feat(carpools): warn when a carpool no longer fits (ROADMAP 7.5)
+- 2026-12-22 · feat(matching): recalculate matches after a change (ROADMAP 7.4)
+- 2026-12-22 · feat(timetables): detect commute changes (ROADMAP 7.3)
+- 2026-12-22 · feat(timetables): import a timetable from CSV (ROADMAP 4.10)
 - 2026-12-22 · feat(accounts): require typing DELETE to confirm account deletion (ROADMAP 3.10)
 - 2026-12-22 · feat(carpools): seed demo carpools (ROADMAP 6.10)
 - 2026-12-22 · feat(carpools): share contact details inside a carpool (ROADMAP 6.9)
