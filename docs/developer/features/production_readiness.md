@@ -30,3 +30,12 @@ Makes the app deployable on a standard Python host. Deploy steps live in
   idempotent, creates no accounts.
 - `core/tests/test_env.py`: boolean and list parsing, SQLite fallback and
   Postgres URL parsing.
+
+## Free hosting
+
+- `render.yaml` describes the Render service; see [../deployment.md](../deployment.md).
+- `RENDER_EXTERNAL_HOSTNAME`, which Render sets, is added to `ALLOWED_HOSTS` and
+  `CSRF_TRUSTED_ORIGINS`.
+- `ensure_admin` creates the first admin from `ADMIN_USERNAME` and
+  `ADMIN_PASSWORD`, because free Render services have no shell. It never changes
+  an existing account. Covered by `core/tests/test_ensure_admin.py`.
