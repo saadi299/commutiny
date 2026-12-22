@@ -22,7 +22,7 @@
           </div>
           <div class="w-40">
             <div class="flex justify-between text-xs text-slate-600"><span>Match</span><span>{{ m.score }}/100</span></div>
-            <div class="mt-1 h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-emerald-500" style="width: {{ m.score }}%"></div></div>
+            <div class="mt-1 h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-500" style="width: {{ m.score }}%"></div></div>
           </div>
         </div>
         <p class="mt-2 text-sm text-slate-700">
@@ -32,7 +32,7 @@
           {% csrf_token %}
           <label class="sr-only" for="msg-{{ m.profile.pk }}">Message to {{ m.profile.first_name }}</label>
           <input id="msg-{{ m.profile.pk }}" name="message" maxlength="300" placeholder="Optional message" class="flex-1 min-w-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm">
-          <button type="submit" class="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700">Ask to carpool</button>
+          <button type="submit" class="rounded-md bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-700">Ask to carpool</button>
         </form>
       </li>
     {% endfor %}
