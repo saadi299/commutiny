@@ -6,6 +6,12 @@ All notable changes to this project. Newest first.
 
 - 2026-12-22 · feat(core): add a Render blueprint for free hosting and an admin account on deploy
 - 2026-12-22 · fix(organizations): load Ontario organizations with the right province code
+- 2026-12-22 · feat(matching): match across nearby organizations by opt-in (ROADMAP 8.15)
+- 2026-12-22 · feat(core): improve accessibility and fix the crowded header (ROADMAP 8.14)
+- 2026-12-22 · feat(api): add API documentation page (ROADMAP 8.13)
+- 2026-12-22 · feat(api): add matches API (ROADMAP 8.12)
+- 2026-12-22 · feat(api): add timetable API (ROADMAP 8.11)
+- 2026-12-22 · feat(api): add REST API basics with access keys (ROADMAP 8.10)
 - 2026-12-22 · feat(safety): block a member (ROADMAP 8.9)
 - 2026-12-22 · feat(safety): report a member (ROADMAP 8.8)
 - 2026-12-22 · feat(matching): show ratings on matches (ROADMAP 8.7)

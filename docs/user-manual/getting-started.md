@@ -97,5 +97,7 @@ are fictional.
 - [When timetables change](features/what_changed.md)
 - [Rate a carpool partner](features/ratings.md)
 - [Report or block someone](features/report_and_block.md)
+- [Match with nearby organizations](features/cross_organization.md)
+- [API for developers](features/api.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
