@@ -36,3 +36,7 @@ page.
   calendar, and each day's classes with **Edit** and **Delete**.
 - **Requests** has two tabs, **Received** and **Sent**. Pending requests you
   received have big **Accept** and **Decline** buttons.
+- **A match's page** shows their score as a ring, bars for how the score is
+  made up, the times on days you share, and a box to ask them to carpool.
+- **Dashboard** (organization admins) has a switch at the top for Overview,
+  Members, Campuses and Reports.

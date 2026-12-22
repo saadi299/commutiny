@@ -47,6 +47,8 @@ only members get the tab bar, and that the theme keeps the brand colours.
 | My profile | Cover banner, large avatar, detail tiles and a settings list |
 | My timetable | Navy commute summary, blue class blocks on the week grid, day cards |
 | Requests | Segmented Received/Sent control and request cards (`carpools/_request_card.html`) |
+| Match detail | Navy profile header with a white score ring, score meters, shared-day table and a Ride together card |
+| Org dashboard | Segmented section switch (`dashboard/base.html`), large stat cards, gradient bars |
 | Forms | `accounts/_field.html` uses `.field-label`, `.field-help` and `.field-error` |
 
 Common old utility strings were mapped to design-system classes (`.card`,
