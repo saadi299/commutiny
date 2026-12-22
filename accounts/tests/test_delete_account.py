@@ -8,7 +8,6 @@ from carpools.models import Carpool, CarpoolMember, CarpoolRequest
 from timetables.models import ClassBlock
 
 URL = "accounts:delete_account"
-PASSWORD = "pass-12345-word"  # noqa: S105
 
 
 @pytest.fixture
@@ -51,31 +50,31 @@ def test_get_does_not_delete(client, org):
 
 
 @pytest.mark.django_db
-def test_wrong_password_keeps_account(client, org):
+def test_wrong_confirmation_keeps_account(client, org):
     member = make_member(org)
     client.force_login(member.user)
-    response = client.post(reverse(URL), {"password": "not-my-password"})
+    response = client.post(reverse(URL), {"confirmation": "WRONG"})
     assert response.status_code == 200
-    assert "That password is not correct." in response.content.decode()
+    assert "Please type DELETE to confirm." in response.content.decode()
     assert get_user_model().objects.filter(pk=member.user.pk).exists()
     assert MemberProfile.objects.filter(pk=member.pk).exists()
 
 
 @pytest.mark.django_db
-def test_empty_password_keeps_account(client, org):
+def test_empty_confirmation_keeps_account(client, org):
     member = make_member(org)
     client.force_login(member.user)
-    response = client.post(reverse(URL), {"password": ""})
+    response = client.post(reverse(URL), {"confirmation": ""})
     assert response.status_code == 200
     assert MemberProfile.objects.filter(pk=member.pk).exists()
 
 
 @pytest.mark.django_db
-def test_correct_password_deletes_and_logs_out(client, org):
+def test_correct_confirmation_deletes_and_logs_out(client, org):
     member = make_member(org)
     user_pk = member.user.pk
     client.force_login(member.user)
-    response = client.post(reverse(URL), {"password": PASSWORD}, follow=True)
+    response = client.post(reverse(URL), {"confirmation": "DELETE"}, follow=True)
     assert response.redirect_chain[-1][0] == reverse("core:home")
     assert "Your account and all your data were deleted." in response.content.decode()
     assert not get_user_model().objects.filter(pk=user_pk).exists()
@@ -105,7 +104,7 @@ def test_deletes_linked_data(client, org):
     CarpoolMember.objects.create(carpool=others_carpool, profile=member)
 
     client.force_login(member.user)
-    client.post(reverse(URL), {"password": PASSWORD})
+    client.post(reverse(URL), {"confirmation": "DELETE"})
 
     assert not ClassBlock.objects.filter(profile_id=member.pk).exists()
     assert not CarpoolRequest.objects.exists()
@@ -121,6 +120,6 @@ def test_only_own_account_is_deleted(client, org):
     neighbour = make_member(org, "next")
     outsider = make_member(make_org("yorku"), "far")
     client.force_login(member.user)
-    client.post(reverse(URL), {"password": PASSWORD})
+    client.post(reverse(URL), {"confirmation": "DELETE"})
     assert set(MemberProfile.objects.values_list("pk", flat=True)) == {neighbour.pk, outsider.pk}
     assert org.members.count() == 1
