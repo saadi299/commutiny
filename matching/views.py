@@ -73,6 +73,7 @@ def match_detail(request: HttpRequest, pk: int) -> HttpResponse:
             "days": [{"mine": mine[d], "theirs": theirs[d]} for d in match.shared_days],
             "schedule_points": schedule_points,
             "distance_points": distance_points,
+            "interest_points": match.score - schedule_points - distance_points,
             "pending": CarpoolRequest.pending_between(member, other).exists(),
         },
     )
