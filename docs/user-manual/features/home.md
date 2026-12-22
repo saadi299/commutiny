@@ -12,6 +12,16 @@ steps:
 3. **Get matched and share the ride** — see people near you with similar
    schedules.
 
+It also shows:
+
+- **Find your ride**: type your school email and press the button to go
+  straight to sign-up with your email already filled in.
+- How many organizations and campuses you can join right now.
+- What makes the app different, the schools that are open to join, and a
+  button to check whether your school is supported.
+
+If you are already signed in, the big button takes you to **your matches**.
+
 ## Try it
 
 1. Start the app (see [Getting started](../getting-started.md)).
