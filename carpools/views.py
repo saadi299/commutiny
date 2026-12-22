@@ -22,6 +22,7 @@ from carpools.services import (
     shared_weekdays,
     weekday_names,
 )
+from matching.map import carpool_map
 from matching.services import candidates_for
 
 
@@ -115,6 +116,9 @@ def my_carpools(request: HttpRequest) -> HttpResponse:
                 p for p in riders_without_shared_day(c) if request.member.pk in (c.driver_id, p.pk)
             ],
             "seats_form": SeatsForm(initial={"seats": c.seats}, auto_id=f"seats-{c.pk}"),
+            "map_data": carpool_map(request.member, c),
+            "map_id": f"carpool-map-{c.pk}",
+            "empty_seats": range(max(c.seats - c.members.count(), 0)),
         }
         for c in carpools
     ]

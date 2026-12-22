@@ -1,0 +1,27 @@
+<li class="card card-hover p-5" data-score="{{ m.score }}" data-person="{{ m.profile.pk }}">
+  <div class="flex items-start gap-4">
+    <span class="avatar">{{ m.profile.first_name|first|upper }}</span>
+    <div class="min-w-0 flex-1">
+      <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <a href="{% url 'matching:detail' m.profile.pk %}" class="font-display text-lg font-bold text-slate-900 hover:text-brand-600">{{ m.profile.first_name }}</a>
+        <span class="badge {% if m.profile.role == 'rider' %}badge-muted{% endif %}">{{ m.profile.get_role_display }}</span>
+        {% if m.profile.organization_id != member.organization_id %}<span class="badge badge-warning">{{ m.profile.organization.name }}</span>{% endif %}
+      </p>
+      <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+        <span class="inline-flex items-center gap-1">{% include "partials/icon.html" with name="pin" cls="h-4 w-4" %}Area {{ m.profile.postal_area|default:"unknown" }}</span>
+        {% if m.distance_km is not None %}<span>about {{ m.distance_km|floatformat:0 }} km away</span>{% endif %}
+        {% if m.rating %}<span class="inline-flex items-center gap-1 text-amber-600" data-testid="rating">★ {{ m.rating.0 }} from {{ m.rating.1 }} ratings</span>{% endif %}
+      </p>
+    </div>
+    <div class="score-ring shrink-0" style="--value: {{ m.score }}" title="Match score {{ m.score }} out of 100"><span>{{ m.score }}</span></div>
+  </div>
+  <div class="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Shared days">
+    {% for index, name in weekdays %}
+      {% if index in m.shared_days %}<span class="badge bg-brand-500 text-white">{{ name }}</span>{% else %}<span class="badge badge-muted opacity-60">{{ name }}</span>{% endif %}
+    {% endfor %}
+    <span class="ml-1 text-sm text-slate-600">
+      {% if m.shared_days %}Shared days: {{ m.shared_day_names|join:", " }}{% else %}No shared days yet; nearby only.{% endif %}
+    </span>
+  </div>
+  {% include "matching/_request_form.html" with profile=m.profile %}
+</li>

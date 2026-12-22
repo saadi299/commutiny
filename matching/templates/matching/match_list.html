@@ -1,66 +1,73 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Matches · {{ SITE_NAME }}{% endblock %}
 
+{% block head %}
+  <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+  <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
+  <script src="{% static 'js/area-map.js' %}" defer></script>
+{% endblock %}
+
 {% block content %}
-<header class="mb-6 flex flex-wrap items-start justify-between gap-3">
+<header class="page-header flex flex-wrap items-end justify-between gap-4">
   <div>
-  <h1 class="text-2xl font-bold text-slate-900">Your matches</h1>
-  <p class="text-sm text-slate-600">People at {{ member.campus.name|default:"your campus" }} who could share your commute, best first.</p>
+    <p class="eyebrow">{{ member.campus.name|default:"Your campus" }}</p>
+    <h1 class="mt-1">Your matches</h1>
+    <p>People at {{ member.campus.name|default:"your campus" }} who could share your commute, best first.</p>
   </div>
   <div class="flex flex-wrap gap-2">
-  <a href="{% url 'matching:changes' %}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">What changed{% if change_count %} ({{ change_count }}){% endif %}</a>
-  <a href="{% url 'matching:preferences' %}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Preferences</a>
+    <a href="{% url 'matching:changes' %}" class="btn btn-secondary">{% include "partials/icon.html" with name="refresh" cls="h-4 w-4" %}What changed{% if change_count %} ({{ change_count }}){% endif %}</a>
+    <a href="{% url 'matching:preferences' %}" class="btn btn-secondary">{% include "partials/icon.html" with name="filter" cls="h-4 w-4" %}Preferences</a>
   </div>
 </header>
 
-<form method="get" class="mb-6 grid items-end gap-3 rounded-lg border border-slate-200 bg-white p-4 sm:grid-cols-4" data-testid="match-filters">
+<form method="get" class="card mb-6 grid grid-cols-3 items-end gap-2 sm:gap-3 p-3 sm:p-4 sm:grid-cols-[1fr_1fr_1fr_auto]" data-testid="match-filters">
   {% for field in filter_form %}
     <div>
-      <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-slate-700">{{ field.label }}</label>
+      <label for="{{ field.id_for_label }}" class="field-label text-xs sm:text-sm">{{ field.label }}</label>
       {{ field }}
     </div>
   {% endfor %}
-  <div class="flex items-center gap-3">
-    <button type="submit" class="rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Filter</button>
-    {% if filtered %}<a href="{% url 'matching:list' %}" class="text-sm text-slate-600 underline">Clear</a>{% endif %}
+  <div class="col-span-3 sm:col-span-1 flex items-center gap-3">
+    <button type="submit" class="btn btn-dark flex-1 sm:flex-none">{% include "partials/icon.html" with name="search" cls="h-4 w-4" %}Filter</button>
+    {% if filtered %}<a href="{% url 'matching:list' %}" class="text-sm font-medium text-slate-600 hover:text-brand-600">Clear</a>{% endif %}
   </div>
 </form>
 
-{% if matches %}
-  <ul class="space-y-3" data-testid="matches">
-    {% for m in matches %}
-      <li class="rounded-lg border border-slate-200 bg-white p-4" data-score="{{ m.score }}">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p class="font-semibold text-slate-900"><a href="{% url 'matching:detail' m.profile.pk %}" class="underline decoration-slate-300 hover:text-brand-700">{{ m.profile.first_name }}</a></p>
-            <p class="text-sm text-slate-500">
-              {{ m.profile.get_role_display }} · area {{ m.profile.postal_area|default:"unknown" }}
-              {% if m.profile.organization_id != member.organization_id %} · <span class="font-medium text-slate-700">{{ m.profile.organization.name }}</span>{% endif %}{% include "matching/_rating.html" with rating=m.rating %}
-              {% if m.distance_km is not None %} · about {{ m.distance_km|floatformat:0 }} km away{% endif %}
-            </p>
-          </div>
-          <div class="w-40">
-            <div class="flex justify-between text-xs text-slate-600"><span>Match</span><span>{{ m.score }}/100</span></div>
-            <div class="mt-1 h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-500" style="width: {{ m.score }}%"></div></div>
-          </div>
-        </div>
-        <p class="mt-2 text-sm text-slate-700">
-          {% if m.shared_days %}Shared days: {{ m.shared_day_names|join:", " }}{% else %}No shared days yet; nearby only.{% endif %}
-        </p>
-        {% include "matching/_request_form.html" with profile=m.profile %}
-      </li>
-    {% endfor %}
-  </ul>
-{% elif filtered %}
-  <div class="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center" data-testid="no-filtered-matches">
-    <p class="font-medium text-slate-900">Nobody fits these filters</p>
-    <p class="mt-1 text-sm text-slate-600"><a class="underline" href="{% url 'matching:list' %}">Clear the filters</a> to see all your matches.</p>
+<div class="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-start">
+  <div class="order-2 lg:order-1">
+    {% if matches %}
+      <p class="mb-3 text-sm font-medium text-slate-500">{{ matches|length }} match{{ matches|length|pluralize:"es" }}</p>
+      <ul class="space-y-4" data-testid="matches">
+        {% for m in matches %}{% include "matching/_match_card.html" %}{% endfor %}
+      </ul>
+    {% elif filtered %}
+      <div class="empty-state" data-testid="no-filtered-matches">
+        <span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-500">{% include "partials/icon.html" with name="filter" cls="h-6 w-6" %}</span>
+        <p class="mt-3 font-display text-lg font-bold text-slate-900">Nobody fits these filters</p>
+        <p class="mt-1 text-sm text-slate-600"><a class="font-semibold text-brand-600 underline" href="{% url 'matching:list' %}">Clear the filters</a> to see all your matches.</p>
+      </div>
+    {% else %}
+      <div class="empty-state" data-testid="no-matches">
+        <span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-500">{% include "partials/icon.html" with name="sparkles" cls="h-6 w-6" %}</span>
+        <p class="mt-3 font-display text-lg font-bold text-slate-900">No matches yet</p>
+        <p class="mt-1 text-sm text-slate-600">Add your classes on <a class="font-semibold text-brand-600 underline" href="{% url 'timetables:timetable' %}">My timetable</a> and your postal code on <a class="font-semibold text-brand-600 underline" href="{% url 'accounts:profile_edit' %}">Edit profile</a>, or loosen your <a class="font-semibold text-brand-600 underline" href="{% url 'matching:preferences' %}">preferences</a>.</p>
+      </div>
+    {% endif %}
   </div>
-{% else %}
-  <div class="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center" data-testid="no-matches">
-    <p class="font-medium text-slate-900">No matches yet</p>
-    <p class="mt-1 text-sm text-slate-600">Add your classes on <a class="underline" href="{% url 'timetables:timetable' %}">My timetable</a> and your postal code on <a class="underline" href="{% url 'accounts:profile_edit' %}">Edit profile</a>, or loosen your <a class="underline" href="{% url 'matching:preferences' %}">preferences</a>.</p>
-  </div>
-{% endif %}
+
+  <aside class="order-1 lg:order-2 lg:sticky lg:top-24" aria-label="Map of rough areas">
+    <div class="card p-2">
+      <div class="map map-tall" data-map="match-map-data" data-testid="match-map" role="img" aria-label="Map showing your campus and the rough areas your matches start from"></div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 py-2 text-xs text-slate-500">
+        <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-full bg-accent-500"></span>Campus</span>
+        <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-full border-2 border-dashed border-brand-800"></span>Your area</span>
+        <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-full bg-brand-500/40 ring-2 ring-brand-500"></span>Matches</span>
+        <span class="ml-auto">Rough areas only, never addresses</span>
+      </div>
+    </div>
+  </aside>
+</div>
+{{ map_data|json_script:"match-map-data" }}
 {% endblock %}

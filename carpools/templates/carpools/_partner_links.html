@@ -1,1 +1,1 @@
-<div class="mt-1 flex gap-3"><a href="{% url 'carpools:rate' person.pk %}" class="text-xs text-brand-700 underline">Rate<span class="sr-only"> {{ person.first_name }}</span></a>{% include "safety/_links.html" %}</div>
+<div class="mt-2 flex flex-wrap items-center gap-3 text-xs font-medium"><a href="{% url 'carpools:rate' person.pk %}" class="inline-flex items-center gap-1 text-brand-600 hover:underline">{% include "partials/icon.html" with name="star" cls="h-3.5 w-3.5" %}Rate<span class="sr-only"> {{ person.first_name }}</span></a>{% include "safety/_links.html" %}</div>

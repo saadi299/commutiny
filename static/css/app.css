@@ -196,6 +196,12 @@ h3,
   font-size: 0.95rem;
 }
 
+.page-header p.eyebrow {
+  margin-top: 0;
+  color: var(--blue);
+  font-size: 0.75rem;
+}
+
 .eyebrow {
   font-size: 0.75rem;
   font-weight: 700;
@@ -499,12 +505,18 @@ main input.inline-input {
 /* ── Maps ────────────────────────────────────────────────────────────────── */
 
 .map {
-  height: 320px;
+  height: 240px;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
   background: #e9f0f7;
   z-index: 0;
+}
+
+@media (min-width: 640px) {
+  .map {
+    height: 320px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -547,5 +559,12 @@ main input.inline-input {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 639px) {
+  main select {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.85rem;
   }
 }
