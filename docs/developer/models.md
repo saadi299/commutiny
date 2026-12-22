@@ -9,7 +9,7 @@ this page.
 | organizations | Organization | Educational institution or organization for member carpooling | 2.1 |
 | organizations | EmailDomain | Email domain associated with an organization for member domain matching | 2.2 |
 | organizations | Campus | Physical campus or location with coordinates and postal code validation | 2.3 |
-| organizations | OrganizationRequest | Request by a user to add a new institution/organization to CarpoolCampus | 2.8 |
+| organizations | OrganizationRequest | Request by a user to add a new institution/organization to Commutiny | 2.8 |
 | accounts | MemberProfile | Member's organization, campus, role and home postal code | 3.1 |
 | timetables | ClassBlock | One weekly class: course, weekday, times, campus | 4.1 |
 | matching | GeocodeCache | Approximate coordinates per postal code (looked up once) | 5.1 |

@@ -1,10 +1,10 @@
 # Request New Organization
 
-Allows prospective students, faculty, or staff to request adding their post-secondary institution or organization to CarpoolCampus.
+Allows prospective students, faculty, or staff to request adding their post-secondary institution or organization to Commutiny.
 
 ## Overview
 
-CarpoolCampus is structured around participating institutions. When a prospective user visits the platform and finds that their university or college is not yet supported, they can submit a public request specifying their institution's name, email domain, contact details, and optional notes.
+Commutiny is structured around participating institutions. When a prospective user visits the platform and finds that their university or college is not yet supported, they can submit a public request specifying their institution's name, email domain, contact details, and optional notes.
 
 Submissions enter the `OrganizationRequest` table with status `new`. Platform administrators can review requests in the Django admin interface and update their status to `approved` or `rejected`.
 

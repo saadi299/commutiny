@@ -4,8 +4,8 @@ Roadmap: 1.1
 
 ## What it does
 
-- Public home page at `/` explaining CarpoolCampus in three steps.
-- About page at `/about/` explaining safety, privacy, and how CarpoolCampus works.
+- Public home page at `/` explaining Commutiny in three steps.
+- About page at `/about/` explaining safety, privacy, and how Commutiny works.
 - Health check at `/health/` returning `{"status": "ok"}` for CI and hosting.
 - `python manage.py seed` command with a demo admin account.
 

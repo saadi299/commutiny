@@ -2,7 +2,7 @@
 
 ## Overview
 
-CarpoolCampus is a single Django project split into small apps, one per area of
+Commutiny is a single Django project split into small apps, one per area of
 the product. Pages are server-rendered Django templates styled with Tailwind.
 A REST API (Django REST Framework) is added in Phase 8 for future mobile clients.
 

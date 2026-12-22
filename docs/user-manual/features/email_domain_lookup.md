@@ -1,10 +1,10 @@
 # Email Domain Management and Lookup
 
-This guide explains how platform administrators manage email domains associated with member institutions in CarpoolCampus.
+This guide explains how platform administrators manage email domains associated with member institutions in Commutiny.
 
 ## Overview
 
-CarpoolCampus is a multi-tenant carpooling platform designed for post-secondary institutions. Each member belongs to exactly one organization, identified automatically by the domain of their institutional email address (for example, `@uwaterloo.ca` or `@mail.utoronto.ca`).
+Commutiny is a multi-tenant carpooling platform designed for post-secondary institutions. Each member belongs to exactly one organization, identified automatically by the domain of their institutional email address (for example, `@uwaterloo.ca` or `@mail.utoronto.ca`).
 
 Administrators can add, update, or remove email domains associated with an institution using the Django Administration panel.
 
@@ -13,7 +13,7 @@ Administrators can add, update, or remove email domains associated with an insti
 ## Prerequisites
 
 To manage institution email domains, you need:
-* An active administrator account on CarpoolCampus.
+* An active administrator account on Commutiny.
 * Access to the Django Admin panel at `/admin/`.
 
 ---

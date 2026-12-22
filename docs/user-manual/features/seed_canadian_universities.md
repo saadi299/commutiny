@@ -1,6 +1,6 @@
 # Seeded Canadian Universities and Campuses
 
-CarpoolCampus comes pre-loaded with verified reference data for Canadian universities, their authorized email domains, and campus locations. This reference data is loaded during development and testing via the database seed command.
+Commutiny comes pre-loaded with verified reference data for Canadian universities, their authorized email domains, and campus locations. This reference data is loaded during development and testing via the database seed command.
 
 ## Supported Institutions
 
@@ -53,6 +53,6 @@ To inspect the seeded organizations, campuses, and email domains as an administr
 
 When students or staff register:
 1. They provide their institutional email address (e.g., `student@ontariotechu.net`).
-2. CarpoolCampus extracts the domain part after the `@` symbol.
+2. Commutiny extracts the domain part after the `@` symbol.
 3. The platform matches the domain against the seeded `EmailDomain` records.
 4. The member is automatically bound to that organization, ensuring carpool matches and timetable sharing remain strictly isolated within their university community.
