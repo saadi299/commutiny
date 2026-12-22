@@ -6,8 +6,8 @@ from organizations.models import OrganizationRequest, validate_domain
 
 INPUT_CLASSES = (
     "w-full rounded-md border border-gray-300 px-3 py-2 text-sm "
-    "focus:border-emerald-500 focus:outline-none focus:ring-1 "
-    "focus:ring-emerald-500"
+    "focus:border-brand-500 focus:outline-none focus:ring-1 "
+    "focus:ring-brand-500"
 )
 
 
