@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 70 of 87 items complete.**
+**Progress: 76 of 87 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -102,12 +102,12 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 - ✅ **8.7** Show ratings on matches
 - ✅ **8.8** Report a member
 - ✅ **8.9** Block a member
-- ⬜ **8.10** REST API basics
-- ⬜ **8.11** Timetable API
-- ⬜ **8.12** Matches API
-- ⬜ **8.13** API documentation page
-- ⬜ **8.14** Accessibility improvements
-- ⬜ **8.15** Cross-organization matching (opt-in)
+- ✅ **8.10** REST API basics
+- ✅ **8.11** Timetable API
+- ✅ **8.12** Matches API
+- ✅ **8.13** API documentation page
+- ✅ **8.14** Accessibility improvements
+- ✅ **8.15** Cross-organization matching (opt-in)
 - ✅ **8.16** Production readiness
 - ⬜ **8.17** Version 1.0 release
 
