@@ -38,3 +38,16 @@ Ontario Tech's navy and blue.
 
 `core/tests/test_layout.py` checks that the stylesheet and theme load, that
 only members get the tab bar, and that the theme keeps the brand colours.
+
+## Screens
+
+| Screen | Pattern |
+| --- | --- |
+| Log in, Sign up | Split card: navy panel (`accounts/_auth_panel.html`) beside the form |
+| My profile | Cover banner, large avatar, detail tiles and a settings list |
+| My timetable | Navy commute summary, blue class blocks on the week grid, day cards |
+| Requests | Segmented Received/Sent control and request cards (`carpools/_request_card.html`) |
+| Forms | `accounts/_field.html` uses `.field-label`, `.field-help` and `.field-error` |
+
+Common old utility strings were mapped to design-system classes (`.card`,
+`.btn`, `.badge`, `.empty-state`), so smaller pages share the same look.

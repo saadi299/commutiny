@@ -26,3 +26,13 @@ page.
 - Press Tab on any page to reveal a **Skip to content** link.
 - Buttons and links show a clear blue outline when focused with the keyboard.
 - Animations are turned off if your device asks for reduced motion.
+
+## Main screens
+
+- **Log in / Sign up** show what the app does next to the form on a laptop.
+- **My profile** shows your details as tiles, with **Blocked members** and
+  **Delete my account** at the bottom.
+- **My timetable** shows your commute times in a navy box, your week as a
+  calendar, and each day's classes with **Edit** and **Delete**.
+- **Requests** has two tabs, **Received** and **Sent**. Pending requests you
+  received have big **Accept** and **Decline** buttons.
