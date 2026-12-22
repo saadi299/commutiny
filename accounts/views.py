@@ -95,7 +95,7 @@ def delete_account(request: HttpRequest) -> HttpResponse:
     Deleting the user cascades to the member profile, classes, commute times,
     carpool requests, carpools they drive and carpool memberships.
     """
-    form = DeleteAccountForm(request.user, request.POST or None)
+    form = DeleteAccountForm(request.POST or None, user=request.user)
     if request.method == "POST" and form.is_valid():
         user = request.user
         with transaction.atomic():

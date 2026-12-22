@@ -111,20 +111,23 @@ class ProfileForm(forms.ModelForm):
 
 
 class DeleteAccountForm(forms.Form):
-    """Confirm account deletion by typing the current password."""
+    """Confirm account deletion by typing DELETE."""
 
-    password = forms.CharField(
-        label="Your password",
-        strip=False,
-        widget=forms.PasswordInput(attrs={"class": INPUT, "autocomplete": "current-password"}),
+    confirmation = forms.CharField(
+        label='Type "DELETE" to confirm',
+        widget=forms.TextInput(attrs={"class": INPUT, "placeholder": "DELETE"}),
     )
 
-    def __init__(self, user, *args, **kwargs):
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop("user", None)
+        if args and not hasattr(args[0], "getlist"):
+            user = args[0]
+            args = args[1:]
         self.user = user
         super().__init__(*args, **kwargs)
 
-    def clean_password(self) -> str:
-        password = self.cleaned_data["password"]
-        if not self.user.check_password(password):
-            raise forms.ValidationError("That password is not correct.")
-        return password
+    def clean_confirmation(self) -> str:
+        confirmation = self.cleaned_data.get("confirmation", "").strip()
+        if confirmation != "DELETE":
+            raise forms.ValidationError("Please type DELETE to confirm.")
+        return confirmation

@@ -13,7 +13,10 @@
     <li>Carpool requests you sent or received</li>
     <li>Your place in any carpool; carpools you drive are closed for their riders</li>
   </ul>
-  <form method="post" class="mt-5 space-y-4" novalidate>
+  <p class="mt-4 text-sm text-slate-700 font-medium">
+    To confirm, please type <strong class="text-red-700 font-mono">DELETE</strong> below:
+  </p>
+  <form method="post" class="mt-4 space-y-4" novalidate>
     {% csrf_token %}
     {% for field in form %}{% include "accounts/_field.html" %}{% endfor %}
     <div class="flex gap-3">
