@@ -16,6 +16,7 @@ matching/        distance, timetable overlap, match scores         (Phase 5)
 carpools/        carpool requests, seats, members                  (Phase 6)
 notifications/   in-app notifications                              (Phase 7)
 dashboard/       organization admin dashboard                      (Phase 8)
+safety/          reports and blocks                                (Phase 8)
 api/             REST endpoints                                    (Phase 8)
 templates/       base layout shared by every page
 data/            reference data (real universities, campuses)

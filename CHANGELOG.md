@@ -7,6 +7,15 @@ All notable changes to this project. Newest first.
 - 2026-12-22 · feat(core): add Ontario Tech blue design system and app layout
 - 2026-12-22 · feat(core): add a Render blueprint for free hosting and an admin account on deploy
 - 2026-12-22 · fix(organizations): load Ontario organizations with the right province code
+- 2026-12-22 · feat(safety): block a member (ROADMAP 8.9)
+- 2026-12-22 · feat(safety): report a member (ROADMAP 8.8)
+- 2026-12-22 · feat(matching): show ratings on matches (ROADMAP 8.7)
+- 2026-12-22 · feat(carpools): rate a carpool partner (ROADMAP 8.6)
+- 2026-12-22 · feat(dashboard): chart members per campus (ROADMAP 8.5)
+- 2026-12-22 · feat(dashboard): add member list for organization admins (ROADMAP 8.4)
+- 2026-12-22 · feat(dashboard): manage campuses as organization admin (ROADMAP 8.3)
+- 2026-12-22 · feat(dashboard): add organization dashboard (ROADMAP 8.2)
+- 2026-12-22 · feat(accounts): add organization admin role (ROADMAP 8.1)
 - 2026-12-22 · feat(matching): show what changed in my matches (ROADMAP 7.8)
 - 2026-12-22 · feat(matching): add nightly reshuffle command (ROADMAP 7.7)
 - 2026-12-22 · feat(carpools): warn when a carpool no longer fits (ROADMAP 7.5)
