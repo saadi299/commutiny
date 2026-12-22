@@ -1,8 +1,10 @@
 """Realistic, fictional weekly timetables for the demo members (seed step).
 
 Classes sit on a shared grid of 80-minute slots, the way universities schedule
-lectures, so demo members on the same campus often share commute times. Slots
-never overlap, so every generated timetable is valid.
+lectures. Like real programs, most members follow one of a few cohort patterns
+per campus (for example Monday-Wednesday-Friday mornings), so classmates share
+commute days the way real students do. Slots never overlap, so every
+generated timetable is valid.
 """
 
 import random
@@ -41,24 +43,61 @@ def make_course_code(style: str, subjects: list[str], rng: random.Random) -> str
     return style.replace("{SUBJ}", rng.choice(subjects)).replace("{NUM}", number)
 
 
+DAY_PATTERNS = [(0, 2, 4), (1, 3), (0, 1, 2, 3), (0, 2, 3, 4), (1, 2, 3, 4), (0, 1, 3, 4)]
+COHORTS_PER_CAMPUS = 3
+COHORT_SHARE = 0.75  # most students follow their program's pattern
+
+
+def make_cohort(rng: random.Random) -> list[tuple[int, int, int]]:
+    """(weekday, first slot, number of slots) for each day of one cohort."""
+    days = rng.choice(DAY_PATTERNS)
+    return [(d, rng.randint(0, 5), rng.randint(1, 2)) for d in days]
+
+
+def random_week(rng: random.Random) -> list[tuple[int, int, int]]:
+    days = sorted(rng.sample(range(5), rng.randint(2, 4)))
+    return [(d, rng.randint(0, 6), 1) for d in days]
+
+
+def slots_for(week: list[tuple[int, int, int]]) -> list[tuple[int, int]]:
+    """Expand (day, first, count) into (day, slot) pairs that fit the grid."""
+    pairs = []
+    for day, first, count in week:
+        first = min(first, len(SLOTS) - count)
+        pairs += [(day, first + i) for i in range(count)]
+    return pairs
+
+
 def seed_demo_timetables(stdout) -> None:
-    """Give each demo member 3-5 weekday classes, unless they already have classes."""
+    """Give each demo member a realistic week (4-10 classes), unless they have classes."""
     rng = random.Random(SEED)  # noqa: S311 - demo data, not security
     styles = course_styles()
+    cohorts: dict[int, list[list[tuple[int, int, int]]]] = {}
     members = (
         MemberProfile.objects.filter(
             user__username__startswith="demo.student", campus__isnull=False
         )
         .exclude(classes__isnull=False)
-        .select_related("organization", "campus")
+        .select_related("user", "organization", "campus")
         .order_by("pk")
     )
     blocks = []
     for member in members:
         style, subjects = styles.get(member.organization.code, ("{SUBJ} {NUM}", ["GEN"]))
-        count = rng.randint(3, 5)
-        chosen = rng.sample([(d, s) for d in range(5) for s in range(len(SLOTS))], count)
-        for weekday, slot in sorted(chosen):
+        options = cohorts.setdefault(
+            member.campus_id, [make_cohort(rng) for _ in range(COHORTS_PER_CAMPUS)]
+        )
+        first_member_on_campus = member.user.username.startswith("demo.student1@")
+        if first_member_on_campus or rng.random() < COHORT_SHARE:
+            week = options[0] if first_member_on_campus else rng.choices(options, (3, 2, 1))[0]
+        else:
+            week = random_week(rng)
+        chosen = slots_for(week)
+        while len(chosen) < 4:  # top up short weeks with a free slot
+            extra = (rng.randrange(5), rng.randrange(len(SLOTS)))
+            if extra not in chosen:
+                chosen.append(extra)
+        for weekday, slot in sorted(set(chosen)):
             start, end = SLOTS[slot]
             blocks.append(
                 ClassBlock(
