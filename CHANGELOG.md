@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-22 · feat(accounts): add program, department and hobbies to profiles (ROADMAP 9.2)
 - 2026-12-22 · feat(timetables): give demo members realistic cohort timetables
 - 2026-12-22 · feat(matching): redesign the match page and organization dashboard
 - 2026-12-22 · feat(core): redesign sign-in, profile, timetable and requests screens
