@@ -9,6 +9,7 @@ from django.urls import reverse
 from django.utils.html import format_html
 from rest_framework.authtoken.models import Token
 
+from accounts.interests import MAX_HOBBIES, MAX_HOBBY_LENGTH, hobby_list
 from accounts.models import MemberProfile
 from organizations.models import Campus
 from organizations.services import organization_for_email
@@ -104,11 +105,28 @@ class ProfileForm(forms.ModelForm):
 
     class Meta:
         model = MemberProfile
-        fields = ["campus", "role", "home_postal_code", "phone", "cross_org"]
-        labels = {"home_postal_code": "Home postal code", "phone": "Phone (optional)"}
+        fields = [
+            "campus",
+            "role",
+            "home_postal_code",
+            "phone",
+            "program",
+            "department",
+            "hobbies",
+            "cross_org",
+        ]
+        labels = {
+            "home_postal_code": "Home postal code",
+            "phone": "Phone (optional)",
+            "program": "Program (optional)",
+            "department": "Department or faculty (optional)",
+            "hobbies": "Hobbies and interests (optional)",
+        }
         help_texts = {
             "home_postal_code": "Only the first three characters are shown to others.",
             "phone": "Shown only to the driver or riders you share a carpool with.",
+            "program": "For example Software Engineering. Shown to your matches.",
+            "hobbies": f"Up to {MAX_HOBBIES}, separated by commas: hiking, chess, jazz.",
         }
 
     def __init__(self, *args, **kwargs):
@@ -125,6 +143,20 @@ class ProfileForm(forms.ModelForm):
             del self.fields["cross_org"]
         for field in self.fields.values():
             field.widget.attrs.setdefault("class", INPUT)
+
+    def clean_hobbies(self) -> str:
+        hobbies = hobby_list(self.cleaned_data["hobbies"])
+        if len(hobbies) > MAX_HOBBIES:
+            raise forms.ValidationError(f"List up to {MAX_HOBBIES} hobbies.")
+        if any(len(h) > MAX_HOBBY_LENGTH for h in hobbies):
+            raise forms.ValidationError(f"Keep each hobby under {MAX_HOBBY_LENGTH} characters.")
+        return ", ".join(hobbies)
+
+    def clean_program(self) -> str:
+        return " ".join(self.cleaned_data["program"].split())
+
+    def clean_department(self) -> str:
+        return " ".join(self.cleaned_data["department"].split())
 
     def clean_phone(self) -> str:
         """Accept any usual way of writing a Canadian number; store "416 555 0123"."""

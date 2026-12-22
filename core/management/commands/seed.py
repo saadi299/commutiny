@@ -13,7 +13,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 
-from accounts.demo import seed_demo_members
+from accounts.demo import seed_demo_interests, seed_demo_members
 from carpools.demo import seed_demo_carpools
 from matching.demo import seed_demo_home_locations
 from organizations.loader import load_canadian_universities
@@ -41,6 +41,7 @@ SEED_STEPS = [
     ("Demo admin account", seed_admin),
     ("Canadian universities, domains, and campuses", load_canadian_universities),
     ("Fictional demo members", seed_demo_members),
+    ("Demo interests", seed_demo_interests),
     ("Demo timetables", seed_demo_timetables),
     ("Demo home locations", seed_demo_home_locations),
     ("Demo carpools and requests", seed_demo_carpools),
