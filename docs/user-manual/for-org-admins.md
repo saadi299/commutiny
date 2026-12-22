@@ -11,5 +11,6 @@ Click **Dashboard** in the header.
 - **Members**: search by name, email or campus.
 - **Campuses**: add or edit a campus. You can only delete one that nobody uses.
 - **Reports**: read what members reported and click **Mark as reviewed**.
+- **Matching with nearby organizations** (on the overview): switch it on or off.
 
 You only see your own organization, and never postal codes or timetables.

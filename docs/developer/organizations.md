@@ -5,7 +5,8 @@
 ## Goals
 
 - Any university, college or company can use CarpoolCampus.
-- Members only see and match with people in their own organization.
+- Members only see and match with people in their own organization, unless both
+  organizations and both members opt in ([details](features/cross_organization.md)).
 - Adding an organization needs no code change, only data.
 
 ## Models
@@ -16,7 +17,7 @@ Organization ✅
   name            str                  e.g. "University of Toronto"
   province        2-letter code
   is_active       bool
-  allow_cross_org bool (Phase 8)
+  allow_cross_org bool                 lets members opt in to nearby organizations
 
 EmailDomain ✅
   organization    FK -> Organization
