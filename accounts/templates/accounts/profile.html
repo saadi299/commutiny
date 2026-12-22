@@ -10,7 +10,7 @@
       <p class="text-sm text-slate-500">{{ member.user.email }}</p>
     </div>
     {% if member.is_verified %}
-      <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">Email confirmed</span>
+      <span class="rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-800">Email confirmed</span>
     {% else %}
       <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Email not confirmed</span>
     {% endif %}
@@ -24,7 +24,7 @@
   </dl>
   <p class="mt-6 text-xs text-slate-500">Other members only ever see the first three characters of your postal code. Your email and phone are shown only to the driver or riders you share a carpool with.</p>
   <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
-    <a href="{% url 'accounts:profile_edit' %}" class="rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">Edit profile</a>
+    <a href="{% url 'accounts:profile_edit' %}" class="rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Edit profile</a>
     <a href="{% url 'safety:blocked' %}" class="text-sm text-slate-600 underline">Blocked members</a>
     <a href="{% url 'accounts:delete_account' %}" class="text-sm text-red-700 underline hover:text-red-800">Delete my account</a>
   </div>

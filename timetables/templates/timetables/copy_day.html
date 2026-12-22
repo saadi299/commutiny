@@ -20,7 +20,7 @@
       {% for error in form.to_weekdays.errors %}<p class="mt-1 text-sm text-red-700">{{ error }}</p>{% endfor %}
     </fieldset>
     <div class="flex gap-3">
-      <button type="submit" class="rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">Copy classes</button>
+      <button type="submit" class="rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Copy classes</button>
       <a href="{% url 'timetables:timetable' %}" class="rounded-md border border-slate-300 px-4 py-2 text-sm">Cancel</a>
     </div>
   </form>
