@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-22 · feat(core): add Ontario Tech blue design system and app layout
 - 2026-12-22 · feat(core): add a Render blueprint for free hosting and an admin account on deploy
 - 2026-12-22 · fix(organizations): load Ontario organizations with the right province code
 - 2026-12-22 · feat(accounts): require typing DELETE to confirm account deletion (ROADMAP 3.10)

@@ -45,6 +45,7 @@ are fictional.
 ## Guides
 
 - [Home page](features/home.md)
+- [Getting around the app](features/design_system.md)
 - [About & Privacy Summary](features/about.md)
 - [Site settings & footer](features/site_settings.md)
 - [Error pages](features/error_pages.md)
