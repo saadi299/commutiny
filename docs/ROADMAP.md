@@ -1,6 +1,6 @@
 # Roadmap
 
-The plan for Commutiny, built one small, working feature at a time.
+The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
 **Progress: 77 of 87 items complete.**
