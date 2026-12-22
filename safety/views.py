@@ -21,7 +21,9 @@ def report(request: HttpRequest, pk: int) -> HttpResponse:
         form.save()
         if form.cleaned_data["also_block"]:
             services.block(request.member, other)
-        messages.success(request, "Thank you. Your organization's admins can now see your report.")
+        messages.success(
+            request, f"Thank you. The admins of {other.organization.name} can now see your report."
+        )
         return redirect("matching:list")
     return render(request, "safety/report.html", {"form": form, "other": other})
 

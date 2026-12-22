@@ -5,7 +5,7 @@
 {% block content %}
 <div class="max-w-md mx-auto rounded-lg border border-slate-200 bg-white p-6">
   <h1 class="text-xl font-bold text-slate-900">Report {{ other.first_name }}</h1>
-  <p class="mt-1 text-sm text-slate-600">Your organization's admins will see this report and your name. {{ other.first_name }} will not. In an emergency, call 911.</p>
+  <p class="mt-1 text-sm text-slate-600">The admins of {{ other.organization.name }} will see this report and your name. {{ other.first_name }} will not. In an emergency, call 911.</p>
   <form method="post" class="mt-5 space-y-4" novalidate>
     {% csrf_token %}
     {% include "accounts/_field.html" with field=form.reason %}

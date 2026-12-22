@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}API · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-8">
+  <header>
+    <h1 class="text-2xl font-bold text-slate-900">API for developers</h1>
+    <p class="mt-1 text-sm text-slate-600">Read your matches and manage your timetable from your own program. The API shows only what you can already see on this site.</p>
+  </header>
+
+  <section class="rounded-lg border border-slate-200 bg-white p-6">
+    <h2 class="font-semibold text-slate-900">Your access key</h2>
+    {% if not user.is_authenticated %}
+      <p class="mt-2 text-sm text-slate-700"><a class="underline" href="{% url 'accounts:login' %}?next={% url 'api:docs' %}">Log in</a> to create a key.</p>
+    {% else %}
+      {% if token %}
+        <p class="mt-2 break-all rounded-md bg-slate-100 p-3 font-mono text-sm" data-testid="api-key">{{ token.key }}</p>
+        <p class="mt-2 text-sm text-slate-700">Keep this key secret. Anyone who has it can use the API as you.</p>
+      {% else %}
+        <p class="mt-2 text-sm text-slate-700">You have no key yet.</p>
+      {% endif %}
+      <div class="mt-4 flex flex-wrap gap-3">
+        <form method="post" action="{% url 'api:new_key' %}">{% csrf_token %}<button class="rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">{% if token %}Replace key{% else %}Create key{% endif %}</button></form>
+        {% if token %}<form method="post" action="{% url 'api:delete_key' %}">{% csrf_token %}<button class="rounded-md border border-slate-300 px-4 py-2 text-sm">Delete key</button></form>{% endif %}
+      </div>
+    {% endif %}
+    <p class="mt-4 text-sm text-slate-700">Send the key with every request:</p>
+    <pre class="mt-2 overflow-x-auto rounded-md bg-slate-100 p-3 text-xs">curl -H "Authorization: Token YOUR_KEY" {{ request.scheme }}://{{ request.get_host }}/api/v1/me/</pre>
+  </section>
+
+  <section class="rounded-lg border border-slate-200 bg-white p-6">
+    <h2 class="font-semibold text-slate-900">Addresses</h2>
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="text-slate-600"><tr><th scope="col" class="py-2 pr-4">Request</th><th scope="col" class="py-2">What it does</th></tr></thead>
+        <tbody class="divide-y divide-slate-100 align-top">
+          <tr><td class="py-2 pr-4 font-mono text-xs">GET /api/v1/me/</td><td class="py-2">Your profile</td></tr>
+          <tr><td class="py-2 pr-4 font-mono text-xs">GET /api/v1/timetable/</td><td class="py-2">Your classes</td></tr>
+          <tr><td class="py-2 pr-4 font-mono text-xs">POST /api/v1/timetable/</td><td class="py-2">Add a class</td></tr>
+          <tr><td class="py-2 pr-4 font-mono text-xs">GET, PATCH, PUT, DELETE /api/v1/timetable/&lt;id&gt;/</td><td class="py-2">Read, change or delete a class</td></tr>
+          <tr><td class="py-2 pr-4 font-mono text-xs">GET /api/v1/matches/</td><td class="py-2">Your 20 best matches. Optional filters: <code>day</code> (0 to 6), <code>max_km</code> (5, 10, 15, 25 or 50) and <code>role</code> (driver or rider)</td></tr>
+          <tr><td class="py-2 pr-4 font-mono text-xs">GET /api/v1/matches/&lt;id&gt;/</td><td class="py-2">One match</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="mt-6 text-sm font-semibold text-slate-900">Adding a class</h3>
+    <pre class="mt-2 overflow-x-auto rounded-md bg-slate-100 p-3 text-xs">{"course_code": "CSCI 2000", "weekday": 0, "start_time": "09:40", "end_time": "11:00"}</pre>
+    <p class="mt-2 text-sm text-slate-700">Weekday 0 is Monday. Leave out <code>campus</code> to use your own. Answers are JSON.</p>
+    <h3 class="mt-6 text-sm font-semibold text-slate-900">When something is wrong</h3>
+    <ul class="mt-2 list-disc pl-5 text-sm text-slate-700">
+      <li><strong>400</strong>: a value is not valid; the answer says which one.</li>
+      <li><strong>401</strong>: the key is missing or wrong.</li>
+      <li><strong>403</strong>: confirm your email first (matches only).</li>
+      <li><strong>404</strong>: not found, or not yours.</li>
+      <li><strong>429</strong>: more than 60 requests in a minute; wait a little.</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

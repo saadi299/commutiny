@@ -34,5 +34,10 @@ def clear_campus(campus_id: int | None) -> None:
         MatchCache.objects.filter(profile__campus_id=campus_id).delete()
 
 
+def clear_cross_organization() -> None:
+    """Forget the matches of everyone who opted in to other organizations."""
+    MatchCache.objects.filter(profile__cross_org=True).delete()
+
+
 def clear_all() -> None:
     MatchCache.objects.all().delete()

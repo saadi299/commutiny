@@ -35,6 +35,11 @@ class MemberProfile(models.Model):
     home_lng = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     phone = models.CharField(max_length=20, blank=True)
     is_verified = models.BooleanField(default=False)
+    cross_org = models.BooleanField(
+        "match me with nearby organizations",
+        default=False,
+        help_text="People there who also said yes can see you as a match, and you them.",
+    )
     is_org_admin = models.BooleanField(
         "organization admin",
         default=False,
@@ -52,6 +57,17 @@ class MemberProfile(models.Model):
         if self.home_postal_code:
             self.home_postal_code = normalize_canadian_postal_code(self.home_postal_code)
         super().save(*args, **kwargs)
+
+    @property
+    def matches_across_organizations(self) -> bool:
+        """Both the member and their organization said yes."""
+        return self.cross_org and self.organization.allow_cross_org
+
+    def may_carpool_with(self, other: "MemberProfile") -> bool:
+        """Same organization, or both sides opted in to matching across organizations."""
+        return self.organization_id == other.organization_id or (
+            self.matches_across_organizations and other.matches_across_organizations
+        )
 
     @property
     def postal_area(self) -> str:

@@ -20,7 +20,7 @@ MATH 1010,Wed,2:10 PM,3:30 PM,</pre>
     {% csrf_token %}
     {% include "accounts/_field.html" with field=form.file %}
     <div class="flex gap-3">
-      <button type="submit" class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Import</button>
+      <button type="submit" class="rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">Import</button>
       <a href="{% url 'timetables:timetable' %}" class="rounded-md border border-slate-300 px-4 py-2 text-sm">Cancel</a>
     </div>
   </form>
