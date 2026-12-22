@@ -1,4 +1,4 @@
 <span class="flex gap-3 text-xs">
-  <a href="{% url 'safety:report' person.pk %}" class="text-slate-600 underline">Report<span class="sr-only"> {{ person.first_name }}</span></a>
-  <a href="{% url 'safety:block' person.pk %}" class="text-slate-600 underline">Block<span class="sr-only"> {{ person.first_name }}</span></a>
+  <a href="{% url 'safety:report' person.pk %}" class="inline-flex items-center gap-1 text-slate-500 hover:text-slate-800 hover:underline">{% include "partials/icon.html" with name="flag" cls="h-3.5 w-3.5" %}Report<span class="sr-only"> {{ person.first_name }}</span></a>
+  <a href="{% url 'safety:block' person.pk %}" class="inline-flex items-center gap-1 text-slate-500 hover:text-slate-800 hover:underline">{% include "partials/icon.html" with name="x" cls="h-3.5 w-3.5" %}Block<span class="sr-only"> {{ person.first_name }}</span></a>
 </span>

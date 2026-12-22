@@ -1,57 +1,112 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}My carpools · {{ SITE_NAME }}{% endblock %}
 
+{% block head %}
+  <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+  <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
+  <script src="{% static 'js/area-map.js' %}" defer></script>
+{% endblock %}
+
 {% block content %}
-<h1 class="text-2xl font-bold text-slate-900">My carpools</h1>
+<header class="page-header flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1>My carpools</h1>
+    <p>The groups you drive or ride with, and who is in them.</p>
+  </div>
+  <a href="{% url 'matching:list' %}" class="btn btn-primary">{% include "partials/icon.html" with name="plus" cls="h-4 w-4" %}Find more people</a>
+</header>
+
 {% if rows %}
-  <ul class="mt-4 space-y-3" data-testid="carpools">
+  <ul class="space-y-6" data-testid="carpools">
     {% for row in rows %}
-      <li class="rounded-lg border border-slate-200 bg-white p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <p class="font-semibold text-slate-900">To {{ row.carpool.campus.name }}</p>
-          <span class="rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-semibold text-brand-800">{% if row.is_driver %}You drive{% else %}You ride{% endif %}</span>
+      <li class="card overflow-hidden">
+        <div class="panel-navy flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+          <div class="flex items-center gap-3">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/15">{% include "partials/icon.html" with name="car" cls="h-5 w-5" %}</span>
+            <div>
+              <p class="font-display text-lg font-bold">To {{ row.carpool.campus.name }}</p>
+              <p class="text-sm text-brand-100/80">Days everyone shares: {{ row.days|join:", "|default:"none right now" }}</p>
+            </div>
+          </div>
+          <span class="badge bg-white text-brand-800">{% if row.is_driver %}You drive{% else %}You ride{% endif %}</span>
         </div>
-        <p class="mt-2 text-sm text-slate-700">Driver: {{ row.carpool.driver.first_name }}</p>
-        {% if not row.is_driver %}{% include "carpools/_contact.html" with person=row.carpool.driver %}{% include "carpools/_partner_links.html" with person=row.carpool.driver %}{% endif %}
-        <p class="text-sm text-slate-700">Riders: {% for p in row.riders %}{{ p.first_name }}{% if not forloop.last %}, {% endif %}{% empty %}none yet{% endfor %}</p>
-        <p class="mt-1 text-sm text-slate-700">Days everyone shares: {{ row.days|join:", "|default:"none right now" }}</p>
-        <p class="mt-1 text-sm text-slate-700" data-testid="seats">Seats: {{ row.riders|length }} of {{ row.carpool.seats }} taken</p>
-        {% for p in row.misfits %}
-          <p class="mt-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="misfit">{% if row.is_driver %}You and {{ p.first_name }}{% else %}You and {{ row.carpool.driver.first_name }}{% endif %} share no commute day right now.</p>
-        {% endfor %}
-        {% if row.news %}
-          <div class="mt-2 rounded-md bg-slate-100 px-3 py-2 text-sm text-slate-700" data-testid="commute-news">
-            <p class="font-medium">Timetable changes in the last two weeks</p>
-            <ul class="mt-1 list-disc pl-5">{% for name, summary in row.news %}<li>{{ name }}: {{ summary }}</li>{% endfor %}</ul>
+
+        <div class="grid gap-6 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+          <div>
+            <div class="flex items-center justify-between gap-3" data-testid="seats">
+              <p class="text-sm font-semibold text-slate-700">Seats: {{ row.riders|length }} of {{ row.carpool.seats }} taken</p>
+              <div class="flex gap-1" aria-hidden="true">
+                {% for p in row.riders %}<span class="h-2.5 w-6 rounded-full bg-brand-500"></span>{% endfor %}{% for _ in row.empty_seats %}<span class="h-2.5 w-6 rounded-full bg-slate-200"></span>{% endfor %}
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl border border-slate-100 bg-slate-50/60 p-4" data-person="{{ row.carpool.driver.pk }}">
+              <div class="flex items-center gap-3">
+                <span class="avatar">{{ row.carpool.driver.first_name|first|upper }}</span>
+                <div>
+                  <p class="font-semibold text-slate-900">Driver: {{ row.carpool.driver.first_name }}</p>
+                  <p class="text-xs text-slate-500">Area {{ row.carpool.driver.postal_area|default:"unknown" }}</p>
+                </div>
+              </div>
+              {% if not row.is_driver %}{% include "carpools/_contact.html" with person=row.carpool.driver %}{% include "carpools/_partner_links.html" with person=row.carpool.driver %}{% endif %}
+            </div>
+
+            <p class="mt-4 text-sm text-slate-700">Riders: {% for p in row.riders %}{{ p.first_name }}{% if not forloop.last %}, {% endif %}{% empty %}none yet{% endfor %}</p>
+
+            {% if row.is_driver and row.riders %}
+              <ul class="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-100" data-testid="rider-list">
+                {% for p in row.riders %}
+                  <li class="flex flex-wrap items-start justify-between gap-2 p-4" data-person="{{ p.pk }}">
+                    <div class="flex gap-3">
+                      <span class="avatar avatar-sm">{{ p.first_name|first|upper }}</span>
+                      <div><p class="text-sm font-semibold text-slate-900">{{ p.first_name }}</p>{% include "carpools/_contact.html" with person=p %}{% include "carpools/_partner_links.html" with person=p %}</div>
+                    </div>
+                    <a href="{% url 'carpools:remove_rider' row.carpool.pk p.pk %}" class="btn btn-ghost btn-sm text-red-700">Remove<span class="sr-only"> {{ p.first_name }}</span></a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+
+            {% for p in row.misfits %}
+              <p class="toast toast-warning mt-3" data-testid="misfit">{% if row.is_driver %}You and {{ p.first_name }}{% else %}You and {{ row.carpool.driver.first_name }}{% endif %} share no commute day right now.</p>
+            {% endfor %}
+            {% if row.news %}
+              <div class="mt-3 rounded-xl bg-brand-50 px-4 py-3 text-sm text-slate-700" data-testid="commute-news">
+                <p class="font-semibold text-brand-900">Timetable changes in the last two weeks</p>
+                <ul class="mt-1 list-disc pl-5">{% for name, summary in row.news %}<li>{{ name }}: {{ summary }}</li>{% endfor %}</ul>
+              </div>
+            {% endif %}
+
+            <div class="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-slate-100 pt-4">
+              {% if row.is_driver %}
+                <form method="post" action="{% url 'carpools:seats' row.carpool.pk %}" class="flex items-end gap-2">
+                  {% csrf_token %}
+                  <div class="w-44"><label for="{{ row.seats_form.seats.id_for_label }}" class="field-label text-xs">Rider seats in your car</label>{{ row.seats_form.seats }}</div>
+                  <button type="submit" class="btn btn-secondary">Save</button>
+                </form>
+                <a href="{% url 'carpools:end' row.carpool.pk %}" class="btn btn-ghost text-red-700">End carpool</a>
+              {% else %}
+                <a href="{% url 'carpools:leave' row.carpool.pk %}" class="btn btn-ghost text-red-700">Leave carpool</a>
+              {% endif %}
+            </div>
           </div>
-        {% endif %}
-        {% if row.is_driver %}
-          {% if row.riders %}
-            <ul class="mt-3 divide-y divide-slate-100 border-t border-slate-100" data-testid="rider-list">
-              {% for p in row.riders %}
-                <li class="flex flex-wrap items-center justify-between gap-2 py-2">
-                  <div><p class="text-sm font-medium text-slate-900">{{ p.first_name }}</p>{% include "carpools/_contact.html" with person=p %}{% include "carpools/_partner_links.html" with person=p %}</div>
-                  <a href="{% url 'carpools:remove_rider' row.carpool.pk p.pk %}" class="text-xs text-red-700 underline">Remove<span class="sr-only"> {{ p.first_name }}</span></a>
-                </li>
-              {% endfor %}
-            </ul>
-          {% endif %}
-          <div class="mt-3 flex flex-wrap items-end justify-between gap-3 border-t border-slate-100 pt-3">
-            <form method="post" action="{% url 'carpools:seats' row.carpool.pk %}" class="flex items-end gap-2">
-              {% csrf_token %}
-              <div><label for="{{ row.seats_form.seats.id_for_label }}" class="block text-xs text-slate-600">Rider seats in your car</label>{{ row.seats_form.seats }}</div>
-              <button type="submit" class="rounded-md border border-slate-300 px-3 py-1.5 text-sm">Save</button>
-            </form>
-            <a href="{% url 'carpools:end' row.carpool.pk %}" class="text-sm text-red-700 underline">End carpool</a>
+
+          <div>
+            <div class="map" data-map="carpool-map-{{ row.carpool.pk }}" role="img" aria-label="Map of the campus and the rough areas the group starts from"></div>
+            <p class="mt-2 text-xs text-slate-500">Rough areas only. Agree on exact pickup spots together.</p>
+            {{ row.map_data|json_script:row.map_id }}
           </div>
-        {% else %}
-          <a href="{% url 'carpools:leave' row.carpool.pk %}" class="mt-3 inline-block text-sm text-red-700 underline">Leave carpool</a>
-        {% endif %}
+        </div>
       </li>
     {% endfor %}
   </ul>
 {% else %}
-  <p class="mt-6 text-slate-600" data-testid="no-carpools">You are not in a carpool yet. Ask a match from the <a class="underline" href="{% url 'matching:list' %}">Matches</a> page.</p>
+  <div class="empty-state" data-testid="no-carpools">
+    <span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-500">{% include "partials/icon.html" with name="car" cls="h-6 w-6" %}</span>
+    <p class="mt-3 font-display text-lg font-bold text-slate-900">No carpools yet</p>
+    <p class="mt-1 text-sm text-slate-600">You are not in a carpool yet. Ask a match from the <a class="font-semibold text-brand-600 underline" href="{% url 'matching:list' %}">Matches</a> page.</p>
+  </div>
 {% endif %}
 {% endblock %}

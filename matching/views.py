@@ -10,6 +10,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from accounts.permissions import profile_required
 from carpools.models import CarpoolRequest
 from matching.forms import MatchFilterForm, MatchingPreferenceForm
+from matching.map import match_map
 from matching.models import MatchingPreference
 from matching.services import (
     candidates_for,
@@ -19,6 +20,8 @@ from matching.services import (
     score_parts,
 )
 from timetables.services import commute_times
+
+WEEKDAYS_SHORT = list(enumerate(["Mon", "Tue", "Wed", "Thu", "Fri"]))
 
 
 def verified_required(view: Callable[..., HttpResponse]) -> Callable[..., HttpResponse]:
@@ -38,11 +41,14 @@ def verified_required(view: Callable[..., HttpResponse]) -> Callable[..., HttpRe
 def match_list(request: HttpRequest) -> HttpResponse:
     form = MatchFilterForm(request.GET)
     filters = form.filters()
+    matches = ranked_matches(request.member, **filters)
     return render(
         request,
         "matching/match_list.html",
         {
-            "matches": ranked_matches(request.member, **filters),
+            "matches": matches,
+            "map_data": match_map(request.member, matches),
+            "weekdays": WEEKDAYS_SHORT,
             "member": request.member,
             "filter_form": form,
             "filtered": bool(filters),
