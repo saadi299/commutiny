@@ -1,6 +1,7 @@
 from django import forms
 
 from organizations.models import Campus
+from timetables.csv_import import MAX_BYTES
 from timetables.models import ClassBlock
 
 INPUT = "mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
@@ -59,3 +60,16 @@ class CopyDayForm(forms.Form):
         if source is not None and targets and set(targets) == {source}:
             self.add_error("to_weekdays", "Choose at least one other day.")
         return cleaned
+
+
+class ImportForm(forms.Form):
+    file = forms.FileField(
+        label="CSV file",
+        widget=forms.ClearableFileInput(attrs={"class": INPUT, "accept": ".csv,text/csv"}),
+    )
+
+    def clean_file(self):
+        file = self.cleaned_data["file"]
+        if file.size > MAX_BYTES:
+            raise forms.ValidationError("This file is too large for a timetable.")
+        return file

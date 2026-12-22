@@ -17,6 +17,15 @@
         <p class="text-sm text-slate-700">Riders: {% for p in row.riders %}{{ p.first_name }}{% if not forloop.last %}, {% endif %}{% empty %}none yet{% endfor %}</p>
         <p class="mt-1 text-sm text-slate-700">Days everyone shares: {{ row.days|join:", "|default:"none right now" }}</p>
         <p class="mt-1 text-sm text-slate-700" data-testid="seats">Seats: {{ row.riders|length }} of {{ row.carpool.seats }} taken</p>
+        {% for p in row.misfits %}
+          <p class="mt-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="misfit">{% if row.is_driver %}You and {{ p.first_name }}{% else %}You and {{ row.carpool.driver.first_name }}{% endif %} no longer share a commute day.</p>
+        {% endfor %}
+        {% if row.news %}
+          <div class="mt-2 rounded-md bg-slate-100 px-3 py-2 text-sm text-slate-700" data-testid="commute-news">
+            <p class="font-medium">Timetable changes in the last two weeks</p>
+            <ul class="mt-1 list-disc pl-5">{% for name, summary in row.news %}<li>{{ name }}: {{ summary }}</li>{% endfor %}</ul>
+          </div>
+        {% endif %}
         {% if row.is_driver %}
           {% if row.riders %}
             <ul class="mt-3 divide-y divide-slate-100 border-t border-slate-100" data-testid="rider-list">

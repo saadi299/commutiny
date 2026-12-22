@@ -5,7 +5,8 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from accounts.permissions import profile_required
-from timetables.forms import ClassBlockForm, CopyDayForm
+from timetables.csv_import import ImportProblem, import_timetable
+from timetables.forms import ClassBlockForm, CopyDayForm, ImportForm
 from timetables.models import ClassBlock
 from timetables.services import commute_days, copy_day, week_grid
 
@@ -94,3 +95,20 @@ def copy_day_view(request: HttpRequest) -> HttpResponse:
             )
         return redirect("timetables:timetable")
     return render(request, "timetables/copy_day.html", {"form": form})
+
+
+@profile_required
+def import_classes(request: HttpRequest) -> HttpResponse:
+    """Add classes from a CSV file."""
+    form = ImportForm(request.POST or None, request.FILES or None)
+    problems = []
+    if request.method == "POST" and form.is_valid():
+        try:
+            added, existing = import_timetable(request.member, form.cleaned_data["file"].read())
+        except ImportProblem as exc:
+            problems = exc.problems
+        else:
+            note = f" {existing} were already there." if existing else ""
+            messages.success(request, f"Imported {added} class(es).{note}")
+            return redirect("timetables:timetable")
+    return render(request, "timetables/import.html", {"form": form, "problems": problems})

@@ -67,3 +67,45 @@ class MatchCache(models.Model):
 
     def __str__(self) -> str:
         return f"Cached matches of {self.profile}"
+
+
+class MatchChange(models.Model):
+    """How a member's match with one other person last changed."""
+
+    profile = models.ForeignKey(
+        "accounts.MemberProfile", on_delete=models.CASCADE, related_name="match_changes"
+    )
+    other = models.ForeignKey("accounts.MemberProfile", on_delete=models.CASCADE, related_name="+")
+    # Empty means "was not a match" (old) or "is no longer a match" (new).
+    old_score = models.PositiveSmallIntegerField(null=True, blank=True)
+    new_score = models.PositiveSmallIntegerField(null=True, blank=True)
+    detected_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["-detected_at", "-new_score"]
+        constraints = [
+            models.UniqueConstraint(fields=["profile", "other"], name="unique_match_change")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.profile} and {self.other}: {self.old_score} to {self.new_score}"
+
+    @property
+    def kind(self) -> str:
+        if self.old_score is None:
+            return "new"
+        if self.new_score is None:
+            return "gone"
+        return "better" if self.new_score > self.old_score else "weaker"
+
+
+class MatchSnapshot(models.Model):
+    """The match scores a member had when last calculated, to notice what changed since."""
+
+    profile = models.OneToOneField(
+        "accounts.MemberProfile", on_delete=models.CASCADE, related_name="match_snapshot"
+    )
+    scores = models.JSONField(default=dict)  # {"<member id>": score}
+
+    def __str__(self) -> str:
+        return f"Match scores of {self.profile}"
