@@ -4,9 +4,15 @@ Roadmap: 4.7
 
 ## What it does
 `timetables.demo.seed_demo_timetables` (a `seed` step) gives every demo member
-3–5 classes on weekdays between 08:10 and 20:00, on their own campus.
+a realistic week of 4–10 classes on weekdays between 08:10 and 20:00, on
+their own campus.
 
 ## Design
+- Each campus gets three cohort patterns (`make_cohort`): a set of days such as
+  Monday-Wednesday-Friday, a start slot per day and one or two back-to-back
+  classes. Three in four members follow a cohort (weighted 3:2:1), the rest get
+  a random week (`random_week`). `demo.student1@…` always follows the first
+  cohort, so the demo login has classmates with several shared days.
 - Classes use a shared grid of eight 80-minute slots (like real lecture blocks),
   so members on the same campus often share commute times, which makes matching
   interesting, and generated classes can never overlap.
