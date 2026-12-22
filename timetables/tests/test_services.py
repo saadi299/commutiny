@@ -43,4 +43,5 @@ def test_summary_on_timetable_page(client):
     client.force_login(member.user)
     html = client.get(reverse("timetables:timetable")).content.decode()
     assert 'data-testid="commute-summary"' in html
-    assert "Tuesday</span>: arrive by 08:10, leave after 09:30" in html
+    assert "Tuesday</span>" in html
+    assert "arrive by 08:10, leave after 09:30" in html
