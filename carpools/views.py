@@ -14,6 +14,8 @@ from carpools.services import (
     CannotAccept,
     accept_request,
     carpools_for,
+    commute_news,
+    riders_without_shared_day,
     set_seats,
     shared_weekdays,
     weekday_names,
@@ -94,15 +96,25 @@ def apply_status(carpool_request: CarpoolRequest, status: str) -> None:
 @profile_required
 def my_carpools(request: HttpRequest) -> HttpResponse:
     """Carpools the member drives or rides in."""
+    carpools = list(carpools_for(request.member))
+    news = commute_news(request.member, carpools)
     rows = [
         {
             "carpool": c,
             "is_driver": c.driver_id == request.member.pk,
             "riders": [m.profile for m in c.members.all()],
             "days": weekday_names(shared_weekdays(c)),
+            "news": [
+                (person.first_name, change.summary)
+                for person in [c.driver, *(m.profile for m in c.members.all())]
+                for change in news.get(person.pk, [])
+            ],
+            "misfits": [
+                p for p in riders_without_shared_day(c) if request.member.pk in (c.driver_id, p.pk)
+            ],
             "seats_form": SeatsForm(initial={"seats": c.seats}, auto_id=f"seats-{c.pk}"),
         }
-        for c in carpools_for(request.member)
+        for c in carpools
     ]
     return render(request, "carpools/my_carpools.html", {"rows": rows})
 

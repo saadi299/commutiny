@@ -10,14 +10,15 @@
   </div>
   <div class="flex flex-wrap gap-2">
     {% if has_classes %}<a href="{% url 'timetables:copy_day' %}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Copy a day</a>{% endif %}
-    <a href="{% url 'timetables:add' %}" class="rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Add a class</a>
+    <a href="{% url 'timetables:import' %}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Import</a>
+    <a href="{% url 'timetables:add' %}" class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Add a class</a>
   </div>
 </header>
 
 {% if has_classes %}
-  <section class="mb-6 rounded-lg border border-brand-200 bg-brand-50 p-4" data-testid="commute-summary">
-    <h2 class="font-semibold text-brand-900">Your commute</h2>
-    <ul class="mt-2 grid gap-1 text-sm text-brand-900 sm:grid-cols-2">
+  <section class="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 p-4" data-testid="commute-summary">
+    <h2 class="font-semibold text-emerald-900">Your commute</h2>
+    <ul class="mt-2 grid gap-1 text-sm text-emerald-900 sm:grid-cols-2">
       {% for day in commute %}
         <li><span class="font-medium">{{ day.name }}</span>: arrive by {{ day.arrive|time:"H:i" }}, leave after {{ day.leave|time:"H:i" }}</li>
       {% endfor %}
@@ -35,10 +36,10 @@
           <div class="border-t border-slate-100" style="grid-column: 2 / -1; grid-row: {{ row }} / span {{ grid.rows_per_hour }};" aria-hidden="true"></div>
         {% endfor %}
         {% for item in grid.classes %}
-          <a href="{% url 'timetables:edit' item.block.pk %}" class="z-10 m-0.5 overflow-hidden rounded-md border border-brand-300 bg-brand-100 px-1.5 py-1 text-brand-900 hover:bg-brand-200" style="grid-column: {{ item.column }}; grid-row: {{ item.row }} / span {{ item.span }};" title="Edit {{ item.block.course_code }}">
+          <a href="{% url 'timetables:edit' item.block.pk %}" class="z-10 m-0.5 overflow-hidden rounded-md border border-emerald-300 bg-emerald-100 px-1.5 py-1 text-emerald-900 hover:bg-emerald-200" style="grid-column: {{ item.column }}; grid-row: {{ item.row }} / span {{ item.span }};" title="Edit {{ item.block.course_code }}">
             <span class="block font-semibold">{{ item.block.course_code }}</span>
             <span class="block">{{ item.block.start_time|time:"H:i" }}–{{ item.block.end_time|time:"H:i" }}</span>
-            <span class="block truncate text-brand-800">{{ item.block.campus.name }}</span>
+            <span class="block truncate text-emerald-800">{{ item.block.campus.name }}</span>
           </a>
         {% endfor %}
       </div>
@@ -66,7 +67,7 @@
   <div class="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center" data-testid="timetable-empty">
     <p class="font-medium text-slate-900">No classes yet</p>
     <p class="mt-1 text-sm text-slate-600">Add your weekly classes so we can find people with the same schedule.</p>
-    <a href="{% url 'timetables:add' %}" class="mt-4 inline-block underline text-brand-700">Add your first class</a>
+    <a href="{% url 'timetables:add' %}" class="mt-4 inline-block underline text-emerald-700">Add your first class</a>
   </div>
 {% endif %}
 {% endblock %}

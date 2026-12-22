@@ -70,3 +70,47 @@ class ClassBlock(models.Model):
             .exclude(pk=self.pk)
             .order_by("start_time")
         )
+
+
+class CommuteSnapshot(models.Model):
+    """A member's arrival and departure times when we last looked, to notice later changes."""
+
+    profile = models.OneToOneField(
+        MemberProfile, on_delete=models.CASCADE, related_name="commute_snapshot"
+    )
+    # {"0": ["09:00", "15:00"], ...}: weekday -> arrive, leave
+    days = models.JSONField(default=dict)
+    taken_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> str:
+        return f"Commute of {self.profile} on {self.taken_at:%Y-%m-%d}"
+
+
+class CommuteChange(models.Model):
+    """One weekday on which a member's commute times changed. Empty times mean no classes."""
+
+    profile = models.ForeignKey(
+        MemberProfile, on_delete=models.CASCADE, related_name="commute_changes"
+    )
+    weekday = models.PositiveSmallIntegerField(choices=ClassBlock.WEEKDAYS)
+    old_arrive = models.TimeField(null=True, blank=True)
+    old_leave = models.TimeField(null=True, blank=True)
+    new_arrive = models.TimeField(null=True, blank=True)
+    new_leave = models.TimeField(null=True, blank=True)
+    detected_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-detected_at", "weekday"]
+
+    def __str__(self) -> str:
+        return f"{self.profile}: {self.summary}"
+
+    @property
+    def summary(self) -> str:
+        day = self.get_weekday_display()
+        if self.new_arrive is None:
+            return f"no longer on campus on {day}"
+        times = f"{self.new_arrive:%H:%M}–{self.new_leave:%H:%M}"
+        if self.old_arrive is None:
+            return f"now on campus on {day}, {times}"
+        return f"{day} is now {times} (was {self.old_arrive:%H:%M}–{self.old_leave:%H:%M})"
