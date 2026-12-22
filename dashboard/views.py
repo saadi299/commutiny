@@ -145,3 +145,15 @@ def report_review(request: HttpRequest, pk: int) -> HttpResponse:
     report.save(update_fields=["status", "reviewed_at"])
     messages.success(request, "The report was marked as reviewed.")
     return redirect("dashboard:reports")
+
+
+@org_admin_required
+@require_POST
+def cross_org(request: HttpRequest) -> HttpResponse:
+    """Switch matching with nearby organizations on or off."""
+    org = request.organization
+    org.allow_cross_org = request.POST.get("allow") == "yes"
+    org.save(update_fields=["allow_cross_org"])
+    state = "on" if org.allow_cross_org else "off"
+    messages.success(request, f"Matching with nearby organizations is now {state}.")
+    return redirect("dashboard:overview")

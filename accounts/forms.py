@@ -7,6 +7,7 @@ from django.contrib.auth import get_user_model, password_validation
 from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm, SetPasswordForm
 from django.urls import reverse
 from django.utils.html import format_html
+from rest_framework.authtoken.models import Token
 
 from accounts.models import MemberProfile
 from organizations.models import Campus
@@ -91,13 +92,19 @@ class StyledSetPasswordForm(SetPasswordForm):
         for field in self.fields.values():
             field.widget.attrs.update({"class": INPUT})
 
+    def save(self, commit=True):
+        """A new password also ends any API access key, in case someone else had it."""
+        user = super().save(commit)
+        Token.objects.filter(user=user).delete()
+        return user
+
 
 class ProfileForm(forms.ModelForm):
     """Edit campus, role and home postal code. Campuses are limited to the own organization."""
 
     class Meta:
         model = MemberProfile
-        fields = ["campus", "role", "home_postal_code", "phone"]
+        fields = ["campus", "role", "home_postal_code", "phone", "cross_org"]
         labels = {"home_postal_code": "Home postal code", "phone": "Phone (optional)"}
         help_texts = {
             "home_postal_code": "Only the first three characters are shown to others.",
@@ -112,6 +119,10 @@ class ProfileForm(forms.ModelForm):
         self.fields["campus"].required = True
         self.fields["home_postal_code"].required = True
         self.fields["phone"].widget.attrs.update({"type": "tel", "autocomplete": "tel"})
+        if self.instance.organization.allow_cross_org:
+            self.fields["cross_org"].widget.attrs["class"] = "mt-2 block h-4 w-4"
+        else:
+            del self.fields["cross_org"]
         for field in self.fields.values():
             field.widget.attrs.setdefault("class", INPUT)
 

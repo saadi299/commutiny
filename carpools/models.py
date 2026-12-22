@@ -45,7 +45,7 @@ class CarpoolRequest(models.Model):
             return
         if self.sender_id == self.receiver_id:
             raise ValidationError("You cannot send a carpool request to yourself.")
-        if self.sender.organization_id != self.receiver.organization_id:
+        if not self.sender.may_carpool_with(self.receiver):
             raise ValidationError("Carpool requests are only possible inside your organization.")
         if (
             self.status == self.PENDING

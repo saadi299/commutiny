@@ -19,6 +19,8 @@ from organizations.models import Organization
 
 DEMO_PASSWORD = "carpool-demo"  # noqa: S105 - development-only demo accounts
 TOTAL_MEMBERS = 300
+# Downtown neighbours whose demo members may match with each other.
+CROSS_ORG_CODES = ("tmu", "uoft")
 SEED = 2026
 LDU_LETTERS = "ABCEGHJKLMNPRSTVWXYZ"
 
@@ -48,6 +50,7 @@ def seed_demo_members(stdout) -> None:
     if not orgs:
         stdout.write("  no organizations yet; run the organizations step first")
         return
+    Organization.objects.filter(code__in=CROSS_ORG_CODES).update(allow_cross_org=True)
     fake = Faker("en_CA")
     fake.seed_instance(SEED)
     rng = random.Random(SEED)  # noqa: S311 - demo data, not security
@@ -100,6 +103,7 @@ def seed_demo_members(stdout) -> None:
                 role=role,
                 home_postal_code=postal,
                 is_verified=True,
+                cross_org=org.code in CROSS_ORG_CODES,
                 is_org_admin=email.startswith("demo.student1@"),
             )
             for email, org, campus, role, postal in plans

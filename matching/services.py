@@ -1,19 +1,19 @@
-"""Who a member can be matched with, always inside their own organization."""
+"""Who a member can be matched with: their own organization, plus others only by opt-in."""
 
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from django.db.models import Max, Min, QuerySet
+from django.db.models import Max, Min, Q, QuerySet
 from django.utils import timezone
 
 from accounts.models import MemberProfile
-from accounts.permissions import for_organization
 from carpools.ratings import ratings_of
 from matching import cache
 from matching.changes import SHOW_FOR, record_changes
-from matching.distance import distance_between
+from matching.distance import distance_between, haversine_km
 from matching.models import MatchChange, MatchingPreference
 from matching.schedule import shared_days, shared_days_from
+from organizations.models import Campus
 from safety.models import Block
 from timetables.models import ClassBlock
 from timetables.services import WEEKDAY_NAMES, CommuteDay, commute_times
@@ -29,24 +29,48 @@ COMPATIBLE_ROLES = {
 }
 
 
+NEARBY_CAMPUS_KM = 5  # e.g. two downtown universities a short walk or ride apart
+
+
+def nearby_campuses(campus: Campus) -> list[int]:
+    """Ids of other organizations' campuses close enough to share a ride to."""
+    others = Campus.objects.filter(organization__allow_cross_org=True).exclude(
+        organization_id=campus.organization_id
+    )
+    return [
+        c.pk
+        for c in others
+        if haversine_km(campus.lat, campus.lng, c.lat, c.lng) <= NEARBY_CAMPUS_KM
+    ]
+
+
 def candidates_for(profile: MemberProfile) -> QuerySet[MemberProfile]:
     """Verified members of the same organization and campus with a compatible role.
 
-    People who blocked, or were blocked by, the member are left out.
+    When the member and their organization opted in, also members who opted in at
+    campuses of other participating organizations nearby. People who blocked,
+    or were blocked by, the member are left out.
     """
     if profile.campus_id is None:
         return MemberProfile.objects.none()
-    qs = for_organization(MemberProfile.objects.all(), profile.organization)
+    reachable = Q(organization=profile.organization, campus_id=profile.campus_id)
+    if profile.matches_across_organizations:
+        reachable |= Q(
+            cross_org=True,
+            organization__allow_cross_org=True,
+            organization__is_active=True,
+            campus__in=nearby_campuses(profile.campus),
+        ) & ~Q(organization=profile.organization)
     return (
-        qs.filter(
-            campus_id=profile.campus_id,
+        MemberProfile.objects.filter(
+            reachable,
             is_verified=True,
             role__in=COMPATIBLE_ROLES[profile.role],
         )
         .exclude(pk=profile.pk)
         .exclude(pk__in=Block.objects.filter(blocker=profile).values("blocked"))
         .exclude(pk__in=Block.objects.filter(blocked=profile).values("blocker"))
-        .select_related("user", "campus")
+        .select_related("user", "campus", "organization")
     )
 
 

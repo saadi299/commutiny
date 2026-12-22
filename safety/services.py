@@ -19,7 +19,7 @@ def known_to(member: MemberProfile) -> QuerySet[MemberProfile]:
             | Q(blocks_received__blocker=member)
         )
         .exclude(pk=member.pk)
-        .select_related("user")
+        .select_related("user", "organization")
         .distinct()
     )
 

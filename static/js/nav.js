@@ -1,12 +1,21 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const toggleBtn = document.getElementById("mobile-menu-button");
+  const button = document.getElementById("mobile-menu-button");
   const menu = document.getElementById("mobile-menu");
+  if (!button || !menu) return;
 
-  if (toggleBtn && menu) {
-    toggleBtn.addEventListener("click", function () {
-      const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
-      toggleBtn.setAttribute("aria-expanded", !isExpanded);
-      menu.classList.toggle("hidden");
-    });
+  function setOpen(open) {
+    button.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("hidden", !open);
   }
+
+  button.addEventListener("click", function () {
+    setOpen(button.getAttribute("aria-expanded") !== "true");
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      button.focus();
+    }
+  });
 });

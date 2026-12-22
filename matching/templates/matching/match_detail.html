@@ -9,7 +9,7 @@
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h1 class="text-xl font-bold text-slate-900">{{ match.profile.first_name }}</h1>
-        <p class="text-sm text-slate-500">{{ match.profile.get_role_display }} · {{ match.profile.campus.name }} · area {{ match.profile.postal_area|default:"unknown" }}{% include "matching/_rating.html" with rating=match.rating %}</p>
+        <p class="text-sm text-slate-500">{{ match.profile.get_role_display }} · {{ match.profile.campus.name }} · area {{ match.profile.postal_area|default:"unknown" }}{% if match.profile.organization_id != request.member.organization_id %} · <span class="font-medium text-slate-700">{{ match.profile.organization.name }}</span>{% endif %}{% include "matching/_rating.html" with rating=match.rating %}</p>
       </div>
       <p class="text-2xl font-bold text-emerald-700" data-testid="score">{{ match.score }}<span class="text-sm font-normal text-slate-500">/100</span></p>
     </div>
