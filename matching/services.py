@@ -1,14 +1,18 @@
 """Who a member can be matched with, always inside their own organization."""
 
+from collections import defaultdict
 from dataclasses import dataclass, field
 
-from django.db.models import QuerySet
+from django.db.models import Max, Min, QuerySet
 
 from accounts.models import MemberProfile
 from accounts.permissions import for_organization
+from matching import cache
 from matching.distance import distance_between
+from matching.models import MatchingPreference
 from matching.schedule import shared_days, shared_days_from
-from timetables.services import WEEKDAY_NAMES, commute_days
+from timetables.models import ClassBlock
+from timetables.services import WEEKDAY_NAMES, CommuteDay, commute_times
 
 COMPATIBLE_ROLES = {
     MemberProfile.ROLE_RIDER: [MemberProfile.ROLE_DRIVER, MemberProfile.ROLE_BOTH],
@@ -70,17 +74,90 @@ def score_match(a: MemberProfile, b: MemberProfile) -> int:
     return score_from(shared_days(a, b), distance_between(a, b))
 
 
-def ranked_matches(profile: MemberProfile, limit: int = 20) -> list[Match]:
-    """Best candidates first; zero scores dropped. Two queries plus one for the member."""
-    mine = commute_days(profile.classes.all())
-    results = []
-    for other in candidates_for(profile).prefetch_related("classes"):
-        shared = shared_days_from(mine, commute_days(other.classes.all()))
+def score_parts(shared: list[int], distance_km: float | None) -> tuple[int, int]:
+    """(schedule points, distance points) that add up to the score."""
+    schedule = score_from(shared, None)
+    return schedule, score_from(shared, distance_km) - schedule
+
+
+def _commute_days_by_member(members: QuerySet[MemberProfile]) -> dict[int, dict[int, CommuteDay]]:
+    """Commute days of many members in one query: the database finds first start and last end."""
+    rows = (
+        ClassBlock.objects.filter(profile__in=members.values("pk"))
+        .order_by()
+        .values_list("profile_id", "weekday")
+        .annotate(Min("start_time"), Max("end_time"))
+    )
+    days: dict[int, dict[int, CommuteDay]] = defaultdict(dict)
+    for profile_id, weekday, arrive, leave in rows:
+        days[profile_id][weekday] = CommuteDay(weekday, arrive, leave)
+    return days
+
+
+def calculate_entries(profile: MemberProfile) -> list[list]:
+    """[[member id, score, km, shared weekdays], ...] best first, within the preferences.
+
+    Reads only coordinates and commute times, never whole members, so it stays
+    quick on a large campus. Four queries, however many candidates there are.
+    """
+    preference = MatchingPreference.for_member(profile)
+    mine = commute_times(profile)
+    candidates = candidates_for(profile).select_related(None).only("home_lat", "home_lng")
+    theirs = _commute_days_by_member(candidates)
+    entries = []
+    for other in candidates:
+        shared = shared_days_from(mine, theirs.get(other.pk, {}), preference.tolerance_minutes)
         km = distance_between(profile, other)
         score = score_from(shared, km)
-        if score > 0:
-            results.append(Match(other, score, km, shared))
-    results.sort(
-        key=lambda m: (-m.score, m.distance_km if m.distance_km is not None else 1e9, m.profile.pk)
-    )
-    return results[:limit]
+        too_far = preference.max_distance_km is not None and (
+            km is None or km > preference.max_distance_km
+        )
+        if score > 0 and not too_far and len(shared) >= preference.min_shared_days:
+            entries.append([other.pk, score, km, shared])
+    entries.sort(key=lambda e: (-e[1], e[2] if e[2] is not None else 1e9, e[0]))
+    return entries
+
+
+def match_entries(profile: MemberProfile) -> list[list]:
+    """calculate_entries(), remembered until something it depends on changes."""
+    entries = cache.load(profile.pk)
+    if entries is None:
+        entries = calculate_entries(profile)
+        cache.store(profile.pk, entries)
+    return entries
+
+
+def ranked_matches(
+    profile: MemberProfile,
+    limit: int = 20,
+    *,
+    day: int | None = None,
+    max_km: int | None = None,
+    role: str | None = None,
+) -> list[Match]:
+    """Best candidates first, optionally filtered; zero scores dropped.
+
+    Scores may come from the cache, but who is allowed is read fresh each time,
+    so someone who left, changed campus or is no longer verified never appears.
+    """
+    allowed_qs = candidates_for(profile)
+    if role:
+        allowed_qs = allowed_qs.filter(role__in=[role, MemberProfile.ROLE_BOTH])
+    allowed = set(allowed_qs.values_list("pk", flat=True))
+    chosen = [
+        (pk, score, km, days)
+        for pk, score, km, days in match_entries(profile)
+        if pk in allowed
+        and (day is None or day in days)
+        and (max_km is None or (km is not None and km <= max_km))
+    ][:limit]
+    members = candidates_for(profile).in_bulk([entry[0] for entry in chosen])
+    return [Match(members[pk], score, km, days) for pk, score, km, days in chosen if pk in members]
+
+
+def match_with(profile: MemberProfile, other: MemberProfile) -> Match:
+    """How well two members fit, using the first member's own time tolerance."""
+    tolerance = MatchingPreference.for_member(profile).tolerance_minutes
+    shared = shared_days(profile, other, tolerance)
+    km = distance_between(profile, other)
+    return Match(other, score_from(shared, km), km, shared)

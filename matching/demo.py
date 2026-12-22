@@ -5,6 +5,7 @@ from decimal import Decimal
 from math import asin, atan2, cos, degrees, radians, sin
 
 from accounts.models import MemberProfile
+from matching import cache
 from matching.distance import EARTH_RADIUS_KM
 
 SEED = 2026
@@ -36,4 +37,5 @@ def seed_demo_home_locations(stdout) -> None:
             float(m.campus.lat), float(m.campus.lng), rng.uniform(2, 20), rng.uniform(0, 360)
         )
     MemberProfile.objects.bulk_update(members, ["home_lat", "home_lng"], batch_size=200)
+    cache.clear_all()  # bulk changes send no signals
     stdout.write(f"  {len(members)} demo home locations set")

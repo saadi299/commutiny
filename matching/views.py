@@ -1,17 +1,77 @@
-"""The Matches page: people at your campus who could share your commute."""
+"""The Matches pages: people at your campus who could share your commute."""
 
+from collections.abc import Callable
+from functools import wraps
+
+from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from accounts.permissions import profile_required
-from matching.services import ranked_matches
+from carpools.models import CarpoolRequest
+from matching.forms import MatchFilterForm, MatchingPreferenceForm
+from matching.models import MatchingPreference
+from matching.services import candidates_for, match_with, ranked_matches, score_parts
+from timetables.services import commute_times
 
 
-@profile_required
+def verified_required(view: Callable[..., HttpResponse]) -> Callable[..., HttpResponse]:
+    """Like profile_required, and shows "Confirm your email first" to unverified members."""
+
+    @profile_required
+    @wraps(view)
+    def wrapper(request: HttpRequest, *args, **kwargs) -> HttpResponse:
+        if not request.member.is_verified:
+            return render(request, "matching/verify_first.html", status=403)
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
+@verified_required
 def match_list(request: HttpRequest) -> HttpResponse:
-    member = request.member
-    if not member.is_verified:
-        return render(request, "matching/verify_first.html", status=403)
+    form = MatchFilterForm(request.GET)
+    filters = form.filters()
     return render(
-        request, "matching/match_list.html", {"matches": ranked_matches(member), "member": member}
+        request,
+        "matching/match_list.html",
+        {
+            "matches": ranked_matches(request.member, **filters),
+            "member": request.member,
+            "filter_form": form,
+            "filtered": bool(filters),
+        },
     )
+
+
+@verified_required
+def match_detail(request: HttpRequest, pk: int) -> HttpResponse:
+    """Why one candidate fits: score breakdown and the times on the days you share."""
+    member = request.member
+    other = get_object_or_404(candidates_for(member), pk=pk)
+    match = match_with(member, other)
+    mine, theirs = commute_times(member), commute_times(other)
+    schedule_points, distance_points = score_parts(match.shared_days, match.distance_km)
+    return render(
+        request,
+        "matching/match_detail.html",
+        {
+            "match": match,
+            "days": [{"mine": mine[d], "theirs": theirs[d]} for d in match.shared_days],
+            "schedule_points": schedule_points,
+            "distance_points": distance_points,
+            "pending": CarpoolRequest.pending_between(member, other).exists(),
+        },
+    )
+
+
+@verified_required
+def preferences(request: HttpRequest) -> HttpResponse:
+    form = MatchingPreferenceForm(
+        request.POST or None, instance=MatchingPreference.for_member(request.member)
+    )
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Your matching preferences were saved.")
+        return redirect("matching:list")
+    return render(request, "matching/preferences.html", {"form": form})
