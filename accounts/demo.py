@@ -100,6 +100,7 @@ def seed_demo_members(stdout) -> None:
                 role=role,
                 home_postal_code=postal,
                 is_verified=True,
+                is_org_admin=email.startswith("demo.student1@"),
             )
             for email, org, campus, role, postal in plans
         ],

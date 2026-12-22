@@ -104,3 +104,28 @@ class CarpoolMember(models.Model):
 
     def __str__(self) -> str:
         return f"{self.profile} in {self.carpool}"
+
+
+class Rating(models.Model):
+    """How one carpool partner rated another. Rating again replaces the first one."""
+
+    STARS = [
+        (5, "5 stars: great"),
+        (4, "4 stars"),
+        (3, "3 stars"),
+        (2, "2 stars"),
+        (1, "1 star: poor"),
+    ]
+
+    rater = models.ForeignKey(MemberProfile, on_delete=models.CASCADE, related_name="ratings_given")
+    rated = models.ForeignKey(
+        MemberProfile, on_delete=models.CASCADE, related_name="ratings_received"
+    )
+    stars = models.PositiveSmallIntegerField(choices=STARS)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["rater", "rated"], name="unique_rating")]
+
+    def __str__(self) -> str:
+        return f"{self.rater} rated {self.rated}: {self.stars}"

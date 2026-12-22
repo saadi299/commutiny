@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from carpools.models import Carpool, CarpoolMember, CarpoolRequest
+from carpools.models import Carpool, CarpoolMember, CarpoolRequest, Rating
 
 
 @admin.register(CarpoolRequest)
@@ -27,3 +27,15 @@ class CarpoolAdmin(admin.ModelAdmin):
     list_filter = ("campus__organization",)
     list_select_related = ("driver__user", "campus")
     inlines = [CarpoolMemberInline]
+
+
+@admin.register(Rating)
+class RatingAdmin(admin.ModelAdmin):
+    list_display = ("rated", "stars", "rater", "updated_at")
+    raw_id_fields = ("rated", "rater")
+    list_select_related = (
+        "rated__user",
+        "rated__organization",
+        "rater__user",
+        "rater__organization",
+    )

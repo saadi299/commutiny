@@ -1,0 +1,4 @@
+<span class="flex gap-3 text-xs">
+  <a href="{% url 'safety:report' person.pk %}" class="text-slate-600 underline">Report<span class="sr-only"> {{ person.first_name }}</span></a>
+  <a href="{% url 'safety:block' person.pk %}" class="text-slate-600 underline">Block<span class="sr-only"> {{ person.first_name }}</span></a>
+</span>

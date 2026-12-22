@@ -48,6 +48,8 @@ INSTALLED_APPS = [
     "timetables",
     "matching",
     "carpools",
+    "safety",
+    "dashboard",
 ]
 
 MIDDLEWARE = [
