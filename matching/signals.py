@@ -9,7 +9,7 @@ from django.dispatch import receiver
 
 from accounts.models import MemberProfile
 from matching.cache import clear_campus, clear_member
-from matching.models import MatchingPreference
+from matching.models import MatchingPreference, MatchSnapshot
 from timetables.models import ClassBlock
 
 
@@ -32,3 +32,5 @@ def profile_changed(instance: MemberProfile, **kwargs) -> None:
 @receiver([post_save, post_delete], sender=MatchingPreference)
 def preference_changed(instance: MatchingPreference, **kwargs) -> None:
     clear_member(instance.profile_id)
+    # New preferences are the member's own choice, not news: start comparing afresh.
+    MatchSnapshot.objects.filter(profile_id=instance.profile_id).delete()

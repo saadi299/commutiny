@@ -4,12 +4,14 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from django.db.models import Max, Min, QuerySet
+from django.utils import timezone
 
 from accounts.models import MemberProfile
 from accounts.permissions import for_organization
 from matching import cache
+from matching.changes import SHOW_FOR, record_changes
 from matching.distance import distance_between
-from matching.models import MatchingPreference
+from matching.models import MatchChange, MatchingPreference
 from matching.schedule import shared_days, shared_days_from
 from timetables.models import ClassBlock
 from timetables.services import WEEKDAY_NAMES, CommuteDay, commute_times
@@ -124,6 +126,7 @@ def match_entries(profile: MemberProfile) -> list[list]:
     if entries is None:
         entries = calculate_entries(profile)
         cache.store(profile.pk, entries)
+        record_changes(profile, entries)
     return entries
 
 
@@ -161,3 +164,14 @@ def match_with(profile: MemberProfile, other: MemberProfile) -> Match:
     shared = shared_days(profile, other, tolerance)
     km = distance_between(profile, other)
     return Match(other, score_from(shared, km), km, shared)
+
+
+def recent_changes(profile: MemberProfile) -> list[MatchChange]:
+    """Changes of the last two weeks, only about people the member may still see."""
+    return list(
+        MatchChange.objects.filter(
+            profile=profile,
+            detected_at__gt=timezone.now() - SHOW_FOR,
+            other__in=candidates_for(profile).values("pk"),
+        ).select_related("other__user")
+    )

@@ -11,7 +11,13 @@ from accounts.permissions import profile_required
 from carpools.models import CarpoolRequest
 from matching.forms import MatchFilterForm, MatchingPreferenceForm
 from matching.models import MatchingPreference
-from matching.services import candidates_for, match_with, ranked_matches, score_parts
+from matching.services import (
+    candidates_for,
+    match_with,
+    ranked_matches,
+    recent_changes,
+    score_parts,
+)
 from timetables.services import commute_times
 
 
@@ -40,6 +46,7 @@ def match_list(request: HttpRequest) -> HttpResponse:
             "member": request.member,
             "filter_form": form,
             "filtered": bool(filters),
+            "change_count": len(recent_changes(request.member)),
         },
     )
 
@@ -75,3 +82,10 @@ def preferences(request: HttpRequest) -> HttpResponse:
         messages.success(request, "Your matching preferences were saved.")
         return redirect("matching:list")
     return render(request, "matching/preferences.html", {"form": form})
+
+
+@verified_required
+def changes(request: HttpRequest) -> HttpResponse:
+    """New, better, weaker and lost matches of the last two weeks."""
+    ranked_matches(request.member)  # make sure the latest changes are noticed
+    return render(request, "matching/changes.html", {"changes": recent_changes(request.member)})
