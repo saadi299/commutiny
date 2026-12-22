@@ -181,7 +181,7 @@ class TestOrganizationRequestAdmin:
         """Admin changelist can filter organization requests by status."""
         admin_user = User.objects.create_superuser(
             username="admin",
-            email="admin@carpoolcampus.ca",
+            email="admin@example.com",
             password="adminpassword123",
         )
         client.force_login(admin_user)
