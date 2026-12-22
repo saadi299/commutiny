@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Copy a day · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto rounded-lg border border-slate-200 bg-white p-6">
+  <h1 class="text-xl font-bold text-slate-900">Copy a day</h1>
+  <p class="mt-1 text-sm text-slate-600">Same course, times and campus on each day you pick. Classes that would overlap one already there are skipped.</p>
+  <form method="post" class="mt-5 space-y-4" novalidate>
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}<p class="text-sm text-red-700">{{ error }}</p>{% endfor %}
+    {% include "accounts/_field.html" with field=form.from_weekday %}
+    <fieldset>
+      <legend class="block text-sm font-medium text-slate-700">{{ form.to_weekdays.label }}</legend>
+      <div class="mt-2 grid grid-cols-2 gap-2 text-sm text-slate-700">
+        {% for choice in form.to_weekdays %}
+          <label class="flex items-center gap-2" for="{{ choice.id_for_label }}">{{ choice.tag }} {{ choice.choice_label }}</label>
+        {% endfor %}
+      </div>
+      {% for error in form.to_weekdays.errors %}<p class="mt-1 text-sm text-red-700">{{ error }}</p>{% endfor %}
+    </fieldset>
+    <div class="flex gap-3">
+      <button type="submit" class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Copy classes</button>
+      <a href="{% url 'timetables:timetable' %}" class="rounded-md border border-slate-300 px-4 py-2 text-sm">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

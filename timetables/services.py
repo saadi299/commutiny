@@ -96,3 +96,40 @@ def week_grid(blocks: Iterable[ClassBlock]) -> WeekGrid | None:
         classes=classes,
         rows=(last_hour - first_hour) * per_hour,
     )
+
+
+# Copy a day ----------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class CopyResult:
+    created: list[ClassBlock]
+    skipped: list[tuple[ClassBlock, int]]  # (source class, target weekday) that would overlap
+
+
+def copy_day(profile, from_weekday: int, to_weekdays: Iterable[int]) -> CopyResult:
+    """Copy one member's classes from one weekday onto other weekdays.
+
+    Course, times and campus are kept. A copy that would overlap a class
+    already on the target day is skipped rather than saved, so running the
+    same copy twice changes nothing.
+    """
+    sources = list(ClassBlock.objects.filter(profile=profile, weekday=from_weekday))
+    created: list[ClassBlock] = []
+    skipped: list[tuple[ClassBlock, int]] = []
+    for weekday in sorted(set(to_weekdays) - {from_weekday}):
+        for source in sources:
+            copy = ClassBlock(
+                profile=profile,
+                course_code=source.course_code,
+                weekday=weekday,
+                start_time=source.start_time,
+                end_time=source.end_time,
+                campus_id=source.campus_id,
+            )
+            if copy.overlapping().exists():
+                skipped.append((source, weekday))
+                continue
+            copy.save()
+            created.append(copy)
+    return CopyResult(created, skipped)
