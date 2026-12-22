@@ -3,13 +3,13 @@
 {% block title %}Block {{ other.first_name }} · {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-<div class="max-w-md mx-auto rounded-lg border border-slate-200 bg-white p-6">
-  <h1 class="text-xl font-bold text-slate-900">Block {{ other.first_name }}?</h1>
+<div class="max-w-md mx-auto card p-6 sm:p-8">
+  <h1 class="font-display text-2xl font-extrabold text-brand-950">Block {{ other.first_name }}?</h1>
   <p class="mt-2 text-sm text-slate-700">You will no longer see each other in matches or send each other requests. Waiting requests are cancelled, and if one of you rides with the other, that ride ends. We do not tell {{ other.first_name }}.</p>
   <form method="post" class="mt-5 flex gap-3">
     {% csrf_token %}
-    <button type="submit" class="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Block</button>
-    <a href="{% url 'matching:list' %}" class="rounded-md border border-slate-300 px-4 py-2 text-sm">Cancel</a>
+    <button type="submit" class="btn btn-danger">Block</button>
+    <a href="{% url 'matching:list' %}" class="btn btn-secondary">Cancel</a>
   </form>
 </div>
 {% endblock %}

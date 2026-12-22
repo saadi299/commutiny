@@ -3,13 +3,13 @@
 {% block title %}Delete class · {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-<div class="max-w-md mx-auto rounded-lg border border-slate-200 bg-white p-6">
-  <h1 class="text-xl font-bold text-slate-900">Delete this class?</h1>
+<div class="max-w-md mx-auto card p-6 sm:p-8">
+  <h1 class="font-display text-2xl font-extrabold text-brand-950">Delete this class?</h1>
   <p class="mt-2 text-sm text-slate-700">{{ block }}</p>
   <form method="post" class="mt-5 flex gap-3">
     {% csrf_token %}
-    <button type="submit" class="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Delete</button>
-    <a href="{% url 'timetables:timetable' %}" class="rounded-md border border-slate-300 px-4 py-2 text-sm">Cancel</a>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{% url 'timetables:timetable' %}" class="btn btn-secondary">Cancel</a>
   </form>
 </div>
 {% endblock %}
