@@ -7,32 +7,32 @@
 {% if open_reports %}
   <p class="mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900" data-testid="open-reports">{{ open_reports }} report{{ open_reports|pluralize }} waiting. <a class="font-semibold text-brand-600 underline underline-offset-2" href="{% url 'dashboard:reports' %}">Review</a></p>
 {% endif %}
-<dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="stats">
+<dl class="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-3" data-testid="stats">
   {% for label, value in stats %}
-    <div class="flex flex-col-reverse rounded-lg border border-slate-200 bg-white p-4"><dt class="text-sm text-slate-600">{{ label }}</dt><dd class="font-display text-[1.75rem] leading-tight font-extrabold text-brand-950">{{ value }}</dd></div>
+    <div class="card flex flex-col-reverse p-5"><dt class="text-sm font-medium text-slate-500">{{ label }}</dt><dd class="font-display text-[2rem] leading-tight font-extrabold text-brand-800">{{ value }}</dd></div>
   {% endfor %}
 </dl>
-<section class="mt-6 rounded-lg border border-slate-200 bg-white p-4">
+<section class="mt-6 card p-6">
   <table class="w-full text-sm" data-testid="campus-chart">
-    <caption class="mb-3 text-left font-semibold text-slate-900">Members per campus</caption>
+    <caption class="mb-4 text-left font-display text-lg font-bold text-brand-950">Members per campus</caption>
     <thead class="sr-only"><tr><th scope="col">Campus</th><th scope="col">Members</th></tr></thead>
     <tbody>
       {% for c in campuses %}
         <tr title="{{ c.name }}: {{ c.count }} member{{ c.count|pluralize }}">
           <th scope="row" class="w-1/3 py-1.5 pr-3 text-left font-normal text-slate-700">{{ c.name }}</th>
-          <td class="py-1.5"><div class="flex items-center gap-2"><div class="h-4 rounded-r bg-brand-600" style="width: calc({{ c.percent }}% * 0.85)" aria-hidden="true"></div><span class="text-slate-900">{{ c.count }}</span></div></td>
+          <td class="py-1.5"><div class="flex items-center gap-2"><div class="h-3 rounded-full bg-gradient-to-r from-brand-500 to-brand-400" style="width: calc({{ c.percent }}% * 0.85)" aria-hidden="true"></div><span class="text-slate-900">{{ c.count }}</span></div></td>
         </tr>
       {% endfor %}
     </tbody>
   </table>
 </section>
-<section class="mt-6 rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-700">
-  <h2 class="font-semibold text-slate-900">Matching with nearby organizations: {{ organization.allow_cross_org|yesno:"on,off" }}</h2>
+<section class="mt-6 card p-6 text-sm text-slate-700">
+  <h2 class="font-display text-lg font-bold text-brand-950">Matching with nearby organizations: {{ organization.allow_cross_org|yesno:"on,off" }}</h2>
   <p class="mt-1">When it is on, each member can choose to match with people at other organizations within 5 km that also switched it on. Nobody is included unless they say yes on their profile.</p>
   <form method="post" action="{% url 'dashboard:cross_org' %}" class="mt-3">
     {% csrf_token %}
     <input type="hidden" name="allow" value="{{ organization.allow_cross_org|yesno:'no,yes' }}">
-    <button type="submit" class="rounded-md border border-slate-300 px-3 py-1.5">{% if organization.allow_cross_org %}Switch off{% else %}Switch on{% endif %}</button>
+    <button type="submit" class="btn btn-secondary btn-sm">{% if organization.allow_cross_org %}Switch off{% else %}Switch on{% endif %}</button>
   </form>
 </section>
 {% endblock %}
