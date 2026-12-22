@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `organizations` app provides email domain registration and lookup capabilities (`organizations.services.organization_for_email`). When users register or sign in using their institutional email addresses, CarpoolCampus resolves the email domain to an active `Organization`.
+The `organizations` app provides email domain registration and lookup capabilities (`organizations.services.organization_for_email`). When users register or sign in using their institutional email addresses, Commutiny resolves the email domain to an active `Organization`.
 
 ## Architecture & Data Flow
 

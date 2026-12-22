@@ -3,7 +3,7 @@
 ## Overview
 
 The About page (`/about/`, URL name `core:about`) provides public information explaining:
-- Who CarpoolCampus is built for (students, faculty, and staff at Canadian universities and colleges).
+- Who Commutiny is built for (students, faculty, and staff at Canadian universities and colleges).
 - How matching works in plain language (same institution, matching schedules, and nearby geographic origin).
 - What data is collected, stored, and shared, emphasizing student privacy—specifically that only the Forward Sortation Area (the first 3 characters of a Canadian postal code, e.g., `M5S`) is ever shown to other users.
 

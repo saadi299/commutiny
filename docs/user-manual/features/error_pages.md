@@ -1,12 +1,12 @@
 # Friendly Error Pages (404 and 500)
 
-CarpoolCampus provides clear, user-friendly error pages when something goes wrong or when a requested page cannot be found.
+Commutiny provides clear, user-friendly error pages when something goes wrong or when a requested page cannot be found.
 
 ---
 
 ## Page Not Found (404)
 
-If you navigate to a web address that does not exist or follow a link to a deleted page, CarpoolCampus displays a 404 error page.
+If you navigate to a web address that does not exist or follow a link to a deleted page, Commutiny displays a 404 error page.
 
 ### How to navigate back from a 404 error:
 
@@ -18,7 +18,7 @@ If you navigate to a web address that does not exist or follow a link to a delet
 
 ## Server Error (500)
 
-If CarpoolCampus encounters an unexpected problem while processing your request, a 500 internal server error page is shown instead of a confusing technical error screen.
+If Commutiny encounters an unexpected problem while processing your request, a 500 internal server error page is shown instead of a confusing technical error screen.
 
 ### What to do when encountering a 500 error:
 

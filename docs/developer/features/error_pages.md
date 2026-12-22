@@ -2,7 +2,7 @@
 
 ## Overview
 
-CarpoolCampus provides custom, friendly 404 (Not Found) and 500 (Server Error) HTTP error pages styled using Tailwind CSS classes and extending `base.html`.
+Commutiny provides custom, friendly 404 (Not Found) and 500 (Server Error) HTTP error pages styled using Tailwind CSS classes and extending `base.html`.
 
 ## Design Decisions & Constraints
 

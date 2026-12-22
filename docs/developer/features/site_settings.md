@@ -17,14 +17,14 @@ The site settings context processor injects global application metadata into eve
    - Common site metadata (site name, support contact, current year) is needed on nearly every page (in header, title, and footer). A context processor makes these variables automatically available in every rendered template without requiring explicit `{% load %}` tags in individual files.
 
 2. **Environment Variable Configuration**:
-   - `SITE_NAME` defaults to `"CarpoolCampus"`.
+   - `SITE_NAME` defaults to `"Commutiny"`.
    - `SUPPORT_EMAIL` defaults to `"support@example.com"`, but can be overridden in production deployments by setting `DJANGO_SUPPORT_EMAIL`.
 
 3. **Dynamic Year**:
    - `current_year` is dynamically evaluated via `datetime.now().year` on each request, avoiding stale hardcoded copyright years in templates.
 
 4. **Safe Fallbacks**:
-   - `getattr(settings, "SITE_NAME", "CarpoolCampus")` and `getattr(settings, "SUPPORT_EMAIL", "support@example.com")` guard against missing settings definitions during isolated unit tests or alternate configurations.
+   - `getattr(settings, "SITE_NAME", "Commutiny")` and `getattr(settings, "SUPPORT_EMAIL", "support@example.com")` guard against missing settings definitions during isolated unit tests or alternate configurations.
 
 ## Models
 
@@ -34,7 +34,7 @@ No database models are introduced or modified for this feature.
 
 | Variable Name | Type | Description | Default Value |
 |---|---|---|---|
-| `SITE_NAME` | `str` | Display name of the application | `"CarpoolCampus"` |
+| `SITE_NAME` | `str` | Display name of the application | `"Commutiny"` |
 | `SUPPORT_EMAIL` | `str` | Public contact address for user support | `"support@example.com"` |
 | `current_year` | `int` | Current calendar year for copyright notices | Current year (e.g., `2025`) |
 
@@ -47,5 +47,5 @@ Tests are located in `core/tests/test_context_processors.py`:
   - `test_site_context_processor_custom_settings`: Validates that `@override_settings` updates context values accordingly.
   - `test_site_context_processor_year_evaluation`: Validates `current_year` matches the current system year.
 - **Integration tests**:
-  - `test_footer_renders_context_values`: Tests that `base.html` footer outputs the expected copyright string (`© <year> CarpoolCampus · Contact <email>`) and mailto link.
+  - `test_footer_renders_context_values`: Tests that `base.html` footer outputs the expected copyright string (`© <year> Commutiny · Contact <email>`) and mailto link.
   - `test_title_and_navbar_render_site_name`: Tests that the title and navbar properly display `SITE_NAME`.

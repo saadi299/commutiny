@@ -1,6 +1,6 @@
 # Searching and Filtering Organizations
 
-CarpoolCampus is organized around Canadian post-secondary institutions. Anyone can browse supported universities and colleges to check whether their school is participating, see which email domains are eligible for sign-up, and explore campus locations.
+Commutiny is organized around Canadian post-secondary institutions. Anyone can browse supported universities and colleges to check whether their school is participating, see which email domains are eligible for sign-up, and explore campus locations.
 
 This guide explains how to find an institution using keyword search and Canadian province filtering.
 
@@ -19,7 +19,7 @@ If you want to test signing up or logging in after finding your organization:
 ## Step-by-Step Instructions
 
 ### Step 1: Open the Organizations directory
-1. Navigate to the CarpoolCampus home page at `http://127.0.0.1:8000/`.
+1. Navigate to the Commutiny home page at `http://127.0.0.1:8000/`.
 2. Click **Organizations** in the top navigation bar, or go directly to `http://127.0.0.1:8000/organizations/`.
 3. You will see the **Supported organizations** page with a search form and a grid of active institutions.
 

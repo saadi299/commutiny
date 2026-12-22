@@ -1,7 +1,7 @@
 # Managing Campuses & Campus Locations
 
 This guide explains how administrators can view, add, and manage physical campuses
-for universities and colleges in CarpoolCampus.
+for universities and colleges in Commutiny.
 
 Every campus is tied to a specific institution and defines destination coordinates
 and a Canadian postal code used for carpool routing and pickup matching.
@@ -12,8 +12,8 @@ and a Canadian postal code used for carpool routing and pickup matching.
 
 - You need an administrator account to access the Django admin portal.
 - Default demo credentials (created via `python manage.py seed`):
-  - **Username:** `admin@carpoolcampus.ca`
-  - **Password:** `AdminPass123!`
+  - **Username:** `admin`
+  - **Password:** `carpool-admin-demo`
   - **Admin URL:** `http://127.0.0.1:8000/admin/`
 
 ---
@@ -62,7 +62,7 @@ and a Canadian postal code used for carpool routing and pickup matching.
 
 ## Postal Code Validation Rules
 
-CarpoolCampus validates postal codes using official Canada Post formatting rules:
+Commutiny validates postal codes using official Canada Post formatting rules:
 
 - **Format:** `A1A 1A1` (letter-digit-letter space digit-letter-digit).
 - **Prohibited Letters:** Letters `D`, `F`, `I`, `O`, `Q`, and `U` are never valid anywhere in a Canadian postal code.

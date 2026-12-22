@@ -1,9 +1,9 @@
 # Roadmap
 
-The plan for CarpoolCampus, built one small, working feature at a time.
+The plan for Commutiny, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 76 of 87 items complete.**
+**Progress: 77 of 87 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -117,7 +117,7 @@ Turns CarpoolCampus into **Commutiny**: AI-matched rides that turn commuters
 into community. Rides are cheap cost-sharing, not a paid taxi service; the
 value for drivers and riders is lower commuting costs and new connections.
 
-- ⬜ **9.1** Rename the app to Commutiny across the site, emails and docs
+- ✅ **9.1** Rename the app to Commutiny across the site, emails and docs
 - ⬜ **9.2** Interests on profiles: program, department and hobbies
 - ⬜ **9.3** Interest-based matching with a "you both like…" icebreaker before the ride
 - ⬜ **9.4** Post-ride feedback: only members who rode together, quick tags plus a short comment, negative feedback kept private

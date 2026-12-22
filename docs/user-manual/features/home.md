@@ -2,7 +2,7 @@
 
 ## What you see
 
-The home page at http://127.0.0.1:8000 introduces CarpoolCampus and shows three
+The home page at http://127.0.0.1:8000 introduces Commutiny and shows three
 steps:
 
 1. **Join with your school email** — your email decides which organization you

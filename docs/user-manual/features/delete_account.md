@@ -11,7 +11,7 @@
 ## Good to know
 - Deleting is permanent. Your profile, timetable, carpool requests and carpool places are removed straight away.
 - If you drive a carpool, it is closed and its riders can look for a new match.
-- To use CarpoolCampus again, sign up again with your organization email.
+- To use Commutiny again, sign up again with your organization email.
 - Changed your mind? Click **Cancel**; nothing is deleted unless you type **DELETE** to confirm.
 
 Try it with a demo account such as `demo.student1@ontariotechu.net` (see [Getting started](../getting-started.md)); run `python manage.py seed` again to bring it back.

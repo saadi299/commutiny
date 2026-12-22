@@ -27,8 +27,7 @@ is a group of people who know and help each other. Commutiny is the community
 that forms on the commute: people who ride together, get to know each other and
 build their network along the way.
 
-The project was first called CarpoolCampus. The code, URLs and repository name
-still use that name until the rename is finished (see ROADMAP item 9.1).
+The project was first called CarpoolCampus.
 
 ## Status
 

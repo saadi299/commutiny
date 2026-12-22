@@ -1,13 +1,13 @@
 # Site Settings and Footer Information
 
-CarpoolCampus includes site-wide settings that consistently display platform branding,
+Commutiny includes site-wide settings that consistently display platform branding,
 up-to-date copyright information, and support contact details across every page of the site.
 
 ## What You See
 
-At the bottom of every page in CarpoolCampus, the footer provides:
+At the bottom of every page in Commutiny, the footer provides:
 
-- **Site Name:** Identifies the platform as CarpoolCampus.
+- **Site Name:** Identifies the platform as Commutiny.
 - **Copyright Year:** Automatically updates to display the current calendar year.
 - **Support Contact Link:** A direct `mailto:` link to the support email address
   (`support@example.com` by default) so users can quickly reach out for help.
@@ -26,7 +26,7 @@ Follow these steps to view the footer information in your browser:
 3. **Scroll to the bottom of the page:**
    Locate the footer bar at the bottom of the viewport.
 4. **Verify the footer contents:**
-   - Observe the copyright statement: `© <current year> CarpoolCampus`.
+   - Observe the copyright statement: `© <current year> Commutiny`.
    - Observe the contact notice: `Contact support@example.com`.
 5. **Test the contact link:**
    Click the linked email address. Your system's default email client will open a new message

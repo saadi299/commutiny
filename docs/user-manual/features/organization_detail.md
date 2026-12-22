@@ -1,6 +1,6 @@
 # Viewing Organization Details
 
-Learn how to view the campuses, street addresses, postal codes, and eligible email domains for an organization participating in CarpoolCampus.
+Learn how to view the campuses, street addresses, postal codes, and eligible email domains for an organization participating in Commutiny.
 
 ## Overview
 

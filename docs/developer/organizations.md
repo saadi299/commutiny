@@ -4,7 +4,7 @@
 
 ## Goals
 
-- Any university, college or company can use CarpoolCampus.
+- Any university, college or company can use Commutiny.
 - Members only see and match with people in their own organization, unless both
   organizations and both members opt in ([details](features/cross_organization.md)).
 - Adding an organization needs no code change, only data.
