@@ -22,7 +22,7 @@
     </div>
   {% endfor %}
   <div class="flex items-center gap-3">
-    <button type="submit" class="rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">Filter</button>
+    <button type="submit" class="rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Filter</button>
     {% if filtered %}<a href="{% url 'matching:list' %}" class="text-sm text-slate-600 underline">Clear</a>{% endif %}
   </div>
 </form>
@@ -33,7 +33,7 @@
       <li class="rounded-lg border border-slate-200 bg-white p-4" data-score="{{ m.score }}">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p class="font-semibold text-slate-900"><a href="{% url 'matching:detail' m.profile.pk %}" class="underline decoration-slate-300 hover:text-emerald-700">{{ m.profile.first_name }}</a></p>
+            <p class="font-semibold text-slate-900"><a href="{% url 'matching:detail' m.profile.pk %}" class="underline decoration-slate-300 hover:text-brand-700">{{ m.profile.first_name }}</a></p>
             <p class="text-sm text-slate-500">
               {{ m.profile.get_role_display }} · area {{ m.profile.postal_area|default:"unknown" }}
               {% if m.profile.organization_id != member.organization_id %} · <span class="font-medium text-slate-700">{{ m.profile.organization.name }}</span>{% endif %}{% include "matching/_rating.html" with rating=m.rating %}
@@ -42,7 +42,7 @@
           </div>
           <div class="w-40">
             <div class="flex justify-between text-xs text-slate-600"><span>Match</span><span>{{ m.score }}/100</span></div>
-            <div class="mt-1 h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-emerald-500" style="width: {{ m.score }}%"></div></div>
+            <div class="mt-1 h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-brand-500" style="width: {{ m.score }}%"></div></div>
           </div>
         </div>
         <p class="mt-2 text-sm text-slate-700">

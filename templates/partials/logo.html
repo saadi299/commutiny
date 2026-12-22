@@ -1,7 +1,7 @@
 <span class="inline-flex items-center gap-2.5">
   <svg class="{{ cls|default:'h-8 w-8' }}" viewBox="0 0 32 32" aria-hidden="true">
-    <defs><linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0077ca"/><stop offset="1" stop-color="#003c71"/></linearGradient></defs>
-    <rect width="32" height="32" rx="9" fill="url(#logo-g)"/>
+    <defs><linearGradient id="logo-g{{ gid }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0077ca"/><stop offset="1" stop-color="#003c71"/></linearGradient></defs>
+    <rect width="32" height="32" rx="9" fill="url(#logo-g{{ gid }})"/>
     <path d="M8 23c3.5 0 4-6 8-6s4.5-6 8-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
     <circle cx="8" cy="23" r="2.4" fill="#fff"/>
     <circle cx="24" cy="11" r="2.4" fill="#e75d2a" stroke="#fff" stroke-width="1.4"/>

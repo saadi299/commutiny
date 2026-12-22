@@ -6,7 +6,7 @@ Roadmap: 8.14
   current page.
 - Help text and errors are linked to their field (ids ending in `_helptext` and
   `_error`, which Django points to).
-- White text sits on `emerald-700`, not `emerald-600`, for enough contrast.
+- White text sits on `brand-500` (#0077ca) or darker, which passes WCAG AA contrast.
 - Escape closes the mobile menu. The menu button now shows below 1024 px,
   because the full menu pushed **Log out** off the screen on smaller windows.
 
