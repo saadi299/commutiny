@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-22 · feat(matching): add a live map to matches and carpools
 - 2026-12-22 · feat(core): turn the home page into a ride-app style landing page
 - 2026-12-22 · feat(core): add Ontario Tech blue design system and app layout
 - 2026-12-22 · feat(core): add a Render blueprint for free hosting and an admin account on deploy

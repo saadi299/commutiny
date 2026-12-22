@@ -82,6 +82,7 @@ are fictional.
 - [Who can you be matched with?](features/match_candidates.md)
 - [Match score](features/match_score.md)
 - [Your matches](features/matches_page.md)
+- [The map](features/live_map.md)
 - [Filter your matches](features/match_filters.md)
 - [See why someone is a match](features/match_detail.md)
 - [Matching preferences](features/matching_preferences.md)

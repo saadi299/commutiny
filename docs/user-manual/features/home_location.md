@@ -2,7 +2,8 @@
 
 When you save a postal code on **Edit profile**, Commutiny looks up an
 approximate point for it (using OpenStreetMap) to measure distances to other
-members. The point is never shown to anyone; others still only see your postal area.
+members. The exact point is never shown to anyone. Maps show only a wide circle around a
+point rounded to about a kilometre, and others still see your postal area.
 
 ## Try it
 1. Log in and open **My profile → Edit profile**.
