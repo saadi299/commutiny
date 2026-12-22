@@ -85,8 +85,8 @@ def test_partners_see_changes_and_misfit(client, pair, carpool):
     block.save()
     as_rider, as_driver = carpools_page(client, rider), carpools_page(client, driver)
     assert "Dana: no longer on campus on Monday" in as_rider
-    assert "You and Dana no longer share a commute day." in as_rider
-    assert "You and Rio no longer share a commute day." in as_driver
+    assert "You and Dana share no commute day right now." in as_rider
+    assert "You and Rio share no commute day right now." in as_driver
     assert "commute-news" not in as_driver  # not news to the person who changed it
 
 

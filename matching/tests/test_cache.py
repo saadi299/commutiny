@@ -102,5 +102,5 @@ def test_query_count_does_not_grow(pair, django_assert_num_queries):
     with django_assert_num_queries(4):
         assert len(calculate_entries(me)) == 11
     ranked_matches(me)
-    with django_assert_num_queries(3):  # cache, who is allowed, the people shown
+    with django_assert_num_queries(4):  # cache, who is allowed, people shown, ratings
         ranked_matches(me)
