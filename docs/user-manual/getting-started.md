@@ -82,6 +82,7 @@ are fictional.
 - [Shared commute days](features/shared_days.md)
 - [Who can you be matched with?](features/match_candidates.md)
 - [Match score](features/match_score.md)
+- ["You both like…"](features/interest_matching.md)
 - [Your matches](features/matches_page.md)
 - [The map](features/live_map.md)
 - [Filter your matches](features/match_filters.md)
