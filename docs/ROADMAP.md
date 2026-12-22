@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 55 of 87 items complete.**
+**Progress: 61 of 87 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -50,7 +50,7 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 - ✅ **4.7** Seed realistic timetables
 - ✅ **4.8** Daily commute times
 - ✅ **4.9** Copy a day's classes
-- ⬜ **4.10** Import timetable from CSV
+- ✅ **4.10** Import timetable from CSV
 
 ## Phase 5: Matching
 
@@ -84,12 +84,12 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
 - ⬜ **7.1** In-app notifications
 - ⬜ **7.2** Mark notifications as read
-- ⬜ **7.3** Detect timetable changes
-- ⬜ **7.4** Recalculate matches after a change
-- ⬜ **7.5** Check carpools still fit schedules
+- ✅ **7.3** Detect timetable changes
+- ✅ **7.4** Recalculate matches after a change
+- ✅ **7.5** Check carpools still fit schedules
 - ⬜ **7.6** Notify members about changes
-- ⬜ **7.7** Nightly reshuffle command
-- ⬜ **7.8** What changed in my matches
+- ✅ **7.7** Nightly reshuffle command
+- ✅ **7.8** What changed in my matches
 
 ## Phase 8: Organization admin and polish
 

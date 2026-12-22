@@ -15,6 +15,10 @@ this page.
 | matching | GeocodeCache | Approximate coordinates per postal code (looked up once) | 5.1 |
 | matching | MatchingPreference | A member's distance, time and shared-day limits | 5.12 |
 | matching | MatchCache | A member's calculated match scores | 5.10 |
+| timetables | CommuteSnapshot | A member's commute times when last checked | 7.3 |
+| timetables | CommuteChange | One weekday whose commute times changed | 7.3 |
+| matching | MatchSnapshot | A member's match scores when last calculated | 7.4 |
+| matching | MatchChange | How a match with one person last changed | 7.8 |
 | carpools | CarpoolRequest | A member asking another to carpool, with status | 6.1 |
 | carpools | Carpool | A driver's carpool to one campus | 6.5 |
 | carpools | CarpoolMember | A rider in a carpool | 6.5 |
