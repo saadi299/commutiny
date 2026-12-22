@@ -1,5 +1,5 @@
 """
-Django settings for CarpoolCampus.
+Django settings for Commutiny.
 
 Development defaults are safe to run locally. Production values come from
 environment variables (see docs/developer/architecture.md).
@@ -119,7 +119,7 @@ STORAGES = {
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Site configuration
-SITE_NAME = "CarpoolCampus"
+SITE_NAME = "Commutiny"
 
 # Look up approximate home locations with OpenStreetMap Nominatim.
 GEOCODING_ENABLED = env_bool("DJANGO_GEOCODING_ENABLED", default=True)

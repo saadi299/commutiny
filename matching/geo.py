@@ -16,7 +16,7 @@ from matching.models import GeocodeCache
 
 logger = logging.getLogger(__name__)
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
-USER_AGENT = "CarpoolCampus/1.0 (open-source carpool matching for Canadian campuses)"
+USER_AGENT = "Commutiny/1.0 (open-source carpool matching for Canadian campuses)"
 TIMEOUT_SECONDS = 10
 
 

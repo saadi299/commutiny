@@ -22,7 +22,7 @@ def home(request: HttpRequest) -> HttpResponse:
 
 
 def about(request: HttpRequest) -> HttpResponse:
-    """Explains who CarpoolCampus is for, matching logic, and privacy commitments."""
+    """Explains who Commutiny is for, matching logic, and privacy commitments."""
     return render(request, "core/about.html")
 
 
