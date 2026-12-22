@@ -2,6 +2,6 @@
   {% csrf_token %}
   <label class="sr-only" for="msg-{{ profile.pk }}">Message to {{ profile.first_name }}</label>
   <input id="msg-{{ profile.pk }}" name="message" maxlength="300" placeholder="Optional message" class="flex-1 min-w-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm">
-  <button type="submit" class="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700">Ask to carpool</button>
+  <button type="submit" class="rounded-md bg-emerald-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-800">Ask to carpool</button>
   <p class="w-full text-xs text-slate-500">If they accept, you can see each other's email and phone.</p>
 </form>

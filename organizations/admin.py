@@ -21,7 +21,7 @@ class CampusInline(admin.StackedInline):
 class OrganizationAdmin(admin.ModelAdmin):
     """Admin configuration for the Organization model."""
 
-    list_display = ("name", "code", "province", "is_active", "created_at")
+    list_display = ("name", "code", "province", "is_active", "allow_cross_org", "created_at")
     list_filter = ("province", "is_active")
     search_fields = ("name", "code")
     prepopulated_fields = {"code": ("name",)}

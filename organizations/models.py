@@ -66,6 +66,11 @@ class Organization(models.Model):
         default=True,
         help_text="Whether this organization is currently active in the system.",
     )
+    allow_cross_org = models.BooleanField(
+        "allow matching with other organizations",
+        default=False,
+        help_text="Let members who opt in match with nearby organizations that allow it too.",
+    )
     created_at = models.DateTimeField(
         auto_now_add=True,
         help_text="Timestamp when the organization record was created.",
