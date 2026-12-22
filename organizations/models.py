@@ -189,7 +189,7 @@ class Campus(models.Model):
 
 
 class OrganizationRequest(models.Model):
-    """A user request to add a new organization to CarpoolCampus."""
+    """A user request to add a new organization to Commutiny."""
 
     STATUS_NEW = "new"
     STATUS_APPROVED = "approved"

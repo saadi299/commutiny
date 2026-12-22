@@ -9,7 +9,7 @@ from organizations.models import Campus, Organization
 
 
 class MemberProfile(models.Model):
-    """Everything CarpoolCampus knows about one member, besides their login."""
+    """Everything Commutiny knows about one member, besides their login."""
 
     ROLE_RIDER = "rider"
     ROLE_DRIVER = "driver"

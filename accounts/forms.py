@@ -1,4 +1,4 @@
-"""Forms for joining and managing a CarpoolCampus account."""
+"""Forms for joining and managing a Commutiny account."""
 
 import re
 
