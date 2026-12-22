@@ -1,28 +1,166 @@
 {% extends "base.html" %}
 
-{% block title %}Commutiny — share the ride to campus{% endblock %}
+{% block title %}{{ SITE_NAME }} — share the ride to campus{% endblock %}
+
+{% block hero %}
+<section class="panel-navy relative overflow-hidden" aria-labelledby="hero-title" data-testid="hero">
+  <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]" aria-hidden="true">
+    <defs><pattern id="hero-grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0v44" fill="none" stroke="#fff" stroke-width="1"/></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#hero-grid)"/>
+  </svg>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24 grid gap-12 lg:grid-cols-[1.05fr_1fr] items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-brand-100 ring-1 ring-white/15">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent-400"></span>Carpooling for Canadian campuses
+      </p>
+      <h1 id="hero-title" class="mt-5 text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.05] tracking-tight text-white">
+        Share the ride to campus
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-brand-100/90">
+        {{ SITE_NAME }} matches students and staff at the same organization by class timetable
+        and neighbourhood, so you can split the commute with people going your way.
+      </p>
+
+      {% if user.is_authenticated and user.profile %}
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="{% url 'matching:list' %}" class="btn btn-primary btn-lg">See my matches {% include "partials/icon.html" with name="arrow-right" cls="h-5 w-5" %}</a>
+          <a href="{% url 'carpools:list' %}" class="btn btn-lg bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15">My carpools</a>
+        </div>
+      {% else %}
+        <form method="get" action="{% url 'accounts:signup' %}" class="mt-8 max-w-xl rounded-2xl bg-white p-2 shadow-lift flex flex-col sm:flex-row gap-2" data-testid="hero-form">
+          <label for="hero-email" class="sr-only">Your school email</label>
+          <div class="flex flex-1 items-center gap-2 px-3 text-slate-400">
+            {% include "partials/icon.html" with name="mail" cls="h-5 w-5 shrink-0" %}
+            <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="Your school email" class="inline-input !border-0 !shadow-none !px-1 !py-3 !text-base focus:!shadow-none">
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Find your ride {% include "partials/icon.html" with name="arrow-right" cls="h-5 w-5" %}</button>
+        </form>
+        <p class="mt-3 text-sm text-brand-100/80">Already a member? <a href="{% url 'accounts:login' %}" class="font-semibold text-white underline underline-offset-4">Log in</a></p>
+      {% endif %}
+
+      <dl class="mt-10 grid max-w-md grid-cols-3 gap-6">
+        <div><dt class="text-xs text-brand-100/70">Organizations</dt><dd class="font-display text-2xl font-extrabold text-white" data-testid="stat-organizations">{{ organization_count }}</dd></div>
+        <div><dt class="text-xs text-brand-100/70">Campuses</dt><dd class="font-display text-2xl font-extrabold text-white" data-testid="stat-campuses">{{ campus_count }}</dd></div>
+        <div><dt class="text-xs text-brand-100/70">Fees</dt><dd class="font-display text-2xl font-extrabold text-white">$0</dd></div>
+      </dl>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-lg" aria-hidden="true">
+      <div class="rounded-[28px] bg-white/5 p-3 ring-1 ring-white/10 backdrop-blur">
+        <div class="relative overflow-hidden rounded-[20px] bg-[#e9f1f8]">
+          <svg viewBox="0 0 480 360" class="block w-full">
+            <rect width="480" height="360" fill="#e9f1f8"/>
+            <path d="M0 250 C120 230 160 300 280 280 S430 220 480 240 V360 H0Z" fill="#d6e8f5"/>
+            <g stroke="#ffffff" stroke-width="14" stroke-linecap="round" fill="none">
+              <path d="M-10 90 H500"/><path d="M-10 200 H500"/><path d="M120 -10 V370"/><path d="M330 -10 V370"/>
+            </g>
+            <g stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9">
+              <path d="M-10 40 H500"/><path d="M-10 145 H500"/><path d="M-10 300 H500"/><path d="M50 -10 V370"/><path d="M220 -10 V370"/><path d="M410 -10 V370"/>
+            </g>
+            <g fill="#cfe3d3"><rect x="236" y="104" width="78" height="30" rx="6"/><rect x="60" y="212" width="48" height="76" rx="6"/></g>
+            <path d="M76 286 C 120 286 120 200 170 200 S 220 145 280 145 S 330 90 386 76" fill="none" stroke="#0077ca" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 0"/>
+            <path d="M76 286 C 120 286 120 200 170 200 S 220 145 280 145 S 330 90 386 76" fill="none" stroke="#7fbbea" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10"/>
+            <circle cx="170" cy="200" r="7" fill="#fff" stroke="#0077ca" stroke-width="4"/>
+            <circle cx="76" cy="286" r="10" fill="#003c71"/><circle cx="76" cy="286" r="4" fill="#fff"/>
+            <g transform="translate(386 76)">
+              <circle r="22" fill="#e75d2a" opacity=".18"/>
+              <path d="M0 -26c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z" fill="#e75d2a"/>
+              <circle cy="-10" r="6" fill="#fff"/>
+            </g>
+          </svg>
+          <div class="absolute left-4 top-4 rounded-xl bg-white/95 px-3 py-2 shadow-card">
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Arriving at</p>
+            <p class="text-sm font-bold text-brand-900">North Oshawa campus</p>
+          </div>
+        </div>
+      </div>
+      <div class="absolute -bottom-8 -left-2 sm:-left-10 w-72 rounded-2xl bg-white p-4 shadow-lift">
+        <div class="flex items-center gap-3">
+          <span class="avatar">P</span>
+          <div class="min-w-0">
+            <p class="font-semibold text-slate-900">Priya</p>
+            <p class="text-xs text-slate-500">Driver · 4 km away</p>
+          </div>
+          <div class="score-ring ml-auto" style="--value: 92"><span>92</span></div>
+        </div>
+        <div class="mt-3 flex gap-1.5">
+          <span class="badge">Mon</span><span class="badge">Wed</span><span class="badge">Fri</span>
+          <span class="badge badge-muted">8:30</span>
+        </div>
+      </div>
+      <div class="absolute -top-5 -right-2 sm:-right-6 rounded-2xl bg-white px-4 py-3 shadow-lift">
+        <p class="flex items-center gap-2 text-sm font-semibold text-brand-900">
+          <span class="grid h-7 w-7 place-items-center rounded-full bg-brand-50 text-brand-500">{% include "partials/icon.html" with name="users" cls="h-4 w-4" %}</span>
+          3 people going your way
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
 
 {% block content %}
-<section class="text-center py-10">
-  <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-    Share the ride to campus
-  </h1>
-  <p class="mt-4 text-slate-600 max-w-2xl mx-auto">
-    Commutiny matches students and staff at the same organization by class timetable
-    and neighbourhood, so you can split the commute with people going your way.
-  </p>
-</section>
-
-<section aria-labelledby="how-it-works" class="mt-6">
-  <h2 id="how-it-works" class="text-xl font-semibold text-slate-900 mb-4">How it works</h2>
-  <ol class="grid gap-4 sm:grid-cols-3">
+<section aria-labelledby="how-it-works" class="pt-6">
+  <p class="eyebrow">How it works</p>
+  <h2 id="how-it-works" class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-950">Three steps to a shared commute</h2>
+  <ol class="mt-8 grid gap-5 md:grid-cols-3">
     {% for step in steps %}
-      <li class="rounded-lg bg-white border border-slate-200 p-5">
-        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-100 text-brand-700 text-sm font-semibold">{{ forloop.counter }}</span>
-        <h3 class="mt-3 font-medium text-slate-900">{{ step.title }}</h3>
-        <p class="mt-1 text-sm text-slate-600">{{ step.body }}</p>
+      <li class="card card-hover p-6">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-500">{% include "partials/icon.html" with name=step.icon cls="h-6 w-6" %}</span>
+          <span class="font-display text-sm font-bold text-slate-400">Step {{ forloop.counter }}</span>
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-slate-900">{{ step.title }}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{{ step.body }}</p>
       </li>
     {% endfor %}
   </ol>
+</section>
+
+<section aria-labelledby="why" class="mt-20">
+  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    <div>
+      <p class="eyebrow">Why {{ SITE_NAME }}</p>
+      <h2 id="why" class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-950">Built for the way campuses actually commute</h2>
+      <p class="mt-4 text-slate-600 leading-relaxed">Ride apps match strangers for one trip. {{ SITE_NAME }} matches people from your own organization for the whole term, based on when you are on campus and where you start from.</p>
+      <a href="{% url 'core:about' %}" class="btn btn-secondary mt-6">How we protect your privacy {% include "partials/icon.html" with name="arrow-right" cls="h-4 w-4" %}</a>
+    </div>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {% for feature in features %}
+        <li class="card p-5">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-800 text-white">{% include "partials/icon.html" with name=feature.icon cls="h-5 w-5" %}</span>
+          <h3 class="mt-4 font-bold text-slate-900">{{ feature.title }}</h3>
+          <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ feature.body }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% if organizations %}
+<section aria-labelledby="schools" class="mt-20">
+  <h2 id="schools" class="text-center text-sm font-semibold uppercase tracking-wider text-slate-500">Open to members of</h2>
+  <ul class="mt-5 flex flex-wrap justify-center gap-2.5" data-testid="org-strip">
+    {% for org in organizations|slice:":12" %}
+      <li><a href="{% url 'organizations:detail' org.code %}" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-brand-200 hover:text-brand-700">{% include "partials/icon.html" with name="building" cls="h-4 w-4 text-brand-500" %}{{ org.name }}</a></li>
+    {% endfor %}
+    {% if organizations|length > 12 %}
+      <li><a href="{% url 'organizations:list' %}" class="inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold text-brand-600 hover:underline">and {{ organizations|length|add:"-12" }} more</a></li>
+    {% endif %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="mt-20 panel-navy rounded-3xl px-6 py-12 sm:px-12 text-center" aria-labelledby="cta">
+  <h2 id="cta" class="text-2xl sm:text-3xl font-extrabold text-white">Your next commute could be shared</h2>
+  <p class="mx-auto mt-3 max-w-xl text-brand-100/90">Sign up with your school email, add your timetable and see who is going your way.</p>
+  <div class="mt-7 flex flex-wrap justify-center gap-3">
+    {% if user.is_authenticated %}
+      <a href="{% url 'matching:list' %}" class="btn btn-lg bg-white text-brand-800 hover:bg-brand-50">See my matches</a>
+    {% else %}
+      <a href="{% url 'accounts:signup' %}" class="btn btn-lg bg-white text-brand-800 hover:bg-brand-50">Get started</a>
+      <a href="{% url 'organizations:list' %}" class="btn btn-lg bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15">Is my school supported?</a>
+    {% endif %}
+  </div>
 </section>
 {% endblock %}
