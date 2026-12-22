@@ -36,6 +36,7 @@
             <p class="font-semibold text-slate-900"><a href="{% url 'matching:detail' m.profile.pk %}" class="underline decoration-slate-300 hover:text-emerald-700">{{ m.profile.first_name }}</a></p>
             <p class="text-sm text-slate-500">
               {{ m.profile.get_role_display }} · area {{ m.profile.postal_area|default:"unknown" }}
+              {% include "matching/_rating.html" with rating=m.rating %}
               {% if m.distance_km is not None %} · about {{ m.distance_km|floatformat:0 }} km away{% endif %}
             </p>
           </div>

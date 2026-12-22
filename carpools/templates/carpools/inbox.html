@@ -22,6 +22,7 @@
         </div>
         {% if r.message %}<p class="mt-1 text-sm text-slate-700">“{{ r.message }}”</p>{% endif %}
         <p class="mt-1 text-xs text-slate-500">{{ r.created_at|date:"M j, Y" }}</p>
+        <div class="mt-2">{% if tab == 'sent' %}{% include "safety/_links.html" with person=r.receiver %}{% else %}{% include "safety/_links.html" with person=r.sender %}{% endif %}</div>
         {% if r.status == 'pending' %}
           <div class="mt-3 flex gap-2">
             {% if tab == 'received' %}

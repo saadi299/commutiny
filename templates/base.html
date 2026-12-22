@@ -3,143 +3,81 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#003c71">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
-  <link rel="preload" href="{% static 'fonts/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'css/app.css' %}">
   {# Tailwind Play CDN keeps development setup-free. Swap for a compiled build before production. #}
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="{% static 'js/tailwind.config.js' %}"></script>
   <script src="{% static 'js/nav.js' %}" defer></script>
   {% block head %}{% endblock %}
 </head>
-{% with ns=request.resolver_match.namespace url_name=request.resolver_match.url_name %}
-<body class="min-h-screen flex flex-col {% if user.is_authenticated and user.profile %}pb-20 md:pb-0{% endif %} {% block body_class %}{% endblock %}">
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 btn btn-primary">Skip to content</a>
-  <header class="site-header">
-    <nav class="max-w-6xl mx-auto px-4 sm:px-6" aria-label="Main">
-      <div class="flex h-16 items-center justify-between gap-4">
-        <a href="{% url 'core:home' %}" class="shrink-0" aria-label="{{ SITE_NAME }} home">{% include "partials/logo.html" %}</a>
-
-        <div class="hidden md:flex items-center gap-1">
-          {% if user.is_authenticated and user.profile %}
-            <a href="{% url 'matching:list' %}" class="nav-link" {% if ns == 'matching' %}aria-current="page"{% endif %}>{% include "partials/icon.html" with name="sparkles" cls="h-4 w-4" %}Matches</a>
-            <a href="{% url 'carpools:list' %}" class="nav-link" {% if ns == 'carpools' and url_name != 'inbox' %}aria-current="page"{% endif %}>{% include "partials/icon.html" with name="car" cls="h-4 w-4" %}Carpools</a>
-            <a href="{% url 'carpools:inbox' %}" class="nav-link" {% if url_name == 'inbox' %}aria-current="page"{% endif %}>{% include "partials/icon.html" with name="inbox" cls="h-4 w-4" %}Requests{% if pending_request_count %} <span class="nav-count" data-testid="request-badge">{{ pending_request_count }}</span>{% endif %}</a>
-            <a href="{% url 'timetables:timetable' %}" class="nav-link" {% if ns == 'timetables' %}aria-current="page"{% endif %}>{% include "partials/icon.html" with name="calendar" cls="h-4 w-4" %}My timetable</a>
-          {% else %}
-            <a href="{% url 'organizations:list' %}" class="nav-link" {% if ns == 'organizations' %}aria-current="page"{% endif %}>Organizations</a>
-            <a href="{% url 'core:about' %}" class="nav-link" {% if url_name == 'about' %}aria-current="page"{% endif %}>About</a>
-          {% endif %}
-          {% block nav %}{% endblock %}
-        </div>
-
-        <div class="flex items-center gap-2">
-          {% if user.is_authenticated %}
-            <details class="relative hidden md:block group">
-              <summary class="list-none cursor-pointer flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-3 hover:border-brand-200">
-                <span class="avatar avatar-sm">{{ user.profile.first_name|default:user.get_username|first|upper }}</span>
-                <span class="text-sm font-medium text-slate-700 max-w-[10rem] truncate">{{ user.profile.first_name|default:user.get_username }}</span>
-                {% include "partials/icon.html" with name="chevron-down" cls="h-4 w-4 text-slate-400" %}
-              </summary>
-              <div class="absolute right-0 mt-2 w-60 card p-2 text-sm">
-                <p class="px-3 py-2 text-xs text-slate-500 truncate">{{ user.get_username }}</p>
-                {% if user.profile %}<a href="{% url 'accounts:profile' %}" class="nav-link w-full">{% include "partials/icon.html" with name="user" cls="h-4 w-4" %}My profile</a>{% endif %}
-                <a href="{% url 'organizations:list' %}" class="nav-link w-full">{% include "partials/icon.html" with name="building" cls="h-4 w-4" %}Organizations</a>
-                <a href="{% url 'core:about' %}" class="nav-link w-full">{% include "partials/icon.html" with name="shield" cls="h-4 w-4" %}About &amp; privacy</a>
-                <form method="post" action="{% url 'accounts:logout' %}" class="border-t border-slate-100 mt-1 pt-1">
-                  {% csrf_token %}
-                  <button type="submit" class="nav-link w-full text-left">{% include "partials/icon.html" with name="logout" cls="h-4 w-4" %}Log out</button>
-                </form>
-              </div>
-            </details>
-          {% else %}
-            <a href="{% url 'accounts:login' %}" class="btn btn-ghost hidden sm:inline-flex">Log in</a>
-            <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Sign up</a>
-          {% endif %}
-          <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu" class="md:hidden rounded-full p-2 text-slate-700 hover:bg-brand-50">
-            {% include "partials/icon.html" with name="menu" cls="h-6 w-6" %}
-          </button>
-        </div>
+<body class="min-h-screen bg-slate-50 text-slate-800 flex flex-col">
+  <header class="bg-white border-b border-slate-200">
+    <nav class="max-w-5xl mx-auto px-4 py-3 sm:py-0 sm:h-14 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center justify-between h-8 sm:h-auto">
+        <a href="{% url 'core:home' %}" class="font-semibold text-lg text-emerald-700">{{ SITE_NAME }}</a>
+        <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu" class="sm:hidden p-1 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
       </div>
-
-      <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 py-3">
-        <div class="flex flex-col gap-1">
-          {% if user.is_authenticated %}
-            <p class="px-3 pb-1 text-xs text-slate-500 truncate">{{ user.get_username }}</p>
-            {% if user.profile %}<a href="{% url 'accounts:profile' %}" class="nav-link">{% include "partials/icon.html" with name="user" cls="h-4 w-4" %}My profile</a>{% endif %}
+      <div id="mobile-menu" class="hidden sm:flex flex-col sm:flex-row items-start sm:items-center gap-4 text-sm mt-3 sm:mt-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+        <a href="{% url 'organizations:list' %}" class="text-slate-600 hover:text-emerald-700 transition-colors">Organizations</a>
+        <a href="{% url 'core:about' %}" class="text-slate-600 hover:text-emerald-700 transition-colors">About</a>
+        {% block nav %}{% endblock %}
+        {% if user.is_authenticated %}
+          {% if user.profile %}
+            <a href="{% url 'matching:list' %}" class="text-slate-600 hover:text-emerald-700">Matches</a>
+            <a href="{% url 'carpools:list' %}" class="text-slate-600 hover:text-emerald-700">Carpools</a>
+            <a href="{% url 'carpools:inbox' %}" class="text-slate-600 hover:text-emerald-700">Requests{% if pending_request_count %} <span class="ml-1 rounded-full bg-emerald-600 px-1.5 py-0.5 text-xs font-semibold text-white" data-testid="request-badge">{{ pending_request_count }}</span>{% endif %}</a>
+            <a href="{% url 'timetables:timetable' %}" class="text-slate-600 hover:text-emerald-700">My timetable</a>
+            {% if user.profile.is_org_admin and user.profile.is_verified %}<a href="{% url 'dashboard:overview' %}" class="text-slate-600 hover:text-emerald-700">Dashboard</a>{% endif %}
+            <a href="{% url 'accounts:profile' %}" class="text-slate-600 hover:text-emerald-700">My profile</a>
           {% endif %}
-          <a href="{% url 'organizations:list' %}" class="nav-link">{% include "partials/icon.html" with name="building" cls="h-4 w-4" %}Organizations</a>
-          <a href="{% url 'core:about' %}" class="nav-link">{% include "partials/icon.html" with name="shield" cls="h-4 w-4" %}About</a>
-          {% if user.is_authenticated %}
-            <form method="post" action="{% url 'accounts:logout' %}">
-              {% csrf_token %}
-              <button type="submit" class="nav-link w-full text-left">{% include "partials/icon.html" with name="logout" cls="h-4 w-4" %}Log out</button>
-            </form>
-          {% else %}
-            <a href="{% url 'accounts:login' %}" class="nav-link">Log in</a>
-          {% endif %}
-        </div>
+          <span class="text-slate-500">{{ user.get_username }}</span>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="text-slate-600 hover:text-emerald-700">Log out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="text-slate-600 hover:text-emerald-700">Log in</a>
+          <a href="{% url 'accounts:signup' %}" class="rounded-md bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700">Sign up</a>
+        {% endif %}
       </div>
     </nav>
   </header>
 
   {% if user.is_authenticated and user.profile and not user.profile.is_verified %}
     <div class="bg-amber-50 border-b border-amber-200" data-testid="verify-banner">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 text-sm text-amber-900 flex flex-wrap items-center gap-3">
-        {% include "partials/icon.html" with name="mail" cls="h-4 w-4" %}
+      <div class="max-w-5xl mx-auto px-4 py-2 text-sm text-amber-900 flex flex-wrap items-center gap-3">
         <span>Please confirm your email address to start matching.</span>
         <form method="post" action="{% url 'accounts:verify_resend' %}">
           {% csrf_token %}
-          <button type="submit" class="font-semibold underline underline-offset-2">Resend email</button>
+          <button type="submit" class="underline font-medium">Resend email</button>
         </form>
       </div>
     </div>
   {% endif %}
 
   {% if messages %}
-    <div class="max-w-6xl mx-auto w-full px-4 sm:px-6 mt-5 space-y-2" role="status">
+    <div class="max-w-5xl mx-auto w-full px-4 mt-4 space-y-2">
       {% for message in messages %}
-        <div class="toast {% if message.tags == 'error' %}toast-error{% elif message.tags == 'warning' %}toast-warning{% elif message.tags == 'success' %}toast-success{% endif %}">
+        <div class="rounded-md border px-4 py-2 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800{% elif message.tags == 'warning' %}border-amber-200 bg-amber-50 text-amber-900{% else %}border-emerald-200 bg-emerald-50 text-emerald-800{% endif %}">
           {{ message }}
         </div>
       {% endfor %}
     </div>
   {% endif %}
 
-  {% block hero %}{% endblock %}
-
-  <main id="main" class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-10">
+  <main class="flex-1 max-w-5xl mx-auto w-full px-4 py-8">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="border-t border-slate-200 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid gap-6 sm:grid-cols-[1fr_auto] items-start">
-      <div>
-        {% include "partials/logo.html" with cls="h-7 w-7" %}
-        <p class="mt-3 max-w-sm text-sm text-slate-500">Shared rides for campus communities across Canada. Matched by timetable and neighbourhood.</p>
-      </div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
-        <a href="{% url 'organizations:list' %}" class="hover:text-brand-600">Organizations</a>
-        <a href="{% url 'core:about' %}" class="hover:text-brand-600">About &amp; privacy</a>
-        <a href="mailto:{{ SUPPORT_EMAIL }}" class="hover:text-brand-600">{{ SUPPORT_EMAIL }}</a>
-      </div>
-    </div>
-    <div class="border-t border-slate-100">
-      <p class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs text-slate-400">&copy; {{ current_year }} {{ SITE_NAME }} &middot; Contact <a href="mailto:{{ SUPPORT_EMAIL }}" class="underline hover:text-brand-600">{{ SUPPORT_EMAIL }}</a></p>
+    <div class="max-w-5xl mx-auto px-4 py-4 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <p>&copy; {{ current_year }} {{ SITE_NAME }} &middot; Contact <a href="mailto:{{ SUPPORT_EMAIL }}" class="underline hover:text-emerald-700">{{ SUPPORT_EMAIL }}</a></p>
+      <p>Shared rides for campus communities across Canada.</p>
     </div>
   </footer>
-
-  {% if user.is_authenticated and user.profile %}
-    <nav class="tabbar md:hidden" aria-label="App">
-      <a href="{% url 'matching:list' %}" {% if ns == 'matching' %}aria-current="page"{% endif %}>{% include "partials/icon.html" with name="sparkles" cls="h-6 w-6" %}Matches</a>
-      <a href="{% url 'carpools:list' %}" {% if ns == 'carpools' and url_name != 'inbox' %}aria-current="page"{% endif %}>{% include "partials/icon.html" with name="car" cls="h-6 w-6" %}Carpools</a>
-      <a href="{% url 'carpools:inbox' %}" {% if url_name == 'inbox' %}aria-current="page"{% endif %}>{% include "partials/icon.html" with name="inbox" cls="h-6 w-6" %}Requests{% if pending_request_count %}<span class="nav-count">{{ pending_request_count }}</span>{% endif %}</a>
-      <a href="{% url 'timetables:timetable' %}" {% if ns == 'timetables' %}aria-current="page"{% endif %}>{% include "partials/icon.html" with name="calendar" cls="h-6 w-6" %}Timetable</a>
-      <a href="{% url 'accounts:profile' %}" {% if ns == 'accounts' %}aria-current="page"{% endif %}>{% include "partials/icon.html" with name="user" cls="h-6 w-6" %}Profile</a>
-    </nav>
-  {% endif %}
 </body>
-{% endwith %}
 </html>
