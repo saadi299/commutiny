@@ -1,6 +1,7 @@
 # Demo timetables
 
-After `python manage.py seed`, every demo member has 3–5 weekly classes.
+After `python manage.py seed`, every demo member has a realistic week of 4–10 classes. Like real programs,
+many classmates share the same days, so the demo logins have strong matches.
 
 ## Try it
 1. Log in as `demo.student1@ontariotechu.net` / `carpool-demo`.
