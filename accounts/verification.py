@@ -30,7 +30,7 @@ def profile_for_token(token: str) -> MemberProfile | None:
 def send_verification_email(request: HttpRequest, profile: MemberProfile) -> None:
     link = request.build_absolute_uri(reverse("accounts:verify", args=[make_token(profile)]))
     send_mail(
-        subject="Confirm your CarpoolCampus email",
+        subject="Confirm your Commutiny email",
         message=(
             f"Hi {profile.first_name},\n\n"
             f"Confirm your email to start matching with people from {profile.organization.name}:\n"

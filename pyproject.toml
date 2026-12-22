@@ -1,5 +1,5 @@
 [project]
-name = "carpoolcampus"
+name = "commutiny"
 version = "0.1.0"
 description = "Carpool matching for Canadian universities and organizations"
 requires-python = ">=3.11"

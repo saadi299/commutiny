@@ -1,4 +1,4 @@
-"""Public pages about the organizations that use CarpoolCampus."""
+"""Public pages about the organizations that use Commutiny."""
 
 from django.contrib import messages
 from django.db.models import Count, Prefetch, Q
