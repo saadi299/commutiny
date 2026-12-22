@@ -91,5 +91,8 @@ are fictional.
 - [Answer a carpool request](features/respond_requests.md)
 - [Carpool groups](features/carpool_groups.md)
 - [My carpools](features/my_carpools.md)
+- [Set the seats in your car](features/carpool_seats.md)
+- [Leave or end a carpool](features/leave_carpool.md)
+- [Contact your carpool](features/contact_details.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
