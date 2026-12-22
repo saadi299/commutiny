@@ -6,7 +6,7 @@
 <div class="max-w-xl mx-auto">
   <h1 class="font-display text-[1.75rem] leading-tight font-extrabold text-brand-950">Blocked members</h1>
   {% if blocks %}
-    <ul class="mt-4 divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white px-4" data-testid="blocked">
+    <ul class="mt-4 divide-y divide-slate-100 card px-4" data-testid="blocked">
       {% for b in blocks %}
         <li class="flex items-center justify-between gap-3 py-3 text-sm">
           <span class="font-medium">{{ b.blocked.first_name }}</span>

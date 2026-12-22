@@ -3,12 +3,16 @@
 {% block title %}{% block page_title %}{% endblock %} · {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-<p class="text-sm text-slate-600">{{ request.organization.name }}</p>
-<nav class="mt-2 mb-6 flex flex-wrap gap-4 border-b border-slate-200 pb-3 text-sm" aria-label="Organization admin">
-  <a class="text-brand-700 underline" href="{% url 'dashboard:overview' %}">Overview</a>
-  <a class="text-brand-700 underline" href="{% url 'dashboard:members' %}">Members</a>
-  <a class="text-brand-700 underline" href="{% url 'dashboard:campuses' %}">Campuses</a>
-  <a class="text-brand-700 underline" href="{% url 'dashboard:reports' %}">Reports</a>
-</nav>
+{% with dash=request.resolver_match.url_name %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+  <p class="eyebrow flex items-center gap-2">{% include "partials/icon.html" with name="building" cls="h-4 w-4" %}{{ request.organization.name }} · Organization admin</p>
+  <nav class="inline-flex flex-wrap rounded-full bg-slate-200/70 p-1 text-sm font-semibold" aria-label="Organization admin">
+    <a class="rounded-full px-4 py-1.5 {% if dash == 'overview' %}bg-white text-brand-700 shadow-sm{% else %}text-slate-600 hover:text-slate-900{% endif %}" href="{% url 'dashboard:overview' %}">Overview</a>
+    <a class="rounded-full px-4 py-1.5 {% if dash == 'members' %}bg-white text-brand-700 shadow-sm{% else %}text-slate-600 hover:text-slate-900{% endif %}" href="{% url 'dashboard:members' %}">Members</a>
+    <a class="rounded-full px-4 py-1.5 {% if dash == 'campuses' or dash == 'campus_add' or dash == 'campus_edit' %}bg-white text-brand-700 shadow-sm{% else %}text-slate-600 hover:text-slate-900{% endif %}" href="{% url 'dashboard:campuses' %}">Campuses</a>
+    <a class="rounded-full px-4 py-1.5 {% if dash == 'reports' %}bg-white text-brand-700 shadow-sm{% else %}text-slate-600 hover:text-slate-900{% endif %}" href="{% url 'dashboard:reports' %}">Reports</a>
+  </nav>
+</div>
 {% block page %}{% endblock %}
+{% endwith %}
 {% endblock %}
