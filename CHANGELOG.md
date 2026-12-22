@@ -8,6 +8,10 @@ All notable changes to this project. Newest first.
 - 2026-12-22 · feat(core): add a Render blueprint for free hosting and an admin account on deploy
 - 2026-12-22 · fix(organizations): load Ontario organizations with the right province code
 - 2026-12-22 · feat(accounts): require typing DELETE to confirm account deletion (ROADMAP 3.10)
+- 2026-12-22 · feat(carpools): seed demo carpools (ROADMAP 6.10)
+- 2026-12-22 · feat(carpools): share contact details inside a carpool (ROADMAP 6.9)
+- 2026-12-22 · feat(carpools): leave, remove a rider or end a carpool (ROADMAP 6.8)
+- 2026-12-22 · feat(carpools): limit riders to the seats in the car (ROADMAP 6.7)
 - 2026-12-22 · feat(matching): add matching preferences (ROADMAP 5.12)
 - 2026-12-22 · perf(matching): calculate matches in a fixed number of queries (ROADMAP 5.11)
 - 2026-12-22 · perf(matching): remember match results until something changes (ROADMAP 5.10)
