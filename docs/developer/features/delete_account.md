@@ -4,13 +4,13 @@ Roadmap: 3.10
 
 ## What it does
 - `/accounts/delete/` (`accounts:delete_account`, member profile required) shows
-  what will be removed and asks for the current password.
-- `accounts.forms.DeleteAccountForm` checks the password with
-  `user.check_password`; a wrong or empty password shows an error and deletes
-  nothing.
-- On success the view logs the member out, deletes the Django user inside one
-  transaction, shows "Your account and all your data were deleted." and redirects
-  to the home page.
+  what will be removed and asks the member to type `DELETE` to confirm.
+- `accounts.forms.DeleteAccountForm` validates that the confirmation field
+  strictly matches the string `"DELETE"`. An incorrect, blank, or lower-case
+  entry displays an error and leaves the account untouched.
+- On valid confirmation POST, the view logs the member out, deletes the Django
+  user inside a database transaction, sets a success message ("Your account and
+  all your data were deleted."), and redirects to the home page.
 - The profile page links to the delete page ("Delete my account").
 
 ## What gets deleted
@@ -28,10 +28,14 @@ The organization, its campuses and other members are untouched
 (`MemberProfile.organization` is `PROTECT`, nothing points back from them).
 
 ## Design
-- A GET only renders the confirmation page; deletion needs a POST with the
-  password, so a link or prefetch cannot remove an account.
-- Only `request.user` is ever deleted: the view takes no id, so one member
-  cannot delete another, in or outside their organization.
+- A GET only renders the confirmation page; deletion requires a POST with
+  `confirmation="DELETE"`, preventing accidental deletion via link prefetching or
+  accidental clicks.
+- Typing `"DELETE"` explicitly forces user intent without requiring password
+  re-entry, consistent with common user confirmation patterns.
+- Only `request.user` is deleted: the view accepts no user identifier from the
+  request or URL parameters, preventing any member from deleting another member's
+  account.
 - Staff accounts without a member profile get a 404 from `profile_required`;
   they are managed in the Django admin.
 
@@ -42,9 +46,9 @@ The organization, its campuses and other members are untouched
 
 ## Tests
 `accounts/tests/test_delete_account.py`: login required, link on the profile page,
-confirmation text, GET does not delete, wrong or empty password keeps the account,
-correct password deletes and logs out, linked classes, requests and carpools are
-removed while other members' carpools stay, and only the own account is deleted.
+confirmation text rendered, GET does not delete, wrong or empty confirmation keeps the account,
+typing `"DELETE"` deletes the account and logs out, linked classes, requests, and carpools are
+removed while other members' carpools remain untouched, and only the authenticated user's own account is deleted.
 
 ## Demo data
 None needed. With `python manage.py seed`, log in as a demo student and delete the
