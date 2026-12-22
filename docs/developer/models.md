@@ -13,6 +13,8 @@ this page.
 | accounts | MemberProfile | Member's organization, campus, role and home postal code | 3.1 |
 | timetables | ClassBlock | One weekly class: course, weekday, times, campus | 4.1 |
 | matching | GeocodeCache | Approximate coordinates per postal code (looked up once) | 5.1 |
+| matching | MatchingPreference | A member's distance, time and shared-day limits | 5.12 |
+| matching | MatchCache | A member's calculated match scores | 5.10 |
 | carpools | CarpoolRequest | A member asking another to carpool, with status | 6.1 |
 | carpools | Carpool | A driver's carpool to one campus | 6.5 |
 | carpools | CarpoolMember | A rider in a carpool | 6.5 |
