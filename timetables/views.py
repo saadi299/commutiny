@@ -5,9 +5,9 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from accounts.permissions import profile_required
-from timetables.forms import ClassBlockForm
+from timetables.forms import ClassBlockForm, CopyDayForm
 from timetables.models import ClassBlock
-from timetables.services import commute_days, week_grid
+from timetables.services import commute_days, copy_day, week_grid
 
 
 def group_by_weekday(blocks) -> list[dict]:
@@ -71,3 +71,26 @@ def delete_class(request: HttpRequest, pk: int) -> HttpResponse:
         messages.success(request, f"Deleted {block.course_code}.")
         return redirect("timetables:timetable")
     return render(request, "timetables/class_confirm_delete.html", {"block": block})
+
+
+@profile_required
+def copy_day_view(request: HttpRequest) -> HttpResponse:
+    """Copy every class on one of your days onto other days of the week."""
+    form = CopyDayForm(request.POST or None, member=request.member)
+    if not form.fields["from_weekday"].choices:
+        messages.info(request, "Add a class first, then you can copy its day.")
+        return redirect("timetables:timetable")
+    if request.method == "POST" and form.is_valid():
+        result = copy_day(
+            request.member, form.cleaned_data["from_weekday"], form.cleaned_data["to_weekdays"]
+        )
+        if result.created:
+            messages.success(request, f"Copied {len(result.created)} class(es).")
+        for block, weekday in result.skipped:
+            messages.warning(
+                request,
+                f"Skipped {block.course_code} on {dict(ClassBlock.WEEKDAYS)[weekday]}: "
+                "it would overlap a class already there.",
+            )
+        return redirect("timetables:timetable")
+    return render(request, "timetables/copy_day.html", {"form": form})

@@ -31,3 +31,31 @@ class ClassBlockForm(forms.ModelForm):
 
     def clean_course_code(self) -> str:
         return " ".join(self.cleaned_data["course_code"].split()).upper()
+
+
+class CopyDayForm(forms.Form):
+    """Pick a day that has classes and the days to copy them onto."""
+
+    from_weekday = forms.TypedChoiceField(label="Copy classes from", coerce=int)
+    to_weekdays = forms.TypedMultipleChoiceField(
+        label="Onto these days",
+        choices=ClassBlock.WEEKDAYS,
+        coerce=int,
+        widget=forms.CheckboxSelectMultiple,
+    )
+
+    def __init__(self, *args, member, **kwargs):
+        super().__init__(*args, **kwargs)
+        days = sorted(
+            set(ClassBlock.objects.filter(profile=member).values_list("weekday", flat=True))
+        )
+        names = dict(ClassBlock.WEEKDAYS)
+        self.fields["from_weekday"].choices = [(d, names[d]) for d in days]
+        self.fields["from_weekday"].widget.attrs["class"] = INPUT
+
+    def clean(self):
+        cleaned = super().clean()
+        source, targets = cleaned.get("from_weekday"), cleaned.get("to_weekdays") or []
+        if source is not None and targets and set(targets) == {source}:
+            self.add_error("to_weekdays", "Choose at least one other day.")
+        return cleaned
