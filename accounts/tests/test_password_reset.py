@@ -31,7 +31,7 @@ def test_reset_request_sends_email_any_case(client):
     assert len(mail.outbox) == 1
     message = mail.outbox[0]
     assert message.to == ["sam@uoft.ca"]
-    assert message.subject == "Reset your CarpoolCampus password"
+    assert message.subject == "Reset your Commutiny password"
     assert "Hi Sam" in message.body
     assert "/accounts/password-reset/" in message.body
 
