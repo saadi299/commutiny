@@ -3,13 +3,13 @@
 {% block page_title %}Organization overview{% endblock %}
 
 {% block page %}
-<h1 class="text-2xl font-bold text-slate-900">Overview</h1>
+<h1 class="font-display text-[1.75rem] leading-tight font-extrabold text-brand-950">Overview</h1>
 {% if open_reports %}
-  <p class="mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900" data-testid="open-reports">{{ open_reports }} report{{ open_reports|pluralize }} waiting. <a class="underline" href="{% url 'dashboard:reports' %}">Review</a></p>
+  <p class="mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900" data-testid="open-reports">{{ open_reports }} report{{ open_reports|pluralize }} waiting. <a class="font-semibold text-brand-600 underline underline-offset-2" href="{% url 'dashboard:reports' %}">Review</a></p>
 {% endif %}
 <dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="stats">
   {% for label, value in stats %}
-    <div class="flex flex-col-reverse rounded-lg border border-slate-200 bg-white p-4"><dt class="text-sm text-slate-600">{{ label }}</dt><dd class="text-2xl font-bold text-slate-900">{{ value }}</dd></div>
+    <div class="flex flex-col-reverse rounded-lg border border-slate-200 bg-white p-4"><dt class="text-sm text-slate-600">{{ label }}</dt><dd class="font-display text-[1.75rem] leading-tight font-extrabold text-brand-950">{{ value }}</dd></div>
   {% endfor %}
 </dl>
 <section class="mt-6 rounded-lg border border-slate-200 bg-white p-4">

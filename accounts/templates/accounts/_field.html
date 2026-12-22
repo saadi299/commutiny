@@ -1,6 +1,6 @@
 <div>
-  <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-slate-700">{{ field.label }}</label>
+  <label for="{{ field.id_for_label }}" class="field-label">{{ field.label }}</label>
   {{ field }}
-  {% if field.help_text %}<p id="{{ field.auto_id }}_helptext" class="mt-1 text-xs text-slate-600">{{ field.help_text|safe }}</p>{% endif %}
-  {% if field.errors %}<div id="{{ field.auto_id }}_error">{% for error in field.errors %}<p class="mt-1 text-sm text-red-700">{{ error }}</p>{% endfor %}</div>{% endif %}
+  {% if field.help_text %}<p id="{{ field.auto_id }}_helptext" class="field-help">{{ field.help_text|safe }}</p>{% endif %}
+  {% if field.errors %}<div id="{{ field.auto_id }}_error">{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endif %}
 </div>

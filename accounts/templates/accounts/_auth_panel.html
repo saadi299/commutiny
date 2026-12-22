@@ -1,0 +1,12 @@
+<div class="panel-navy relative hidden lg:flex flex-col justify-between p-10" aria-hidden="true">
+  {% include "partials/logo.html" with text="text-white" gid="auth" %}
+  <div>
+    <p class="font-display text-3xl font-extrabold leading-tight text-white">{{ headline }}</p>
+    <ul class="mt-6 space-y-3 text-sm text-brand-100">
+      <li class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-white/10">{% include "partials/icon.html" with name="calendar" cls="h-4 w-4" %}</span>Matched by your class timetable</li>
+      <li class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-white/10">{% include "partials/icon.html" with name="shield" cls="h-4 w-4" %}</span>Only people from your organization</li>
+      <li class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-white/10">{% include "partials/icon.html" with name="money" cls="h-4 w-4" %}</span>Split the commute, no fees</li>
+    </ul>
+  </div>
+  <p class="text-xs text-brand-100/60">Your exact address is never shown to anyone.</p>
+</div>

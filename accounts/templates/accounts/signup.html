@@ -3,14 +3,18 @@
 {% block title %}Sign up · {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-<div class="max-w-md mx-auto rounded-lg border border-slate-200 bg-white p-6">
-  <h1 class="text-xl font-bold text-slate-900">Create your account</h1>
-  <p class="mt-1 text-sm text-slate-600">Use your school or work email. Its domain decides which organization you join.</p>
-  <form method="post" class="mt-5 space-y-4" novalidate>
-    {% csrf_token %}
-    {% for error in form.non_field_errors %}<p class="text-sm text-red-700">{{ error }}</p>{% endfor %}
-    {% for field in form %}{% include "accounts/_field.html" %}{% endfor %}
-    <button type="submit" class="w-full rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Sign up</button>
-  </form>
+<div class="mx-auto max-w-5xl card overflow-hidden grid lg:grid-cols-2">
+  {% include "accounts/_auth_panel.html" with headline="Share the ride to campus with people going your way." %}
+  <div class="p-6 sm:p-10">
+    <h1 class="font-display text-[1.75rem] font-extrabold text-brand-950">Create your account</h1>
+    <p class="mt-1 text-sm text-slate-600">Use your school or work email. Its domain decides which organization you join.</p>
+    <form method="post" class="mt-6 space-y-4" novalidate>
+      {% csrf_token %}
+      {% for error in form.non_field_errors %}<p class="toast toast-error">{{ error }}</p>{% endfor %}
+      {% for field in form %}{% include "accounts/_field.html" %}{% endfor %}
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Sign up</button>
+    </form>
+    <p class="mt-6 text-center text-sm text-slate-600">Already have an account? <a class="font-semibold text-brand-600 hover:underline" href="{% url 'accounts:login' %}">Log in</a>.</p>
+  </div>
 </div>
 {% endblock %}
