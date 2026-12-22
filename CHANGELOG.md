@@ -4,6 +4,8 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-22 · feat(core): add a Render blueprint for free hosting and an admin account on deploy
+- 2026-12-22 · fix(organizations): load Ontario organizations with the right province code
 - 2026-12-22 · feat(accounts): require typing DELETE to confirm account deletion (ROADMAP 3.10)
 - 2026-12-21 · feat(timetables): copy a day's classes onto other days (ROADMAP 4.9)
 - 2026-12-20 · feat(timetables): show classes on a weekly grid (ROADMAP 4.5)

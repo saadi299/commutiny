@@ -1,0 +1,47 @@
+# Render Blueprint: free web service. The database is a free Neon Postgres,
+# because Render's own free Postgres is deleted after 30 days.
+# Steps: docs/developer/deployment.md
+services:
+  - type: web
+    name: commutiny
+    runtime: python
+    plan: free
+    region: ohio
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    # Free services have no pre-deploy step or shell, so setup runs at start.
+    startCommand: >-
+      python manage.py migrate --noinput &&
+      python manage.py load_organizations &&
+      python manage.py ensure_admin &&
+      gunicorn config.wsgi --workers 1 --threads 4
+    healthCheckPath: /health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_EMAIL_BACKEND
+        value: django.core.mail.backends.smtp.EmailBackend
+      - key: DJANGO_EMAIL_HOST
+        value: smtp-relay.brevo.com
+      # Free Render services block ports 25, 465 and 587.
+      - key: DJANGO_EMAIL_PORT
+        value: "2525"
+      - key: DJANGO_EMAIL_HOST_USER
+        sync: false
+      - key: DJANGO_EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DJANGO_DEFAULT_FROM_EMAIL
+        sync: false
+      - key: DJANGO_SUPPORT_EMAIL
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
