@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-21 · feat(timetables): copy a day's classes onto other days (ROADMAP 4.9)
 - 2026-12-20 · feat(timetables): show classes on a weekly grid (ROADMAP 4.5)
 - 2026-12-20 · feat(core): make the app deployable with Postgres, WhiteNoise, gunicorn and SMTP (ROADMAP 8.16)
 - 2026-12-19 · feat(accounts): let members delete their account (ROADMAP 3.10)

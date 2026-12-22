@@ -69,6 +69,7 @@ are fictional.
 - [My timetable](features/timetable_page.md)
 - [Add a class](features/add_class.md)
 - [Edit or delete a class](features/edit_delete_class.md)
+- [Copy a day's classes](features/copy_day.md)
 - [Overlapping classes](features/class_overlap.md)
 - [Demo timetables](features/demo_timetables.md)
 - [Your commute](features/commute_times.md)
