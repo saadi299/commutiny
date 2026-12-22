@@ -10,7 +10,7 @@ this page.
 | organizations | EmailDomain | Email domain associated with an organization for member domain matching | 2.2 |
 | organizations | Campus | Physical campus or location with coordinates and postal code validation | 2.3 |
 | organizations | OrganizationRequest | Request by a user to add a new institution/organization to Commutiny | 2.8 |
-| accounts | MemberProfile | Member's organization, campus, role and home postal code | 3.1 |
+| accounts | MemberProfile | Member's organization, campus, role, home postal code and interests (program, department, hobbies) | 3.1, 9.2 |
 | timetables | ClassBlock | One weekly class: course, weekday, times, campus | 4.1 |
 | matching | GeocodeCache | Approximate coordinates per postal code (looked up once) | 5.1 |
 | matching | MatchingPreference | A member's distance, time and shared-day limits | 5.12 |
