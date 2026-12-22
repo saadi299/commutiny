@@ -33,3 +33,11 @@ def test_load_organizations_creates_no_demo_accounts(settings):
     call_command("load_organizations")
 
     assert not get_user_model().objects.exists()
+
+
+@pytest.mark.django_db
+def test_loaded_provinces_are_valid_codes():
+    """YAML reads an unquoted ON as true, which Postgres rejects as too long."""
+    call_command("load_organizations")
+    codes = {code for code, _ in Organization.PROVINCE_CHOICES}
+    assert set(Organization.objects.values_list("province", flat=True)) <= codes

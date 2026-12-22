@@ -11,10 +11,11 @@
 #
 # To add an organization: copy a block, fill it in, run `python manage.py seed`.
 
+# Keep province codes in quotes: YAML reads a bare ON as true.
 organizations:
   - code: ontariotech
     name: Ontario Tech University
-    province: ON
+    province: "ON"
     email_domains: [ontariotechu.net, ontariotechu.ca]
     course_code_style: "{SUBJ} {NUM}U"   # e.g. SOFE 3980U
     subjects: [SOFE, ENGR, BUSI, CSCI, MATH, PHY, HLSC, NURS]
@@ -34,7 +35,7 @@ organizations:
 
   - code: uoft
     name: University of Toronto
-    province: ON
+    province: "ON"
     email_domains: [mail.utoronto.ca, utoronto.ca]
     course_code_style: "{SUBJ}{NUM}H1"   # e.g. CSC209H1
     subjects: [CSC, MAT, ECO, PSY, BIO, CHM, STA, ENG]
@@ -60,7 +61,7 @@ organizations:
 
   - code: yorku
     name: York University
-    province: ON
+    province: "ON"
     email_domains: [my.yorku.ca, yorku.ca]
     course_code_style: "{SUBJ} {NUM}"     # e.g. EECS 2030
     subjects: [EECS, ADMS, MATH, PSYC, ECON, ITEC, BIOL, HUMA]
@@ -80,7 +81,7 @@ organizations:
 
   - code: tmu
     name: Toronto Metropolitan University
-    province: ON
+    province: "ON"
     email_domains: [torontomu.ca]
     course_code_style: "{SUBJ} {NUM}"     # e.g. CPS 209
     subjects: [CPS, ECN, BUS, MTH, PSY, ELE, ACC, ITM]
@@ -94,7 +95,7 @@ organizations:
 
   - code: uwaterloo
     name: University of Waterloo
-    province: ON
+    province: "ON"
     email_domains: [uwaterloo.ca]
     course_code_style: "{SUBJ} {NUM}"     # e.g. CS 246
     subjects: [CS, MATH, STAT, ECE, ME, AFM, ECON, PSYCH]
@@ -108,7 +109,7 @@ organizations:
 
   - code: mcmaster
     name: McMaster University
-    province: ON
+    province: "ON"
     email_domains: [mcmaster.ca]
     course_code_style: "{SUBJ} {NUM}"     # e.g. COMPSCI 2C03
     subjects: [COMPSCI, MATH, ENGINEER, COMMERCE, PSYCH, BIOLOGY, HTHSCI, ECON]
@@ -122,7 +123,7 @@ organizations:
 
   - code: western
     name: Western University
-    province: ON
+    province: "ON"
     email_domains: [uwo.ca]
     course_code_style: "{SUBJ} {NUM}"     # e.g. CS 2210
     subjects: [CS, MATH, ECON, BUS, PSYCH, BIOL, CHEM, SE]
@@ -136,7 +137,7 @@ organizations:
 
   - code: queensu
     name: Queen's University
-    province: ON
+    province: "ON"
     email_domains: [queensu.ca]
     course_code_style: "{SUBJ} {NUM}"     # e.g. CISC 124
     subjects: [CISC, MATH, ECON, COMM, PSYC, APSC, BIOL, CHEM]
@@ -150,7 +151,7 @@ organizations:
 
   - code: uottawa
     name: University of Ottawa
-    province: ON
+    province: "ON"
     email_domains: [uottawa.ca]
     course_code_style: "{SUBJ}{NUM}"      # e.g. CSI2110
     subjects: [CSI, SEG, MAT, ECO, ADM, PSY, BIO, CHM]
@@ -164,7 +165,7 @@ organizations:
 
   - code: ubc
     name: University of British Columbia
-    province: BC
+    province: "BC"
     email_domains: [student.ubc.ca, ubc.ca]
     course_code_style: "{SUBJ} {NUM}"     # e.g. CPSC 210
     subjects: [CPSC, MATH, ECON, COMM, PSYC, BIOL, CHEM, APSC]
@@ -184,7 +185,7 @@ organizations:
 
   - code: mcgill
     name: McGill University
-    province: QC
+    province: "QC"
     email_domains: [mail.mcgill.ca, mcgill.ca]
     course_code_style: "{SUBJ} {NUM}"     # e.g. COMP 250
     subjects: [COMP, MATH, ECON, MGCR, PSYC, BIOL, CHEM, ECSE]
