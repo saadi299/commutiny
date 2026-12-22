@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 
+from accounts.interests import hobby_list
 from core.validators import normalize_canadian_postal_code, validate_canadian_postal_code
 from organizations.models import Campus, Organization
 
@@ -34,6 +35,9 @@ class MemberProfile(models.Model):
     home_lat = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     home_lng = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     phone = models.CharField(max_length=20, blank=True)
+    program = models.CharField(max_length=80, blank=True)
+    department = models.CharField(max_length=80, blank=True)
+    hobbies = models.CharField(max_length=300, blank=True)
     is_verified = models.BooleanField(default=False)
     cross_org = models.BooleanField(
         "match me with nearby organizations",
@@ -73,6 +77,10 @@ class MemberProfile(models.Model):
     def postal_area(self) -> str:
         """First three characters of the postal code: the only part others see."""
         return self.home_postal_code[:3] if self.home_postal_code else ""
+
+    @property
+    def hobby_list(self) -> list[str]:
+        return hobby_list(self.hobbies)
 
     @property
     def first_name(self) -> str:

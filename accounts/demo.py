@@ -114,3 +114,54 @@ def seed_demo_members(stdout) -> None:
     stdout.write(
         f"  {len(plans)} demo members created ({total} in total, password: {DEMO_PASSWORD})"
     )
+
+
+PROGRAMS = [
+    ("Software Engineering", "Engineering"),
+    ("Mechanical Engineering", "Engineering"),
+    ("Computer Science", "Science"),
+    ("Biology", "Science"),
+    ("Nursing", "Health Sciences"),
+    ("Kinesiology", "Health Sciences"),
+    ("Business Administration", "Business"),
+    ("Economics", "Social Science"),
+    ("Psychology", "Social Science"),
+    ("Criminology", "Social Science"),
+]
+HOBBIES = [
+    "Hiking",
+    "Chess",
+    "Basketball",
+    "Soccer",
+    "Cricket",
+    "Photography",
+    "Cooking",
+    "Gaming",
+    "Jazz",
+    "Hip-hop",
+    "Reading",
+    "Running",
+    "Cycling",
+    "Anime",
+    "Podcasts",
+    "Badminton",
+    "Painting",
+    "Coffee",
+    "Yoga",
+    "Volunteering",
+]
+
+
+def seed_demo_interests(stdout) -> None:
+    """Give demo members a program, department and 2-4 hobbies, unless they set them."""
+    rng = random.Random(SEED + 1)  # noqa: S311 - demo data, not security
+    members = list(
+        MemberProfile.objects.filter(
+            user__username__startswith="demo.student", program="", hobbies=""
+        ).order_by("pk")
+    )
+    for member in members:
+        member.program, member.department = rng.choice(PROGRAMS)
+        member.hobbies = ", ".join(rng.sample(HOBBIES, rng.randint(2, 4)))
+    MemberProfile.objects.bulk_update(members, ["program", "department", "hobbies"], batch_size=500)
+    stdout.write(f"  {len(members)} demo members given interests")
