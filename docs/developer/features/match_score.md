@@ -22,3 +22,8 @@ of queries.
 
 ## Tests
 `matching/tests/test_scoring.py`.
+
+## Common ground bonus
+
+Since 9.3, shared hobbies, program or department add up to 12 bonus points
+(capped at 100). See [interest_matching.md](interest_matching.md).
