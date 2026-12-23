@@ -47,6 +47,12 @@
           {% if match.profile.hobby_list %}<ul class="mt-2 flex flex-wrap gap-1.5">{% for h in match.profile.hobby_list %}<li class="badge badge-muted">{{ h }}</li>{% endfor %}</ul>{% endif %}
         </div>
       {% endif %}
+      {% if praise %}
+        <div class="mt-6" data-testid="praise">
+          <h3 class="text-sm font-semibold text-slate-700">What carpool partners say</h3>
+          <ul class="mt-2 flex flex-wrap gap-1.5">{% for label, count in praise %}<li class="badge badge-success">{{ label }} ×{{ count }}</li>{% endfor %}</ul>
+        </div>
+      {% endif %}
       <div class="mt-6 border-t border-slate-100 pt-4">{% include "safety/_links.html" with person=match.profile %}</div>
     </div>
   </section>

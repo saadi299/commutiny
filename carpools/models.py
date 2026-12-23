@@ -122,6 +122,8 @@ class Rating(models.Model):
         MemberProfile, on_delete=models.CASCADE, related_name="ratings_received"
     )
     stars = models.PositiveSmallIntegerField(choices=STARS)
+    tags = models.CharField(max_length=200, blank=True, help_text="Comma-separated tag keys.")
+    comment = models.CharField(max_length=300, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

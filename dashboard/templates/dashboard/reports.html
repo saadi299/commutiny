@@ -20,4 +20,23 @@
   {% endfor %}
 </ul>
 {% include "dashboard/_pages.html" %}
+
+<section class="mt-10" aria-labelledby="feedback-heading" data-testid="private-feedback">
+  <h2 id="feedback-heading" class="font-display text-xl font-bold text-brand-950">Private ride feedback</h2>
+  <p class="mt-1 text-sm text-slate-600">Problems and comments members left when rating a carpool partner. The rated member never sees these.</p>
+  <ul class="mt-4 space-y-3">
+    {% for item in feedback %}
+      <li class="card p-5 text-sm text-slate-700">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="font-semibold text-slate-900">About {{ item.rating.rated.first_name }} ({{ item.rating.rated.user.email }})</p>
+          <span class="text-amber-500" aria-label="{{ item.rating.stars }} stars">{% for _ in "x"|ljust:item.rating.stars %}★{% endfor %}</span>
+        </div>
+        {% if item.tags %}<ul class="mt-2 flex flex-wrap gap-1.5">{% for label, negative in item.tags %}<li class="badge {% if negative %}badge-danger{% else %}badge-success{% endif %}">{{ label }}</li>{% endfor %}</ul>{% endif %}
+        {% if item.rating.comment %}<p class="mt-2">“{{ item.rating.comment }}”</p>{% endif %}
+        <p class="mt-2 text-xs text-slate-500">From {{ item.rating.rater.first_name }} ({{ item.rating.rater.user.email }}) on {{ item.rating.updated_at|date:"M j, Y" }}</p>
+      </li>
+    {% empty %}<li class="text-slate-600">No private feedback.</li>
+    {% endfor %}
+  </ul>
+</section>
 {% endblock %}

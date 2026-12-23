@@ -5,6 +5,8 @@ from carpools.models import CarpoolRequest, Rating
 from carpools.services import accept_request
 from matching.services import ranked_matches
 
+DEMO_TAGS = ("on_time,friendly", "on_time,good_chat", "friendly,safe_driver")
+
 
 def seed_demo_carpools(stdout) -> None:
     """Give demo.student1 of each organization a carpool, an incoming and an outgoing request.
@@ -41,8 +43,8 @@ def seed_demo_carpools(stdout) -> None:
         if others:
             raters = [p for p in matches if p != others[0]][:3]
             Rating.objects.bulk_create(
-                Rating(rater=rater, rated=others[0], stars=stars)
-                for rater, stars in zip(raters, (5, 4, 5), strict=False)
+                Rating(rater=rater, rated=others[0], stars=stars, tags=tags)
+                for rater, stars, tags in zip(raters, (5, 4, 5), DEMO_TAGS, strict=False)
             )
         requests += min(len(others), 2)
     stdout.write(f"  {carpools} demo carpools and {requests} pending requests created")

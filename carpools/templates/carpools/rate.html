@@ -3,18 +3,51 @@
 {% block title %}Rate {{ other.first_name }} · {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-<div class="max-w-md mx-auto card p-6 sm:p-8">
-  <h1 class="font-display text-2xl font-extrabold text-brand-950">Rate {{ other.first_name }}</h1>
-  <p class="mt-1 text-sm text-slate-600">{{ other.first_name }} never sees your rating by itself, only an average once three people have rated.</p>
-  <form method="post" class="mt-5 space-y-4" novalidate>
+<div class="max-w-xl mx-auto card p-6 sm:p-8">
+  <div class="flex items-center gap-4">
+    <span class="avatar avatar-lg">{{ other.first_name|first|upper }}</span>
+    <div>
+      <h1 class="font-display text-2xl font-extrabold text-brand-950">Rate {{ other.first_name }}</h1>
+      <p class="mt-1 text-sm text-slate-600">{{ other.first_name }} never sees your rating by itself, only an average once three people have rated.</p>
+    </div>
+  </div>
+  <form method="post" class="mt-6 space-y-6" novalidate>
     {% csrf_token %}
     <fieldset>
-      <legend class="text-sm font-medium text-slate-700">How was sharing the ride?</legend>
-      <div class="mt-2 space-y-2 text-sm text-slate-700">
-        {% for choice in form.stars %}<label class="flex items-center gap-2" for="{{ choice.id_for_label }}">{{ choice.tag }} {{ choice.choice_label }}</label>{% endfor %}
+      <legend class="field-label">How was sharing the ride?</legend>
+      <div class="mt-3 grid gap-2 sm:grid-cols-5">
+        {% for choice in form.stars %}
+          <label class="flex cursor-pointer flex-col items-center gap-1 rounded-xl border border-slate-200 px-2 py-3 text-center text-xs text-slate-600 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-800" for="{{ choice.id_for_label }}">
+            {{ choice.tag }}
+            <span class="text-lg text-amber-500" aria-hidden="true">{% for _ in "x"|ljust:choice.data.value %}★{% endfor %}</span>
+            {{ choice.choice_label }}
+          </label>
+        {% endfor %}
       </div>
       {% for error in form.stars.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
     </fieldset>
+
+    <fieldset data-testid="good-tags">
+      <legend class="field-label">{{ form.good.label }}</legend>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {% for choice in form.good %}
+          <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-sm text-slate-700 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-800" for="{{ choice.id_for_label }}">{{ choice.tag }}{{ choice.choice_label }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset data-testid="bad-tags">
+      <legend class="field-label">{{ form.bad.label }}</legend>
+      <p class="field-help">Never shown to {{ other.first_name }} or other members. Only your organization's admins see it.</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {% for choice in form.bad %}
+          <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-sm text-slate-700 has-[:checked]:border-red-400 has-[:checked]:bg-red-50 has-[:checked]:text-red-800" for="{{ choice.id_for_label }}">{{ choice.tag }}{{ choice.choice_label }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    {% include "accounts/_field.html" with field=form.comment %}
+
     <div class="flex gap-3">
       <button type="submit" class="btn btn-primary">Save rating</button>
       <a href="{% url 'carpools:list' %}" class="btn btn-secondary">Cancel</a>
