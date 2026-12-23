@@ -1,9 +1,9 @@
 # Roadmap
 
-The plan for CarpoolCampus, built one small, working feature at a time.
+The plan for Commutiny, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 81 of 87 items complete.**
+**Progress: 81 of 81 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -82,12 +82,12 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
 ## Phase 7: Auto-reshuffle
 
-- ⬜ **7.1** In-app notifications
-- ⬜ **7.2** Mark notifications as read
+- ⏭️ **7.1** In-app notifications
+- ⏭️ **7.2** Mark notifications as read
 - ✅ **7.3** Detect timetable changes
 - ✅ **7.4** Recalculate matches after a change
 - ✅ **7.5** Check carpools still fit schedules
-- ⬜ **7.6** Notify members about changes
+- ⏭️ **7.6** Notify members about changes
 - ✅ **7.7** Nightly reshuffle command
 - ✅ **7.8** What changed in my matches
 
@@ -121,9 +121,9 @@ value for drivers and riders is lower commuting costs and new connections.
 - ✅ **9.2** Interests on profiles: program, department and hobbies
 - ✅ **9.3** Interest-based matching with a "you both like…" icebreaker before the ride
 - ✅ **9.4** Post-ride feedback: only members who rode together, quick tags plus a short comment, negative feedback kept private
-- ⬜ **9.5** AI chat assistant that books a ride from a plain-language message
-- ⬜ **9.6** No-show prediction with an early warning and a backup ride
-- ⬜ **9.7** AI smart matching that learns from ride history and feedback
+- ⏭️ **9.5** AI chat assistant that books a ride from a plain-language message
+- ⏭️ **9.6** No-show prediction with an early warning and a backup ride
+- ⏭️ **9.7** AI smart matching that learns from ride history and feedback
 
 ## After v1: continuous improvement
 
