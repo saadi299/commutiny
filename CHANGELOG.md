@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-22 · feat(carpools): add quick tags and private comments to ride feedback (ROADMAP 9.4)
 - 2026-12-22 · feat(matching): reward common interests and add an icebreaker (ROADMAP 9.3)
 - 2026-12-22 · feat(accounts): add program, department and hobbies to profiles (ROADMAP 9.2)
 - 2026-12-22 · feat(timetables): give demo members realistic cohort timetables
