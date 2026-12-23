@@ -10,6 +10,7 @@ from django.views.decorators.http import require_POST
 
 from accounts.models import MemberProfile
 from accounts.permissions import for_organization
+from carpools.feedback import private_feedback, tag_labels
 from carpools.models import Carpool, CarpoolMember, CarpoolRequest
 from dashboard.forms import CampusForm
 from dashboard.permissions import org_admin_required
@@ -133,7 +134,10 @@ def report_list(request: HttpRequest) -> HttpResponse:
     page = Paginator(reports.order_by("status", "-created_at"), MEMBERS_PER_PAGE).get_page(
         request.GET.get("page")
     )
-    return render(request, "dashboard/reports.html", {"page": page})
+    feedback = [
+        {"rating": r, "tags": tag_labels(r)} for r in private_feedback(request.organization)[:50]
+    ]
+    return render(request, "dashboard/reports.html", {"page": page, "feedback": feedback})
 
 
 @org_admin_required

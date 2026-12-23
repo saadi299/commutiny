@@ -8,6 +8,7 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from accounts.permissions import profile_required
+from carpools.feedback import positive_tag_counts
 from carpools.models import CarpoolRequest
 from matching.forms import MatchFilterForm, MatchingPreferenceForm
 from matching.map import match_map
@@ -74,6 +75,7 @@ def match_detail(request: HttpRequest, pk: int) -> HttpResponse:
             "schedule_points": schedule_points,
             "distance_points": distance_points,
             "interest_points": match.score - schedule_points - distance_points,
+            "praise": positive_tag_counts([other.pk]).get(other.pk, []),
             "pending": CarpoolRequest.pending_between(member, other).exists(),
         },
     )
