@@ -12,7 +12,7 @@ your own university or organization.
 - Ask a match to carpool, answer requests and see your carpools.
 
 More features arrive regularly. See [the roadmap](../ROADMAP.md) for what is
-coming next, and the [feature guides](features/) for step-by-step instructions.
+coming next, and the [user manual index](index.md) for every step-by-step guide.
 
 ## Trying it on your computer
 
