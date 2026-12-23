@@ -100,6 +100,7 @@ are fictional.
 - [Contact your carpool](features/contact_details.md)
 - [When timetables change](features/what_changed.md)
 - [Rate a carpool partner](features/ratings.md)
+- [Feedback after a ride](features/ride_feedback.md)
 - [Report or block someone](features/report_and_block.md)
 - [Match with nearby organizations](features/cross_organization.md)
 - [API for developers](features/api.md)
