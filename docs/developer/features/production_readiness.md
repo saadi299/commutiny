@@ -15,6 +15,11 @@ Makes the app deployable on a standard Python host. Deploy steps live in
 - **Web server:** `gunicorn` runs `config.wsgi`.
 - **Proxy HTTPS:** with `DEBUG` off, `SECURE_PROXY_SSL_HEADER` trusts the host's
   `X-Forwarded-Proto` header so the HTTPS redirect does not loop.
+- **HSTS preload:** with `DEBUG` off, `SECURE_HSTS_PRELOAD` comes from
+  `DJANGO_SECURE_HSTS_PRELOAD` and defaults to off, because preloading commits the
+  whole domain to HTTPS for months and shared hosts such as `onrender.com` cannot
+  be preloaded. While it is off, the `security.W021` deploy check is listed in
+  `SILENCED_SYSTEM_CHECKS`, so `manage.py check --deploy` reports no issues.
 - **CSRF:** `CSRF_TRUSTED_ORIGINS` comes from `DJANGO_CSRF_TRUSTED_ORIGINS`.
 - **Email:** SMTP settings come from `DJANGO_EMAIL_*` variables, so email
   verification and password reset can send real mail.
@@ -28,6 +33,8 @@ Makes the app deployable on a standard Python host. Deploy steps live in
 
 - `organizations/tests/test_load_organizations.py`: runs with `DEBUG` off, is
   idempotent, creates no accounts.
+- `core/tests/test_settings.py`: HSTS preload is off by default with only its
+  check silenced, opting in silences nothing, and development silences nothing.
 - `core/tests/test_env.py`: boolean and list parsing, SQLite fallback and
   Postgres URL parsing.
 
