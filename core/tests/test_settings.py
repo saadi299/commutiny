@@ -77,6 +77,39 @@ def test_custom_email_settings():
         assert settings_module.DEFAULT_FROM_EMAIL == "notifications@example.ca"
 
 
+PRODUCTION_ENV = {
+    "DJANGO_DEBUG": "False",
+    "DJANGO_SECRET_KEY": "a-secure-production-secret-key",
+    "DJANGO_ALLOWED_HOSTS": "example.com",
+}
+
+
+def test_hsts_preload_off_by_default_and_its_check_silenced():
+    """Production leaves HSTS preload off and silences only the preload deploy check."""
+    with mock.patch.dict(os.environ, PRODUCTION_ENV, clear=True):
+        settings_module = reload_settings()
+        assert settings_module.SECURE_HSTS_SECONDS > 0
+        assert settings_module.SECURE_HSTS_PRELOAD is False
+        assert settings_module.SILENCED_SYSTEM_CHECKS == ["security.W021"]
+
+
+def test_hsts_preload_opt_in_keeps_the_check_active():
+    """DJANGO_SECURE_HSTS_PRELOAD turns preload on and silences nothing."""
+    env = {**PRODUCTION_ENV, "DJANGO_SECURE_HSTS_PRELOAD": "true"}
+    with mock.patch.dict(os.environ, env, clear=True):
+        settings_module = reload_settings()
+        assert settings_module.SECURE_HSTS_PRELOAD is True
+        assert settings_module.SILENCED_SYSTEM_CHECKS == []
+
+
+def test_development_mode_silences_no_checks():
+    """With DEBUG on, no system checks are silenced."""
+    with mock.patch.dict(os.environ, {"DJANGO_DEBUG": "True"}, clear=True):
+        settings_module = reload_settings()
+        assert settings_module.DEBUG is True
+        assert settings_module.SILENCED_SYSTEM_CHECKS == []
+
+
 @pytest.fixture(autouse=True)
 def restore_settings():
     """Ensure config.settings is reloaded back to current test environment defaults."""
