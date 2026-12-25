@@ -68,6 +68,7 @@ campuses. It is safe on every deploy and creates no demo accounts. Never run
 | `DJANGO_EMAIL_HOST`, `DJANGO_EMAIL_PORT`, `DJANGO_EMAIL_HOST_USER`, `DJANGO_EMAIL_HOST_PASSWORD` | from your transactional email service |
 | `DJANGO_DEFAULT_FROM_EMAIL` | the address emails come from |
 | `DJANGO_SUPPORT_EMAIL` | an address someone reads |
+| `DJANGO_SECURE_HSTS_PRELOAD` | optional; `true` only on a custom domain you will submit to [hstspreload.org](https://hstspreload.org/). Leave it unset on `onrender.com` |
 
 Generate a secret key with:
 
