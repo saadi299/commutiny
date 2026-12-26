@@ -12,6 +12,11 @@ Makes the app deployable on a standard Python host. Deploy steps live in
   empty. Connections are reused (`conn_max_age=600`) with health checks.
 - **Static files:** WhiteNoise middleware serves collected static files. With
   `DEBUG` off, files are stored compressed (`CompressedStaticFilesStorage`).
+  `WHITENOISE_AUTOREFRESH` is pinned to the environment's `DEBUG`: in
+  development and tests WhiteNoise reads files straight from the finders, so
+  no `collectstatic` is needed; in production it serves `staticfiles/`. Without
+  the pin, the test runner's `DEBUG = False` made WhiteNoise warn
+  "No directory at: staticfiles/" on every request.
 - **Web server:** `gunicorn` runs `config.wsgi`.
 - **Proxy HTTPS:** with `DEBUG` off, `SECURE_PROXY_SSL_HEADER` trusts the host's
   `X-Forwarded-Proto` header so the HTTPS redirect does not loop.
@@ -35,6 +40,8 @@ Makes the app deployable on a standard Python host. Deploy steps live in
   idempotent, creates no accounts.
 - `core/tests/test_settings.py`: HSTS preload is off by default with only its
   check silenced, opting in silences nothing, and development silences nothing.
+  WhiteNoise autorefresh follows `DEBUG`, and a test request raises no
+  missing-`staticfiles/` warning.
 - `core/tests/test_env.py`: boolean and list parsing, SQLite fallback and
   Postgres URL parsing.
 
