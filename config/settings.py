@@ -116,6 +116,12 @@ STORAGES = {
     },
 }
 
+# In development WhiteNoise reads static files straight from the finders, so no
+# collectstatic is needed. Pinned to the environment's DEBUG because the test
+# runner turns settings.DEBUG off, which made WhiteNoise warn on every request
+# that the uncollected staticfiles/ directory was missing.
+WHITENOISE_AUTOREFRESH = DEBUG
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Site configuration
