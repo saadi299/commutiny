@@ -110,6 +110,21 @@ def test_development_mode_silences_no_checks():
         assert settings_module.SILENCED_SYSTEM_CHECKS == []
 
 
+def test_whitenoise_autorefresh_follows_debug():
+    """WhiteNoise reads from the finders in development and from staticfiles/ in production."""
+    with mock.patch.dict(os.environ, {"DJANGO_DEBUG": "True"}, clear=True):
+        assert reload_settings().WHITENOISE_AUTOREFRESH is True
+    with mock.patch.dict(os.environ, PRODUCTION_ENV, clear=True):
+        assert reload_settings().WHITENOISE_AUTOREFRESH is False
+
+
+@pytest.mark.django_db
+def test_requests_do_not_warn_about_missing_staticfiles(client, recwarn):
+    """A request in the test runner raises no WhiteNoise "No directory at" warning."""
+    client.get("/")
+    assert not [w for w in recwarn if "No directory at" in str(w.message)]
+
+
 @pytest.fixture(autouse=True)
 def restore_settings():
     """Ensure config.settings is reloaded back to current test environment defaults."""
