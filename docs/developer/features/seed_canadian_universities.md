@@ -83,3 +83,10 @@ Tests are located in `core/tests/test_seed.py`:
   - Asserts that exactly 11 organizations are loaded.
   - Verifies specific organization data: Ontario Tech (`code="ontariotech"`) possesses 2 campuses and has the email domain `ontariotechu.net` registered.
   - Asserts that duplicate executions do not create duplicate records or raise exceptions.
+- Loader edge cases are covered in `organizations/tests/test_loader.py`, which
+  points `settings.BASE_DIR` at a temporary folder holding a small YAML file:
+  - a missing `data/canadian_universities.yaml` is reported and loads nothing
+  - domains may be plain strings or mappings with a `domain` key; both are
+    trimmed and lower-cased
+  - blank domains are skipped
+  - a campus without `lat`/`lng` is stored at 0, 0 with an empty address

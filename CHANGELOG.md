@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-26 · test(organizations): cover organization loader edge cases
 - 2026-12-25 · fix(config): stop WhiteNoise warning about staticfiles in tests
 - 2026-12-24 · fix(config): make HSTS preload opt-in and clear the deploy check warning
 - 2026-12-23 · test(config): add tests for config settings code paths
