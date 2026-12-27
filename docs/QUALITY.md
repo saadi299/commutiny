@@ -1,11 +1,11 @@
 # Code quality
 
-Last measured: 2026-12-25
+Last measured: 2026-12-26
 
 | Measure | Value |
 |---|---|
 | Tests passing | yes |
-| Test coverage | 98.8% |
+| Test coverage | 99.0% |
 | Security findings (medium+) | 0 |
 | Vulnerable dependencies | 0 |
 | Production settings warnings | 0 |
@@ -16,6 +16,7 @@ Measured daily with pytest-cov, bandit, pip-audit, `manage.py check --deploy` an
 
 ## History
 
+- 2026-12-26 · Low test coverage in organizations/loader.py (89%): missing file, mapping-style and blank domains now tested
 - 2026-12-25 · About 200 WhiteNoise "No directory at: staticfiles/" warnings in the test run cleared
 - 2026-12-24 · HSTS preload deploy warning (security.W021) cleared: preload is now opt-in
 - 2026-12-23 · Low test coverage in config/settings.py (82%)
