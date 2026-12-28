@@ -28,3 +28,15 @@ this page.
 
 Planned models are described in [organizations.md](organizations.md) and in the
 roadmap.
+
+## Admin labels
+
+Each model's `__str__` is the label Django admin shows for a row, so admins
+can tell rows apart without opening them. Labels for member data name the
+member as `username (organization code)`, for example
+`ann@uoft.ca (uoft) blocked ben@uoft.ca (uoft)`. Reports show only the
+reason and status, for example `Repeatedly did not show up (open)`.
+
+`core/tests/test_model_labels.py` checks the labels of the matching,
+carpools, safety and timetables models. Change the test together with a
+label.
