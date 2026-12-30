@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-29 · test(accounts): cover demo member seeding edge cases
 - 2026-12-27 · test(core): cover the admin labels of matching, carpool, safety and timetable models
 - 2026-12-26 · test(organizations): cover organization loader edge cases
 - 2026-12-25 · fix(config): stop WhiteNoise warning about staticfiles in tests
