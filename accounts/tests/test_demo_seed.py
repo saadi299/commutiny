@@ -1,10 +1,14 @@
+from io import StringIO
+
 import pytest
 from django.contrib.auth import authenticate
 from django.core.management import call_command
 
-from accounts.demo import DEMO_PASSWORD, TOTAL_MEMBERS
+from accounts.demo import DEMO_PASSWORD, TOTAL_MEMBERS, seed_demo_members
 from accounts.models import MemberProfile
+from accounts.tests.factories import make_org
 from core.validators import validate_canadian_postal_code
+from organizations.models import EmailDomain
 
 
 @pytest.mark.django_db
@@ -37,3 +41,24 @@ def test_documented_demo_login_works(settings):
     assert user is not None
     assert user.profile.organization.code == "ontariotech"
     assert user.profile.role == "both"
+
+
+@pytest.mark.django_db
+def test_demo_members_without_organizations_creates_nothing():
+    out = StringIO()
+    seed_demo_members(out)
+    assert "no organizations yet" in out.getvalue()
+    assert not MemberProfile.objects.exists()
+
+
+@pytest.mark.django_db
+def test_demo_members_skip_organizations_without_domain_or_campus():
+    make_org("uoft")
+    make_org("nocampus", campuses=0)
+    EmailDomain.objects.filter(organization=make_org("nodomain")).delete()
+    out = StringIO()
+    seed_demo_members(out)
+    demo = MemberProfile.objects.filter(user__username__startswith="demo.student")
+    assert demo.count() == TOTAL_MEMBERS // 3
+    assert set(demo.values_list("organization__code", flat=True)) == {"uoft"}
+    assert f"{TOTAL_MEMBERS // 3} demo members created" in out.getvalue()
