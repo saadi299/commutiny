@@ -1,11 +1,11 @@
 # Code quality
 
-Last measured: 2026-12-27
+Last measured: 2026-12-29
 
 | Measure | Value |
 |---|---|
 | Tests passing | yes |
-| Test coverage | 99.4% |
+| Test coverage | 99.6% |
 | Security findings (medium+) | 0 |
 | Vulnerable dependencies | 0 |
 | Production settings warnings | 0 |
@@ -16,6 +16,7 @@ Measured daily with pytest-cov, bandit, pip-audit, `manage.py check --deploy` an
 
 ## History
 
+- 2026-12-29 · Low test coverage in accounts/demo.py (96%): seeding with no organizations and organizations without a domain or campus now tested
 - 2026-12-27 · Model `__str__` labels shown in Django admin were untested (matching/models.py 91%, safety/models.py 93%, carpools/models.py 94%, timetables/models.py 95%): all now covered
 - 2026-12-26 · Low test coverage in organizations/loader.py (89%): missing file, mapping-style and blank domains now tested
 - 2026-12-25 · About 200 WhiteNoise "No directory at: staticfiles/" warnings in the test run cleared
