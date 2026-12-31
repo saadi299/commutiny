@@ -10,6 +10,7 @@ Home points never reach the browser exactly. `matching/map.py`:
 - `approximate(lat, lng)` rounds to two decimal places (about 1.1 km).
 - Areas are drawn as circles of `AREA_RADIUS_M` (1500 m), never pins.
 - People without a home location are left off.
+- A member without a campus gets `"campus": null`; the map still shows their area.
 
 ## Files
 
@@ -41,5 +42,5 @@ that allows it.
 ## Tests
 
 `matching/tests/test_map.py`: rounding, no exact points in the JSON, people
-without homes left off, carpool maps exclude the viewer, and both pages
-include their maps.
+without homes left off, no campus point for a member without a campus,
+carpool maps exclude the viewer, and both pages include their maps.
