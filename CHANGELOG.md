@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-30 · test(matching): cover map, geocoding and cross-organization cache edge cases
 - 2026-12-29 · test(accounts): cover demo member seeding edge cases
 - 2026-12-27 · test(core): cover the admin labels of matching, carpool, safety and timetable models
 - 2026-12-26 · test(organizations): cover organization loader edge cases

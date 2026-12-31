@@ -13,5 +13,12 @@ Both are off by default. `candidates_for()` is the only place that applies the
 rule, and it gives the same answer from both sides. Matches from elsewhere show
 their organization's name. Reports go to the reported member's organization.
 
+Cached matches stay correct across organizations: when a member who opted in
+changes a class, `matching/signals.py` clears the cache of every member who
+opted in, wherever they study. A class change by a member who did not opt in
+clears only their own campus.
+
 Demo: TMU and UofT St. George take part.
-Tests: `matching/tests/test_cross_organization.py`.
+Tests: `matching/tests/test_cross_organization.py`, including the cache being
+cleared by an opted-in member's class change at another organization and kept
+for an ordinary member's.
