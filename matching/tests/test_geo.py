@@ -81,3 +81,11 @@ def test_update_home_location_clears_unknown():
     update_home_location(member)
     member.refresh_from_db()
     assert member.home_lat is None
+
+
+@pytest.mark.django_db
+def test_blank_postal_code_never_calls_network(enabled):
+    with mock.patch("matching.geo.requests.get") as get:
+        assert geocode_postal_code("") is None
+    get.assert_not_called()
+    assert not GeocodeCache.objects.exists()
