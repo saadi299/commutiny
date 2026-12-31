@@ -1,3 +1,4 @@
+from datetime import time
 from decimal import Decimal
 
 import pytest
@@ -6,7 +7,9 @@ from django.urls import reverse
 
 from accounts.tests.factories import make_member, make_org
 from carpools.models import CarpoolRequest
+from matching.models import MatchCache
 from matching.services import candidates_for, ranked_matches
+from timetables.models import ClassBlock
 
 HOME = {"home_lat": Decimal("43.7"), "home_lng": Decimal("-79.4")}
 
@@ -110,3 +113,35 @@ def test_only_admin_switches_organization(client, pair):
         client.post(url, {"allow": answer})
         me.organization.refresh_from_db()
         assert me.organization.allow_cross_org is expected
+
+
+@pytest.mark.django_db
+def test_class_change_at_another_organization_clears_cross_org_matches(pair):
+    me, other = pair
+    ranked_matches(me)
+    assert MatchCache.objects.filter(profile=me).exists()
+    ClassBlock.objects.create(
+        profile=other,
+        course_code="C",
+        weekday=0,
+        start_time=time(9),
+        end_time=time(15),
+        campus=other.campus,
+    )
+    assert not MatchCache.objects.filter(profile=me).exists()
+
+
+@pytest.mark.django_db
+def test_class_change_by_ordinary_member_keeps_other_organizations_cache(pair):
+    me, other = pair
+    classmate = make_member(other.organization, "classmate", role="driver")
+    ranked_matches(me)
+    ClassBlock.objects.create(
+        profile=classmate,
+        course_code="C",
+        weekday=0,
+        start_time=time(9),
+        end_time=time(15),
+        campus=other.campus,
+    )
+    assert MatchCache.objects.filter(profile=me).exists()

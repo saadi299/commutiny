@@ -73,3 +73,14 @@ def test_carpools_page_has_one_map_per_carpool(client):
     html = client.get(reverse("carpools:list")).content.decode()
     assert f'id="carpool-map-{carpool.pk}"' in html
     assert f'data-map="carpool-map-{carpool.pk}"' in html
+
+
+@pytest.mark.django_db
+def test_member_without_a_campus_gets_no_campus_on_the_map():
+    org = make_org("otu")
+    me = make_member(org, "me", role="both", **HOME)
+    me.campus = None
+    me.save()
+    data = match_map(me, [])
+    assert data["campus"] is None
+    assert data["me"] == [43.71, -79.4]
