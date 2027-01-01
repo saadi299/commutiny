@@ -63,3 +63,15 @@ def test_signup_link_shown_to_visitors(client):
 def test_signup_prefills_email_from_home_page(client):
     html = client.get(reverse("accounts:signup") + "?email=ana@otu.ca").content.decode()
     assert 'value="ana@otu.ca"' in html
+
+
+@pytest.mark.django_db
+def test_signed_in_member_is_sent_home(client):
+    member = make_member(make_org("uoft"))
+    client.force_login(member.user)
+    response = client.get(reverse(URL))
+    assert response.status_code == 302
+    assert response.url == reverse("core:home")
+    response = client.post(reverse(URL), {**GOOD, "email": "second@uoft.ca"})
+    assert response.url == reverse("core:home")
+    assert not get_user_model().objects.filter(username="second@uoft.ca").exists()
