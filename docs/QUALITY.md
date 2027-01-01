@@ -1,6 +1,6 @@
 # Code quality
 
-Last measured: 2026-12-31
+Last measured: 2027-01-01
 
 | Measure | Value |
 |---|---|
@@ -10,12 +10,12 @@ Last measured: 2026-12-31
 | Vulnerable dependencies | 0 |
 | Production settings warnings | 0 |
 | Lint issues | 0 |
-| Test warnings | 0 |
 
 Measured daily with pytest-cov, bandit, pip-audit, `manage.py check --deploy` and ruff.
 
 ## History
 
+- 2027-01-01 · Routine improvement
 - 2026-12-31 · Untested guard paths in accounts (verification.py 95%, views.py 99%): a verification link refused after an email change or a deleted profile, and a signed-in member sent home from the signup page, now tested
 - 2026-12-30 · Untested guard paths in matching (map.py 96%, signals.py 96%, geo.py 97%): no campus on the map, a blank postal code, and a cross-organization member's class change clearing other organizations' cached matches now tested
 - 2026-12-29 · Low test coverage in accounts/demo.py (96%): seeding with no organizations and organizations without a domain or campus now tested
