@@ -139,3 +139,25 @@ def test_reports(client, org, boss):
     client.post(reverse("dashboard:report_review", args=[mine.pk]))
     mine.refresh_from_db()
     assert mine.status == "reviewed" and mine.reviewed_at
+
+
+@pytest.mark.django_db
+def test_toggle_cross_org(client, org, boss):
+    url = reverse("dashboard:cross_org")
+    client.force_login(boss.user)
+
+    # Initial state is True (or default)
+    org.allow_cross_org = False
+    org.save()
+
+    # Toggle on
+    response = client.post(url, {"allow_cross_org": "1"}, follow=True)
+    assert response.status_code == 200
+    org.refresh_from_db()
+    assert org.allow_cross_org is True
+
+    # Toggle off
+    response = client.post(url, {}, follow=True)
+    assert response.status_code == 200
+    org.refresh_from_db()
+    assert org.allow_cross_org is False
