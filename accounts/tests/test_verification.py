@@ -74,3 +74,25 @@ def test_verified_member_sees_no_banner(client):
     client.force_login(member.user)
     assert b"verify-banner" not in client.get(reverse("core:home")).content
     assert MemberProfile.objects.filter(is_verified=True).count() == 1
+
+
+@pytest.mark.django_db
+def test_link_fails_after_email_change(client):
+    member = make_member(make_org(), verified=False)
+    token = make_token(member)
+    member.user.email = "new-address@uoft.ca"
+    member.user.save(update_fields=["email"])
+    response = client.get(reverse("accounts:verify", args=[token]), follow=True)
+    member.refresh_from_db()
+    assert not member.is_verified
+    assert b"invalid or has expired" in response.content
+
+
+@pytest.mark.django_db
+def test_link_fails_after_profile_deleted(client):
+    member = make_member(make_org(), verified=False)
+    token = make_token(member)
+    member.delete()
+    response = client.get(reverse("accounts:verify", args=[token]), follow=True)
+    assert b"invalid or has expired" in response.content
+    assert not MemberProfile.objects.filter(is_verified=True).exists()
