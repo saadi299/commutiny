@@ -20,3 +20,8 @@ placed on their organization's first campus (they can change it later).
 - Unsupported domains get an error linking to the supported organizations page.
 - Duplicate emails are rejected case-insensitively.
 - Passwords go through `AUTH_PASSWORD_VALIDATORS`.
+- A member who is already signed in is sent to the home page instead of the
+  form, so one login cannot create a second account.
+
+## Tests
+`accounts/tests/test_signup.py`, including the redirect for signed-in members.
