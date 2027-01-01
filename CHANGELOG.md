@@ -2,6 +2,10 @@
 
 All notable changes to this project. Newest first.
 
+## 2027-01
+
+- 2027-01-01 · test(dashboard): test cross-organization toggle in dashboard
+
 ## 2026-12
 
 - 2026-12-31 · test(accounts): cover stale verification links and signed-in signup

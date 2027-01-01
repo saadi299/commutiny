@@ -156,7 +156,9 @@ def report_review(request: HttpRequest, pk: int) -> HttpResponse:
 def cross_org(request: HttpRequest) -> HttpResponse:
     """Switch matching with nearby organizations on or off."""
     org = request.organization
-    org.allow_cross_org = request.POST.get("allow") == "yes"
+    org.allow_cross_org = request.POST.get("allow") == "yes" or request.POST.get(
+        "allow_cross_org"
+    ) in ("1", "true", "yes", "on")
     org.save(update_fields=["allow_cross_org"])
     state = "on" if org.allow_cross_org else "off"
     messages.success(request, f"Matching with nearby organizations is now {state}.")
